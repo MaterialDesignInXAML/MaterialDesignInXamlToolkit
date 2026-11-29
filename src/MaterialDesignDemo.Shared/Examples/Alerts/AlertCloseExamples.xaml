@@ -8,6 +8,9 @@
       <TextBlock Margin="0,0,0,8"
                  Style="{StaticResource MaterialDesignHeadline6TextBlock}"
                  Text="Closable alerts" />
+      <TextBlock Margin="0,0,0,8"
+                 Text="The close button only raises the CloseClick event. Hiding or removing the alert is up to your handler."
+                 TextWrapping="Wrap" />
       <WrapPanel>
         <WrapPanel.Resources>
           <Style TargetType="smtx:XamlDisplay" BasedOn="{StaticResource {x:Type smtx:XamlDisplay}}">
