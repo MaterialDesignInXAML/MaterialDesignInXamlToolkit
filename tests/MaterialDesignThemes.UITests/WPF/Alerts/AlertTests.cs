@@ -91,7 +91,7 @@ public class AlertTests : TestBase
     public async Task ShowCloseButton_ControlsCloseButtonVisibility(bool showCloseButton, Visibility expectedVisibility)
     {
         IVisualElement<Alert> alert = await LoadXaml<Alert>($"""<materialDesign:Alert ShowCloseButton="{showCloseButton}" Content="Hello" />""");
-        IVisualElement<Button> closeButton = await alert.GetElement<Button>(Alert.CloseButtonPartName);
+        IVisualElement<Button> closeButton = await alert.GetElement<Button>("CloseButton");
 
         await Assert.That(await closeButton.GetVisibility()).IsEqualTo(expectedVisibility);
     }
@@ -100,7 +100,7 @@ public class AlertTests : TestBase
     public async Task ClickCloseButton_RaisesCloseClick()
     {
         IVisualElement<Alert> alert = await LoadXaml<Alert>("""<materialDesign:Alert Severity="Warning" ShowCloseButton="True" Content="Hello" />""");
-        IVisualElement<Button> closeButton = await alert.GetElement<Button>(Alert.CloseButtonPartName);
+        IVisualElement<Button> closeButton = await alert.GetElement<Button>("CloseButton");
         var closeClickEvent = await alert.RegisterForEvent(nameof(Alert.CloseClick));
 
         await closeButton.LeftClick();
@@ -108,6 +108,22 @@ public class AlertTests : TestBase
         await Wait.For(async () => await Assert.That((await closeClickEvent.GetInvocations()).Count).IsEqualTo(1));
         // Closing is left to the handler so the alert itself stays visible by default
         await Assert.That(await alert.GetVisibility()).IsEqualTo(Visibility.Visible);
+    }
+
+    [Test]
+    public async Task CustomButtonWithCloseCommand_RaisesCloseClick()
+    {
+        IVisualElement<Alert> alert = await LoadXaml<Alert>("""
+            <materialDesign:Alert>
+              <Button x:Name="CustomClose" Content="Close" Command="{x:Static materialDesign:Alert.CloseCommand}" />
+            </materialDesign:Alert>
+            """);
+        IVisualElement<Button> customClose = await alert.GetElement<Button>("CustomClose");
+        var closeClickEvent = await alert.RegisterForEvent(nameof(Alert.CloseClick));
+
+        await customClose.LeftClick();
+
+        await Wait.For(async () => await Assert.That((await closeClickEvent.GetInvocations()).Count).IsEqualTo(1));
     }
 
     [Test]

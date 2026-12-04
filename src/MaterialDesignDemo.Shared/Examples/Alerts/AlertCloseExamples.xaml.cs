@@ -11,5 +11,6 @@ public partial class AlertCloseExamples : UserControl
     {
         InfoAlert.Visibility = Visibility.Visible;
         WarningAlert.Visibility = Visibility.Visible;
+        CommandAlert.Visibility = Visibility.Visible;
     }
 }

@@ -36,12 +36,13 @@
                     CornerRadius="{TemplateBinding CornerRadius}"
                     Opacity="0.14" />
             <DockPanel Margin="{TemplateBinding Padding}">
-              <Button x:Name="PART_CloseButton"
+              <Button x:Name="CloseButton"
                       Width="24"
                       Height="24"
                       Margin="12,-2,-4,-2"
                       VerticalAlignment="Center"
                       AutomationProperties.Name="Close"
+                      Command="{x:Static wpf:Alert.CloseCommand}"
                       DockPanel.Dock="Right"
                       Style="{StaticResource MaterialDesignIconForegroundButton}"
                       Visibility="{TemplateBinding ShowCloseButton, Converter={x:Static converters:BooleanToVisibilityConverter.CollapsedInstance}}">
@@ -77,7 +78,7 @@
           <ControlTemplate.Triggers>
             <Trigger Property="Title" Value="{x:Null}">
               <Setter TargetName="Icon" Property="VerticalAlignment" Value="{Binding VerticalContentAlignment, RelativeSource={RelativeSource TemplatedParent}}" />
-              <Setter TargetName="PART_CloseButton" Property="VerticalAlignment" Value="{Binding VerticalContentAlignment, RelativeSource={RelativeSource TemplatedParent}}" />
+              <Setter TargetName="CloseButton" Property="VerticalAlignment" Value="{Binding VerticalContentAlignment, RelativeSource={RelativeSource TemplatedParent}}" />
               <Setter TargetName="Title" Property="Visibility" Value="Collapsed" />
             </Trigger>
             <Trigger Property="wpf:ElevationAssist.Elevation" Value="Dp0">

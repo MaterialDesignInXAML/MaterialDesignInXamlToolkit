@@ -14,16 +14,21 @@ public enum Severity
 /// <summary>
 /// Displays a short message, tinted with the semantic color matching its <see cref="Severity"/>.
 /// </summary>
-[TemplatePart(Name = CloseButtonPartName, Type = typeof(ButtonBase))]
 public class Alert : ContentControl
 {
-    public const string CloseButtonPartName = "PART_CloseButton";
-
-    private ButtonBase? _closeButton;
+    /// <summary>
+    /// Raises <see cref="CloseClick"/> on the enclosing <see cref="Alert"/>. Usable from any button inside the alert.
+    /// </summary>
+    public static readonly RoutedCommand CloseCommand = new();
 
     static Alert()
     {
         DefaultStyleKeyProperty.OverrideMetadata(typeof(Alert), new FrameworkPropertyMetadata(typeof(Alert)));
+    }
+
+    public Alert()
+    {
+        CommandBindings.Add(new CommandBinding(CloseCommand, CloseCommandHandler));
     }
 
     public Severity Severity
@@ -69,7 +74,7 @@ public class Alert : ContentControl
         DependencyProperty.Register(nameof(IconKind), typeof(PackIconKind?), typeof(Alert), new PropertyMetadata(null));
 
     /// <summary>
-    /// Shows a close button; clicking it raises <see cref="CloseClick"/>. Hiding the alert is up to the handler.
+    /// Shows a close button; clicking it executes <see cref="CloseCommand"/>, which raises <see cref="CloseClick"/>. Hiding the alert is up to the handler.
     /// </summary>
     public bool ShowCloseButton
     {
@@ -90,18 +95,7 @@ public class Alert : ContentControl
     public static readonly RoutedEvent CloseClickEvent =
         EventManager.RegisterRoutedEvent(nameof(CloseClick), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(Alert));
 
-    public override void OnApplyTemplate()
-    {
-        _closeButton?.Click -= CloseButtonOnClick;
-
-        _closeButton = GetTemplateChild(CloseButtonPartName) as ButtonBase;
-
-        _closeButton?.Click += CloseButtonOnClick;
-
-        base.OnApplyTemplate();
-    }
-
-    private void CloseButtonOnClick(object sender, RoutedEventArgs e)
+    private void CloseCommandHandler(object sender, ExecutedRoutedEventArgs e)
     {
         RaiseEvent(new RoutedEventArgs(CloseClickEvent, this));
         e.Handled = true;

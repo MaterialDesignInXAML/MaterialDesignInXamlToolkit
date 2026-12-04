@@ -9,7 +9,7 @@
                  Style="{StaticResource MaterialDesignHeadline6TextBlock}"
                  Text="Closable alerts" />
       <TextBlock Margin="0,0,0,8"
-                 Text="The close button only raises the CloseClick event. Hiding or removing the alert is up to your handler."
+                 Text="The close button only raises the CloseClick event. Hiding or removing the alert is up to your handler. Your own buttons can raise it too via Alert.CloseCommand."
                  TextWrapping="Wrap" />
       <WrapPanel>
         <WrapPanel.Resources>
@@ -31,6 +31,20 @@
                                 Content="This alert can be dismissed as well."
                                 Severity="Warning"
                                 ShowCloseButton="True" />
+        </smtx:XamlDisplay>
+        <smtx:XamlDisplay UniqueKey="AlertExamples_CloseCommand">
+          <materialDesign:Alert x:Name="CommandAlert"
+                                Title="Custom close button"
+                                CloseClick="Alert_OnCloseClick"
+                                Severity="Success">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock VerticalAlignment="Center" Text="Any button can close me." />
+              <Button Margin="8,0,0,0"
+                      Command="{x:Static materialDesign:Alert.CloseCommand}"
+                      Content="DISMISS"
+                      Style="{StaticResource MaterialDesignFlatButton}" />
+            </StackPanel>
+          </materialDesign:Alert>
         </smtx:XamlDisplay>
       </WrapPanel>
       <Button HorizontalAlignment="Left"
