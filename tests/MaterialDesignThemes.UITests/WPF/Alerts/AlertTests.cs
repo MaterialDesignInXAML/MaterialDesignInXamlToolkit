@@ -36,7 +36,7 @@ public class AlertTests : TestBase
 
         await Assert.That(await alert.GetForegroundColor()).IsEqualTo(foreground);
         await Assert.That(await tint.GetVisibility()).IsEqualTo(Visibility.Collapsed);
-        await Assert.That(await icon.GetProperty<PackIconKind>(nameof(Wpf.PackIcon.Kind))).IsEqualTo(PackIconKind.NoteTextOutline);
+        await Assert.That(await icon.GetVisibility()).IsEqualTo(Visibility.Collapsed);
     }
 
     [Test]
