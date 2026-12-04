@@ -9,6 +9,7 @@
 
   <Style x:Key="MaterialDesignAlert" TargetType="{x:Type wpf:Alert}">
     <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="4" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}" />
     <Setter Property="HorizontalAlignment" Value="Left" />
