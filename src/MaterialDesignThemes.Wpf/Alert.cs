@@ -42,10 +42,10 @@ public class Alert : ContentControl
     }
 
     public static readonly DependencyProperty CornerRadiusProperty =
-        DependencyProperty.Register(nameof(CornerRadius), typeof(CornerRadius), typeof(Alert), new PropertyMetadata(new CornerRadius(4)));
+        DependencyProperty.Register(nameof(CornerRadius), typeof(CornerRadius), typeof(Alert), new PropertyMetadata(new CornerRadius(0)));
 
     /// <summary>
-    /// Optional bold heading shown above the content. Null hides it.
+    /// Optional heading shown above the content. Null hides it.
     /// </summary>
     public object? Title
     {
