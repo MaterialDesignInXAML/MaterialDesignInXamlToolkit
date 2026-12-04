@@ -38,6 +38,22 @@
                                 Severity="Error" />
         </smtx:XamlDisplay>
       </WrapPanel>
+      <WrapPanel>
+        <smtx:XamlDisplay UniqueKey="AlertExamples_TitleObject">
+          <materialDesign:Alert Content="This Alert has a custom object as its title." Severity="Info">
+            <materialDesign:Alert.Title>
+              <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Margin="0,0,8,0"
+                                         VerticalAlignment="Center"
+                                         Kind="Star" />
+                <TextBlock VerticalAlignment="Center"
+                           FontWeight="Bold"
+                           Text="Custom title" />
+              </StackPanel>
+            </materialDesign:Alert.Title>
+          </materialDesign:Alert>
+        </smtx:XamlDisplay>
+      </WrapPanel>
     </StackPanel>
   </materialDesign:Card>
 </UserControl>
