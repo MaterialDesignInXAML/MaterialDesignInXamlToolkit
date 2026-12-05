@@ -47,6 +47,8 @@ Comprehensive and easy to use Material Design theme and control library for the 
 > [!NOTE]
 > See the [full starting guide](https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/wiki/Getting-Started) for more in-depth information.
 
+To try the demo applications without compiling the source, download the precompiled demo from the [latest release](https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/releases/latest).
+
 This quick guide assumes you have already created a WPF project and are using Microsoft Visual Studio 2022.
 
 * Install the toolkit through the visual NuGet package manager in Visual Studio or use the following command:
@@ -105,14 +107,7 @@ To use the internal namespace in XAML:
 
 ## Building the source
 
-To build the project, following is required:
-* Microsoft Visual Studio 2022
-* .NET desktop development workload
-
-This repository also contains 3 different demo applications:
-* `MaterialDesignDemo` - Reference WPF app with Material Design 2 styling, this contains all controls and is a recommended tool when developing apps with this library
-* `MaterialDesign3Demo` - Reference WPF app with Material Design 3 styling, under development
-* `MahAppsDragablzDemo` - Demo app for combining with Dragablz and MahApps
+See [Compiling from source](https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/wiki/Compiling-From-Source) for build requirements and instructions for running the demo applications.
 
 ## Screenshots
 
