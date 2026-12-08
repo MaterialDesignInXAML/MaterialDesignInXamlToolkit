@@ -132,6 +132,23 @@ public class SplitButtonTests : TestBase
     }
 
     [Test]
+    [DoesNotRequireInteraction]
+    public async Task SplitButton_WhenDisabled_DoesNotDoubleDimRightButton()
+    {
+        IVisualElement<SplitButton> splitButton = await LoadXaml<SplitButton>("""
+            <materialDesign:SplitButton Content="Split Button"
+                                        IsEnabled="False" />
+            """);
+
+        IVisualElement<Button> leftButton = await splitButton.GetElement<Button>("PART_LeftButton");
+        IVisualElement<Button> rightButton = await splitButton.GetElement<Button>("PART_RightButton");
+
+        await Assert.That(await rightButton.GetIsEnabled()).IsFalse();
+        await Assert.That(await leftButton.GetOpacity()).IsLessThan(1);
+        await Assert.That(await rightButton.GetOpacity()).IsEqualTo(1);
+    }
+
+    [Test]
     public async Task SplitButton_ClickingPopupContent_DoesNotExecuteSplitButtonClick()
     {
         //Arrange
