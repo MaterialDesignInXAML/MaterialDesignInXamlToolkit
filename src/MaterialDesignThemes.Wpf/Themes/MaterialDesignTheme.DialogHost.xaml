@@ -15,7 +15,12 @@
     <Setter Property="StaysOpen" Value="True" />
   </Style>
 
+  <Style x:Key="MaterialDesignDialogHostCard" TargetType="wpf:Card" BasedOn="{StaticResource {x:Type wpf:Card}}">
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Background}" />
+  </Style>
+
   <Style TargetType="{x:Type wpf:DialogHost}">
+    <Setter Property="DialogCardStyle" Value="{StaticResource MaterialDesignDialogHostCard}" />
     <Setter Property="DialogMargin" Value="35" />
     <Setter Property="DialogTheme" Value="Inherit" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -193,19 +198,9 @@
                           IsTabStop="False"
                           Opacity="0"
                           RenderTransformOrigin=".5,.5"
-                          Tag="{TemplateBinding DialogBackground}"
+                          Style="{TemplateBinding DialogCardStyle}"
                           TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                           UniformCornerRadius="{TemplateBinding DialogContentUniformCornerRadius}">
-                  <wpf:Card.Style>
-                    <Style TargetType="wpf:Card" BasedOn="{StaticResource {x:Type wpf:Card}}">
-                      <Setter Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource Self}}" />
-                      <Style.Triggers>
-                        <Trigger Property="Tag" Value="{x:Null}">
-                          <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Background}" />
-                        </Trigger>
-                      </Style.Triggers>
-                    </Style>
-                  </wpf:Card.Style>
                   <wpf:Card.RenderTransform>
                     <TransformGroup>
                       <ScaleTransform x:Name="CardScaleTransform" ScaleX="0" ScaleY="0" />
@@ -265,6 +260,9 @@
             <Trigger Property="IsOpen" Value="True">
               <Setter TargetName="PART_ContentCoverGrid" Property="IsHitTestVisible" Value="True" />
             </Trigger>
+            <DataTrigger Binding="{Binding DialogBackground, RelativeSource={RelativeSource Self}, Converter={x:Static convertersInternal:IsNotNullConverter.Instance}}" Value="True">
+              <Setter TargetName="PART_PopupContentElement" Property="Background" Value="{Binding DialogBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+            </DataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -273,6 +271,7 @@
   </Style>
 
   <Style x:Key="MaterialDesignEmbeddedDialogHost" TargetType="{x:Type wpf:DialogHost}">
+    <Setter Property="DialogCardStyle" Value="{StaticResource MaterialDesignDialogHostCard}" />
     <Setter Property="DialogMargin" Value="35" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="Placement" Value="Center" />
@@ -472,7 +471,7 @@
                         KeyboardNavigation.TabNavigation="Cycle"
                         Opacity="0"
                         RenderTransformOrigin=".5,.5"
-                        Tag="{TemplateBinding DialogBackground}"
+                        Style="{TemplateBinding DialogCardStyle}"
                         TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                         UniformCornerRadius="{TemplateBinding DialogContentUniformCornerRadius}">
                 <wpf:Card.RenderTransform>
@@ -480,16 +479,6 @@
                     <ScaleTransform x:Name="CardScaleTransform" ScaleX="0" ScaleY="0" />
                   </TransformGroup>
                 </wpf:Card.RenderTransform>
-                <wpf:Card.Style>
-                  <Style TargetType="wpf:Card" BasedOn="{StaticResource {x:Type wpf:Card}}">
-                    <Setter Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource Self}}" />
-                    <Style.Triggers>
-                      <Trigger Property="Tag" Value="{x:Null}">
-                        <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Background}" />
-                      </Trigger>
-                    </Style.Triggers>
-                  </Style>
-                </wpf:Card.Style>
               </wpf:Card>
             </Grid>
           </Grid>
@@ -497,6 +486,10 @@
             <Trigger Property="IsOpen" Value="True">
               <Setter TargetName="PART_ContentCoverGrid" Property="IsHitTestVisible" Value="True" />
             </Trigger>
+            <!-- Template trigger outranks card style setters, so DialogBackground wins over any DialogCardStyle -->
+            <DataTrigger Binding="{Binding DialogBackground, RelativeSource={RelativeSource Self}, Converter={x:Static convertersInternal:IsNotNullConverter.Instance}}" Value="True">
+              <Setter TargetName="PART_PopupContentElement" Property="Background" Value="{Binding DialogBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+            </DataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
