@@ -228,6 +228,7 @@ public class DialogHostTests : TestBase
     }
 
     [Test]
+    [DoesNotRequireInteraction]
     public async Task DialogCardStyle_IsAppliedToPopupCard()
     {
         IVisualElement grid = await LoadXaml<Grid>("""
