@@ -278,4 +278,39 @@ public class NumericUpDownTests : TestBase
         await Assert.That(valueBeforeLostFocus.ToString()).IsEqualTo("2");
         await Assert.That(valueAfterLostFocus.ToString()).IsEqualTo("4");
     }
+
+    [Test]
+    [Description("Issue 4132")]
+    [DoesNotRequireInteraction]
+    public async Task NumericUpDown_WhenBoundValueSetWhileCollapsed_ShowsBoundValueWhenVisible()
+    {
+        //Arrange
+        var userControl = await LoadUserControl<CollapsedBoundNumericUpDown>();
+        var numericUpDown = await userControl.GetElement<NumericUpDown>();
+
+        //Act
+        // Set the bound value from a background thread, then reveal the control before the binding update is processed
+        static void LoadValue(NumericUpDown numericUpDown)
+        {
+            var viewModel = (BoundNumericUpDownViewModel)numericUpDown.DataContext;
+            Task.Run(() => viewModel.Value = 600).GetAwaiter().GetResult();
+            numericUpDown.Visibility = Visibility.Visible;
+        }
+        await numericUpDown.RemoteExecute(LoadValue);
+        var textBox = await numericUpDown.GetElement<TextBox>("PART_TextBox");
+
+        //Assert
+        await Wait.For(async () =>
+        {
+            await Assert.That(await numericUpDown.GetValue()).IsEqualTo(600);
+            await Assert.That(await textBox.GetText()).IsEqualTo("600");
+            int viewModelValue = await numericUpDown.RemoteExecute(GetViewModelValue);
+            await Assert.That(viewModelValue).IsEqualTo(600);
+        });
+
+        static int GetViewModelValue(NumericUpDown numericUpDown)
+        {
+            return ((BoundNumericUpDownViewModel)numericUpDown.DataContext).Value;
+        }
+    }
 }
