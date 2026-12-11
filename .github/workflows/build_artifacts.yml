@@ -36,6 +36,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # XAMLTest ships an x64 apphost, which needs an x64 runtime even on an ARM64 runner.
+      - name: Setup x64 .NET for XAMLTest
+        if: ${{ matrix.arch == 'arm64' }}
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.x
+          architecture: x64
+          skip-lts-prepass: true
+
+      - name: Configure XAMLTest runtime
+        if: ${{ matrix.arch == 'arm64' }}
+        run: '"DOTNET_ROOT_X64=$env:DOTNET_ROOT" >> $env:GITHUB_ENV'
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
@@ -66,6 +79,11 @@ jobs:
           Start-Sleep -Seconds 2
           Get-Process -Name StartMenuExperienceHost, SearchHost -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 2
+
+      - name: Verify ARM64 UI test startup
+        if: ${{ matrix.arch == 'arm64' }}
+        timeout-minutes: 2
+        run: dotnet test --project tests\MaterialDesignThemes.UITests\MaterialDesignThemes.UITests.csproj --configuration ${{ inputs.build-configuration }} --no-build --treenode-filter "/*/*/DecimalUpDownTests/MaxAndMinAssignments_CoerceValueToBeInRange" --minimum-expected-tests 1 --no-ansi --no-progress
 
       - name: Test
         timeout-minutes: ${{ matrix.arch == 'arm64' && 30 || 20 }}
