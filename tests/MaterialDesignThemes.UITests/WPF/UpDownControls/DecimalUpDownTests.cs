@@ -30,8 +30,8 @@ public class DecimalUpDownTests: TestBase
         await plusButton.LeftClick();
         await Wait.For(async () =>
         {
-            await Assert.That(await textBox.GetText()).IsEqualTo(Convert.ToString(1.1, CultureInfo.GetCultureInfo(culture)));
-            await Assert.That(await numericUpDown.GetValue()).IsEqualTo((decimal)1.1);
+            await Assert.That(await textBox.GetText()).IsEqualTo(Convert.ToString(1.1m, CultureInfo.GetCultureInfo(culture)));
+            await Assert.That(await numericUpDown.GetValue()).IsEqualTo(1.1m);
         });
 
         await minusButton.LeftClick();
