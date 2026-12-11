@@ -88,6 +88,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         Height="{Binding ElementName=PART_LeftButton, Path=ActualHeight}"
                         IsHitTestVisible="True"
+                        Opacity="1"
                         Padding="{TemplateBinding Padding}"
                         Style="{TemplateBinding ButtonStyle}"
                         VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
