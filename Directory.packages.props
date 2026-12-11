@@ -30,9 +30,11 @@
     <PackageVersion Include="ShowMeTheXAML.AvalonEdit" Version="2.1.1" />
     <PackageVersion Include="ShowMeTheXAML.MSBuild" Version="2.1.1" />
     <PackageVersion Include="System.CommandLine" Version="2.0.12" />
+    <PackageVersion Update="System.CommandLine" Version="3.0.1" Condition="'$(MSBuildProjectName)' == 'MaterialDesignThemes.UITests'" />
     <PackageVersion Include="System.Memory" Version="4.6.3" />
     <PackageVersion Include="System.Net.Http" Version="4.3.4" />
     <PackageVersion Include="System.Private.Uri" Version="4.3.2" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="System.ValueTuple" Version="4.6.2" />
     <PackageVersion Include="System.Text.RegularExpressions" Version="4.3.1" />
     <PackageVersion Include="TUnit" Version="1.72.10" />

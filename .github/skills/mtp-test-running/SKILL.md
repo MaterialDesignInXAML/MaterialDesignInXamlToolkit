@@ -9,12 +9,11 @@ Use this skill when you need to run or suggest test commands in this repository.
 
 ## Repository-specific runner setup
 
-1. Test projects use `UseMicrosoftTestingPlatformRunner=true`.
-2. Test projects also set `TestingPlatformDotnetTestSupport=true`.
-3. `global.json` does **not** opt into `test.runner = Microsoft.Testing.Platform`.
-4. That means this repo currently uses `dotnet test` in the legacy CLI mode while delegating execution to MTP-backed test applications.
-5. Runner-specific arguments must therefore be passed after an extra `--`.
-6. Do **not** rely on top-level `dotnet test --filter ...` for these projects.
+1. Test projects use TUnit and Microsoft.Testing.Platform.
+2. `global.json` opts into `test.runner = Microsoft.Testing.Platform` with the .NET 11 SDK.
+3. Select projects with `--project` or solutions with `--solution`, not positional paths.
+4. Pass runner-specific arguments directly, without an extra `--`.
+5. Use `--treenode-filter`, not the VSTest `--filter` option.
 
 ## Strong preferences
 
@@ -41,25 +40,26 @@ Format:
 ### Example targeted non-UI test run
 
 ```powershell
-dotnet test tests\MaterialDesignThemes.Wpf.Tests\MaterialDesignThemes.Wpf.Tests.csproj -c Release --no-build -- --treenode-filter "/*/*/AutomationPropertiesNameConverterTests/*" --minimum-expected-tests 1 --no-ansi --no-progress
+dotnet test --project tests\MaterialDesignThemes.Wpf.Tests\MaterialDesignThemes.Wpf.Tests.csproj -c Release --no-build --treenode-filter "/*/*/AutomationPropertiesNameConverterTests/*" --minimum-expected-tests 1 --no-ansi --no-progress
 ```
 
 ### Example targeted UI validation
 
 ```powershell
-dotnet test tests\MaterialDesignThemes.UITests\MaterialDesignThemes.UITests.csproj -c Release --no-build -- --treenode-filter "/*/*/DecimalUpDownTests/(NumericButtons_WithMaximum_DisablesPlusButton)|(NumericButtons_WithMinimum_DisablesMinusButton)" --minimum-expected-tests 2 --no-ansi --no-progress
+dotnet test --project tests\MaterialDesignThemes.UITests\MaterialDesignThemes.UITests.csproj -c Release --no-build --treenode-filter "/*/*/DecimalUpDownTests/(NumericButtons_WithMaximum_DisablesPlusButton)|(NumericButtons_WithMinimum_DisablesMinusButton)" --minimum-expected-tests 2 --no-ansi --no-progress
 ```
 
 ### Verify a UI filter before running
 
 ```powershell
-tests\MaterialDesignThemes.UITests\bin\Release\net10.0-windows\MaterialDesignThemes.UITests.exe --list-tests --no-ansi --treenode-filter "/*/*/DecimalUpDownTests/(NumericButtons_WithMaximum_DisablesPlusButton)|(NumericButtons_WithMinimum_DisablesMinusButton)"
+dotnet test --project tests\MaterialDesignThemes.UITests\MaterialDesignThemes.UITests.csproj -c Release --no-build --list-tests text --no-ansi --treenode-filter "/*/*/DecimalUpDownTests/(NumericButtons_WithMaximum_DisablesPlusButton)|(NumericButtons_WithMinimum_DisablesMinusButton)"
 ```
 
 ## Mistakes to avoid
 
 - Using top-level `dotnet test --filter ...` for these MTP-backed projects.
-- Passing runner-specific flags before the extra `--`.
+- Using positional project/solution paths or an extra `--` with the native MTP CLI.
+- Omitting the `text` or `json` format before other options after `--list-tests`.
 - Running broad UI suites when one or two targeted tests are enough.
 - Forgetting `--minimum-expected-tests`, which can hide a bad filter.
 

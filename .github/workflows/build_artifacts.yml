@@ -43,6 +43,7 @@ jobs:
             8.x
             9.x
             10.x
+            11.x
 
       - name: Restore dependencies
         run: dotnet restore ${{ env.solution }}
@@ -68,14 +69,14 @@ jobs:
 
       - name: Test
         timeout-minutes: ${{ matrix.arch == 'arm64' && 30 || 20 }}
-        run: dotnet test ${{ env.solution }} --configuration ${{ inputs.build-configuration }} --no-build
+        run: dotnet test --solution ${{ env.solution }} --configuration ${{ inputs.build-configuration }} --no-build
 
       - name: Upload Screenshots
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
             name: Screenshots-${{ github.run_number }}${{ matrix.arch != 'x64' && format('-{0}', matrix.arch) || '' }}
-            path: ${{ github.workspace }}\tests\MaterialDesignThemes.UITests\bin\${{ inputs.build-configuration }}\net10.0-windows\Screenshots
+            path: ${{ github.workspace }}\tests\MaterialDesignThemes.UITests\bin\${{ inputs.build-configuration }}\net11.0-windows\Screenshots
             if-no-files-found: ignore
 
       - name: Build NuGets
