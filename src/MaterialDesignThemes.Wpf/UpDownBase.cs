@@ -246,7 +246,10 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     {
         if (_textBoxField is { } textBoxField)
         {
-            if (TryParse(textBoxField.Text, CultureInfo.CurrentCulture, out T? value))
+            // Skip when the text just mirrors Value: writing it back would push a coerced value to a TwoWay binding source
+            // and overwrite a pending source update (e.g. one raised from a background thread).
+            if (TryParse(textBoxField.Text, CultureInfo.CurrentCulture, out T? value)
+                && Compare(ClampValue(value), Value) != 0)
             {
                 _isTextChanging = true;
                 SetCurrentValue(ValueProperty, ClampValue(value));
