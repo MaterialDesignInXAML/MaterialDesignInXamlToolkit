@@ -44,16 +44,6 @@ jobs:
             9.x
             10.x
 
-      # XAMLTest ships an x64-only host (XAMLTest.exe) used by the UI tests; give it an x64 runtime on arm64
-      - name: Setup x64 .NET runtime for XAMLTest
-        if: ${{ matrix.arch == 'arm64' }}
-        shell: pwsh
-        run: |
-          Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile "$env:RUNNER_TEMP\dotnet-install.ps1"
-          & "$env:RUNNER_TEMP\dotnet-install.ps1" -Channel 10.0 -Runtime dotnet -Architecture x64 -InstallDir "$env:RUNNER_TEMP\dotnet-x64" -NoPath
-          & "$env:RUNNER_TEMP\dotnet-install.ps1" -Channel 10.0 -Runtime windowsdesktop -Architecture x64 -InstallDir "$env:RUNNER_TEMP\dotnet-x64" -NoPath
-          "DOTNET_ROOT_X64=$env:RUNNER_TEMP\dotnet-x64" >> $env:GITHUB_ENV
-
       - name: Restore dependencies
         run: dotnet restore ${{ env.solution }}
 
