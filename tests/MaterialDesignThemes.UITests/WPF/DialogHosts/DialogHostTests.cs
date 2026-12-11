@@ -228,6 +228,58 @@ public class DialogHostTests : TestBase
     }
 
     [Test]
+    [DoesNotRequireInteraction]
+    public async Task DialogCardStyle_IsAppliedToPopupCard()
+    {
+        IVisualElement grid = await LoadXaml<Grid>("""
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+              </Grid.ColumnDefinitions>
+              <Grid.Resources>
+                <Style x:Key="TestCardStyle"
+                       TargetType="materialDesign:Card"
+                       BasedOn="{StaticResource MaterialDesignDialogHostCard}">
+                  <Setter Property="Background" Value="Blue" />
+                </Style>
+              </Grid.Resources>
+
+              <materialDesign:DialogHost x:Name="DialogHost1"
+                                         IsOpen="True"
+                                         DialogCardStyle="{StaticResource TestCardStyle}">
+                <materialDesign:DialogHost.DialogContent>
+                  <TextBlock Text="Some Text" />
+                </materialDesign:DialogHost.DialogContent>
+              </materialDesign:DialogHost>
+
+              <materialDesign:DialogHost x:Name="DialogHost2"
+                                         Grid.Column="1"
+                                         IsOpen="True"
+                                         Style="{StaticResource MaterialDesignEmbeddedDialogHost}"
+                                         DialogCardStyle="{StaticResource TestCardStyle}">
+                <materialDesign:DialogHost.DialogContent>
+                  <TextBlock Text="Some Text" />
+                </materialDesign:DialogHost.DialogContent>
+              </materialDesign:DialogHost>
+
+            </Grid>
+            """);
+
+        var dialogHost1 = await grid.GetElement<DialogHost>("DialogHost1");
+        var dialogHost2 = await grid.GetElement<DialogHost>("DialogHost2");
+
+        await Wait.For(async () =>
+        {
+            var card1 = await dialogHost1.GetElement<Card>("PART_PopupContentElement");
+            var card2 = await dialogHost2.GetElement<Card>("PART_PopupContentElement");
+
+            await Assert.That(await card1.GetBackgroundColor()).IsEqualTo(Colors.Blue);
+            await Assert.That(await card2.GetBackgroundColor()).IsEqualTo(Colors.Blue);
+        });
+    }
+
+    [Test]
     [Arguments(BaseTheme.Inherit)]
     [Arguments(BaseTheme.Dark)]
     [Arguments(BaseTheme.Light)]
