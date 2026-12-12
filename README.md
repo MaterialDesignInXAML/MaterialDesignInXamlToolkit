@@ -108,6 +108,7 @@ To use the internal namespace in XAML:
 To build the project, following is required:
 * Microsoft Visual Studio 2022
 * .NET desktop development workload
+* .NET 11 SDK (as specified in `global.json`) and .NET 8 and 10 runtimes for the multi-targeted tests
 
 This repository also contains 3 different demo applications:
 * `MaterialDesignDemo` - Reference WPF app with Material Design 2 styling, this contains all controls and is a recommended tool when developing apps with this library
