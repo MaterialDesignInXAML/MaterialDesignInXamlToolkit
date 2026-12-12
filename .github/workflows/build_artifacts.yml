@@ -36,19 +36,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # XAMLTest ships an x64 apphost, which needs an x64 runtime even on an ARM64 runner.
-      - name: Setup x64 .NET for XAMLTest
-        if: ${{ matrix.arch == 'arm64' }}
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 11.x
-          architecture: x64
-          skip-lts-prepass: true
-
-      - name: Configure XAMLTest runtime
-        if: ${{ matrix.arch == 'arm64' }}
-        run: '"DOTNET_ROOT_X64=$env:DOTNET_ROOT" >> $env:GITHUB_ENV'
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
