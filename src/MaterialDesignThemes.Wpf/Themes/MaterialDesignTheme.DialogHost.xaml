@@ -323,6 +323,10 @@
                           </EasingDoubleKeyFrame.EasingFunction>
                         </EasingDoubleKeyFrame>
                       </DoubleAnimationUsingKeyFrames>
+                      <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_DialogHostRoot"
+                                                     Storyboard.TargetProperty="(internal:VisualStateMonitor.CurrentState)">
+                        <DiscreteObjectKeyFrame KeyTime="0:0:0.3" Value="{x:Static wpf:DialogHost.OpenStateName}" />
+                      </ObjectAnimationUsingKeyFrames>
                     </Storyboard>
                   </VisualTransition>
                   <VisualTransition From="{x:Static wpf:DialogHost.OpenStateName}" To="{x:Static wpf:DialogHost.ClosedStateName}">
@@ -365,6 +369,10 @@
                           </EasingDoubleKeyFrame.EasingFunction>
                         </EasingDoubleKeyFrame>
                       </DoubleAnimationUsingKeyFrames>
+                      <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_DialogHostRoot"
+                                                     Storyboard.TargetProperty="(internal:VisualStateMonitor.CurrentState)">
+                        <DiscreteObjectKeyFrame KeyTime="0:0:0.3" Value="{x:Static wpf:DialogHost.ClosedStateName}" />
+                      </ObjectAnimationUsingKeyFrames>
                     </Storyboard>
                   </VisualTransition>
                 </VisualStateGroup.Transitions>
@@ -391,6 +399,10 @@
                                      Storyboard.TargetProperty="ScaleY"
                                      To="1"
                                      Duration="0" />
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_DialogHostRoot"
+                                                   Storyboard.TargetProperty="(internal:VisualStateMonitor.CurrentState)">
+                      <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static wpf:DialogHost.OpenStateName}" />
+                    </ObjectAnimationUsingKeyFrames>
                   </Storyboard>
                 </VisualState>
                 <VisualState Name="{x:Static wpf:DialogHost.ClosedStateName}">
@@ -404,6 +416,10 @@
                                      Storyboard.TargetProperty="Opacity"
                                      To="0"
                                      Duration="0" />
+                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_DialogHostRoot"
+                                                   Storyboard.TargetProperty="(internal:VisualStateMonitor.CurrentState)">
+                      <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static wpf:DialogHost.ClosedStateName}" />
+                    </ObjectAnimationUsingKeyFrames>
                   </Storyboard>
                 </VisualState>
               </VisualStateGroup>

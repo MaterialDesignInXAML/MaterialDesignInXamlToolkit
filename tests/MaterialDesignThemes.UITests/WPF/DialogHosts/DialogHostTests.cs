@@ -22,9 +22,14 @@ public class DialogHostTests : TestBase
 
     [Test]
     [DoesNotRequireInteraction]
-    public async Task WaitForOpenAndClosed_CompletesAfterDialogAnimates()
+    [MethodDataSource(nameof(DialogHostStyles))]
+    public async Task WaitForOpenAndClosed_CompletesAfterDialogAnimates(string? dialogHostStyle)
     {
         var dialogHost = await LoadXaml<DialogHost>("<materialDesign:DialogHost />");
+        if (dialogHostStyle is not null)
+        {
+            await dialogHost.RemoteExecute(SetDialogHostStyle, dialogHostStyle);
+        }
 
         await dialogHost.RemoteExecute(OpenAndWaitForCompletion);
         await Assert.That(dialogHost.GetIsOpen()).IsTrue();
