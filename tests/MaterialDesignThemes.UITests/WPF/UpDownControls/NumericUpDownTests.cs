@@ -290,10 +290,10 @@ public class NumericUpDownTests : TestBase
 
         //Act
         // Set the bound value from a background thread, then reveal the control before the binding update is processed
-        static void LoadValue(NumericUpDown numericUpDown)
+        static async Task LoadValue(NumericUpDown numericUpDown)
         {
             var viewModel = (BoundNumericUpDownViewModel)numericUpDown.DataContext;
-            Task.Run(() => viewModel.Value = 600).GetAwaiter().GetResult();
+            await Task.Run(() => viewModel.Value = 600);
             numericUpDown.Visibility = Visibility.Visible;
         }
         await numericUpDown.RemoteExecute(LoadValue);
