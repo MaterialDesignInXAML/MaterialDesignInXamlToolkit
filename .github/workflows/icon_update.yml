@@ -24,7 +24,7 @@ jobs:
         runs-on: windows-latest
 
         steps:
-            - uses: actions/checkout@v7
+            - uses: actions/checkout@v7.0.1
             
             - name: Run Icon Generation
               run: dotnet run -c Release -- icons

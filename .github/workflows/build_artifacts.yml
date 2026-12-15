@@ -29,12 +29,12 @@ jobs:
       solution: MaterialDesignToolkit.Full.slnx
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: |
             8.x
@@ -57,7 +57,7 @@ jobs:
 
       - name: Upload Screenshots
         if: ${{ always() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
             name: Screenshots-${{ github.run_number }}
             path: ${{ github.workspace }}\tests\MaterialDesignThemes.UITests\bin\${{ inputs.build-configuration }}\net10.0-windows\Screenshots
@@ -67,19 +67,19 @@ jobs:
         run: .\build\BuildNugets.ps1 -MDIXVersion ${{ inputs.mdix-version }} -MDIXColorsVersion ${{ inputs.mdix-colors-version }} -MDIXMahAppsVersion ${{ inputs.mdix-mahapps-version }}
 
       - name: Upload NuGets
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
             name: NuGets
             path: "*.nupkg"
 
       - name: Upload Demo App
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
             name: DemoApp
             path: "src/MainDemo.Wpf/bin/${{ env.buildConfiguration }}"
 
       - name: Upload Demo3 App
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
             name: Demo3App
             path: "src/MaterialDesign3.Demo.Wpf/bin/${{ env.buildConfiguration }}"

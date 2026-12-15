@@ -65,7 +65,7 @@ jobs:
 
     steps:
       - name: Download NuGet Artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: NuGets
           path: nugets
