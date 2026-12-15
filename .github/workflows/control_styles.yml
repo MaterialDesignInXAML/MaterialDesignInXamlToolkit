@@ -5,6 +5,10 @@ on:
     #   branches: [ master ]
     workflow_dispatch:
 
+# The wiki push below uses the SA_TOKEN secret, the job token only checks out.
+permissions:
+    contents: read
+
 jobs:
     build:
         runs-on: ubuntu-latest

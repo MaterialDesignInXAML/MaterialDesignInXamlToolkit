@@ -7,6 +7,11 @@ on:
 jobs:
   stale:
     runs-on: ubuntu-latest
+    # actions/stale: labels, comments and closes, and keeps its state in the actions cache
+    permissions:
+      actions: write
+      issues: write
+      pull-requests: write
     steps:
       - uses: actions/stale@v11
         with:

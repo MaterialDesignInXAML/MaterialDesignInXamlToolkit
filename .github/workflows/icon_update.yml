@@ -8,6 +8,10 @@ on:
 env:
     GH_TOKEN: ${{ secrets.SA_PAT }}
 
+# git push of the icon branch rides the checkout's job token, gh uses SA_PAT
+permissions:
+    contents: write
+
 defaults:
     run:
         shell: pwsh

@@ -12,6 +12,11 @@ env:
   solution: MaterialDesignToolkit.Full.slnx
   GITHUB_TOKEN: ${{ secrets.SA_PAT }}
 
+# gh calls use SA_PAT through GITHUB_TOKEN above, the job token only reads,
+# except for the wiki push.
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh
@@ -42,6 +47,11 @@ jobs:
   build_release_notes:
     runs-on: ubuntu-latest
     name: Generate Release Notes
+    # GitHubHelper only lists the milestone's issues and pull requests
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
 
     steps:
       - name: Get Contributors
@@ -91,6 +101,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Download NuGet Artifacts
         uses: actions/download-artifact@v8
@@ -165,6 +176,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     name: Update Wiki
+    # git push to the wiki with the checkout's job token
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout Wiki Repo
@@ -267,6 +281,8 @@ jobs:
       # https://github.com/valeriobelli/gh-milestone/issues/15
       # As of version 2.1.0 the -R doesn't appear to output valid json when filtering. So still using the checkout.
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Close Milestone
         run: |
