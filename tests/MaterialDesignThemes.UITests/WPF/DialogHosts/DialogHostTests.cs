@@ -88,7 +88,7 @@ public class DialogHostTests : TestBase
     [Test]
     public async Task OnOpenDialog_OverlayCoversContent()
     {
-        IVisualElement dialogHost = await LoadUserControl<WithCounter>();
+        IVisualElement<DialogHost> dialogHost = (await LoadUserControl<WithCounter>()).As<DialogHost>();
         var overlay = await dialogHost.GetElement<Grid>("PART_ContentCoverGrid");
 
         var resultTextBlock = await dialogHost.GetElement<TextBlock>("ResultTextBlock");
@@ -100,44 +100,34 @@ public class DialogHostTests : TestBase
 
         var showDialogButton = await dialogHost.GetElement<Button>("ShowDialogButton");
         await showDialogButton.LeftClick();
+        await dialogHost.WaitForOpened();
 
         var closeDialogButton = await dialogHost.GetElement<Button>("CloseDialogButton");
-        await Wait.For(async () => await closeDialogButton.GetIsVisible() == true);
 
         await testOverlayButton.LeftClick();
         await Wait.For(async () => await resultTextBlock.GetText() == "Clicks: 1");
-        await Task.Delay(200, TestContext.Current!.Execution.CancellationToken);
         await closeDialogButton.LeftClick();
+        await dialogHost.WaitForClosed();
+        await Assert.That(await overlay.GetVisibility()).IsNotEqualTo(Visibility.Visible);
 
-        var retry = new Retry(5, TimeSpan.FromSeconds(5));
-        try
-        {
-            await Wait.For(async () => await overlay.GetVisibility() != Visibility.Visible, retry);
-        }
-        catch (TimeoutException)
-        {
-            await closeDialogButton.LeftClick();
-            await Wait.For(async () => await overlay.GetVisibility() != Visibility.Visible, retry);
-        }
         await testOverlayButton.LeftClick();
         await Wait.For(async () =>
         {
             await Assert.That((await resultTextBlock.GetText())!).IsEqualTo("Clicks: 2");
-        }, retry);
+        });
     }
 
     [Test]
     [Description("Issue 2282")]
     public async Task ClosingDialogWithIsOpenProperty_ShouldRaiseDialogClosingEvent()
     {
-        IVisualElement dialogHost = await LoadUserControl<ClosingEventCounter>();
+        IVisualElement<DialogHost> dialogHost = (await LoadUserControl<ClosingEventCounter>()).As<DialogHost>();
         var showButton = await dialogHost.GetElement<Button>("ShowDialogButton");
         var closeButton = await dialogHost.GetElement<Button>("CloseButton");
         var resultTextBlock = await dialogHost.GetElement<TextBlock>("ResultTextBlock");
 
         await showButton.LeftClick();
-        await Wait.For(async () => await closeButton.GetIsVisible());
-        await Task.Delay(300, TestContext.Current!.Execution.CancellationToken);
+        await dialogHost.WaitForOpened();
         await closeButton.LeftClick();
 
         await Wait.For(async () =>
@@ -158,13 +148,13 @@ public class DialogHostTests : TestBase
     <ColumnDefinition />
     <ColumnDefinition />
   </Grid.ColumnDefinitions>
-  <materialDesign:DialogHost>
+  <materialDesign:DialogHost x:Name=""DialogHost1"">
     <materialDesign:DialogHost.DialogContent>
       <TextBlock Text=""Some Text"" x:Name=""TextBlock1"" />
     </materialDesign:DialogHost.DialogContent>
     <Button Content=""Show Dialog"" x:Name=""ShowButton1"" Command=""{x:Static materialDesign:DialogHost.OpenDialogCommand}"" />
   </materialDesign:DialogHost>
-  <materialDesign:DialogHost Style=""{StaticResource MaterialDesignEmbeddedDialogHost}"" Grid.Column=""1"">
+  <materialDesign:DialogHost Style=""{StaticResource MaterialDesignEmbeddedDialogHost}"" x:Name=""DialogHost2"" Grid.Column=""1"">
     <materialDesign:DialogHost.DialogContent>
       <TextBlock Text=""Some Text"" x:Name=""TextBlock2"" />
     </materialDesign:DialogHost.DialogContent>
@@ -176,7 +166,11 @@ public class DialogHostTests : TestBase
 
         await showButton1.LeftClick();
         await showButton2.LeftClick();
-        await Task.Delay(300, TestContext.Current!.Execution.CancellationToken);
+
+        var dialogHost1 = await grid.GetElement<DialogHost>("DialogHost1");
+        var dialogHost2 = await grid.GetElement<DialogHost>("DialogHost2");
+        await dialogHost1.WaitForOpened();
+        await dialogHost2.WaitForOpened();
 
         var text1 = await grid.GetElement<TextBlock>("TextBlock1");
         var text2 = await grid.GetElement<TextBlock>("TextBlock2");
@@ -221,15 +215,14 @@ public class DialogHostTests : TestBase
 
         var dialogHost1 = await grid.GetElement<DialogHost>("DialogHost1");
         var dialogHost2 = await grid.GetElement<DialogHost>("DialogHost2");
+        await dialogHost1.WaitForOpened();
+        await dialogHost2.WaitForOpened();
 
-        await Wait.For(async () =>
-        {
-            var card1 = await dialogHost1.GetElement<Card>("PART_PopupContentElement");
-            var card2 = await dialogHost2.GetElement<Card>("PART_PopupContentElement");
+        var card1 = await dialogHost1.GetElement<Card>("PART_PopupContentElement");
+        var card2 = await dialogHost2.GetElement<Card>("PART_PopupContentElement");
 
-            await Assert.That(await card1.GetBackgroundColor()).IsEqualTo(Colors.Red);
-            await Assert.That(await card2.GetBackgroundColor()).IsEqualTo(Colors.Red);
-        });
+        await Assert.That(await card1.GetBackgroundColor()).IsEqualTo(Colors.Red);
+        await Assert.That(await card2.GetBackgroundColor()).IsEqualTo(Colors.Red);
     }
 
     [Test]
@@ -268,9 +261,11 @@ public class DialogHostTests : TestBase
 
         var dialogHost1 = await grid.GetElement<DialogHost>("DialogHost1");
         var dialogHost2 = await grid.GetElement<DialogHost>("DialogHost2");
+        await dialogHost1.WaitForOpened();
+        await dialogHost2.WaitForOpened();
 
-        var card1 = await Wait.For(async () => await dialogHost1.GetElement<Card>("PART_PopupContentElement"));
-        var card2 = await Wait.For(async () => await dialogHost2.GetElement<Card>("PART_PopupContentElement"));
+        var card1 = await dialogHost1.GetElement<Card>("PART_PopupContentElement");
+        var card2 = await dialogHost2.GetElement<Card>("PART_PopupContentElement");
 
         IResource paperResource1 = await card1.GetResource("MaterialDesign.Brush.Background");
         var paperBrush1 = paperResource1.GetAs<SolidColorBrush>();
@@ -287,25 +282,19 @@ public class DialogHostTests : TestBase
         var textBlock1 = await dialogHost1.GetElement<TextBlock>("TextBlock1");
         var textBlock2 = await dialogHost2.GetElement<TextBlock>("TextBlock2");
 
-        await Wait.For(async () =>
-        {
-            Color? foreground1 = await textBlock1.GetForegroundColor();
-            Color foreground1Value = await Assert.That(foreground1).IsNotNull();
-            await AssertContrastRatio(
-                foreground1Value,
-                await textBlock1.GetEffectiveBackground(),
-                MinimumContrastSmallText);
-        });
+        Color? foreground1 = await textBlock1.GetForegroundColor();
+        Color foreground1Value = await Assert.That(foreground1).IsNotNull();
+        await AssertContrastRatio(
+            foreground1Value,
+            await textBlock1.GetEffectiveBackground(),
+            MinimumContrastSmallText);
 
-        await Wait.For(async () =>
-        {
-            Color? foreground2 = await textBlock2.GetForegroundColor();
-            Color foreground2Value = await Assert.That(foreground2).IsNotNull();
-            await AssertContrastRatio(
-                foreground2Value,
-                await textBlock2.GetEffectiveBackground(),
-                MinimumContrastSmallText);
-        });
+        Color? foreground2 = await textBlock2.GetForegroundColor();
+        Color foreground2Value = await Assert.That(foreground2).IsNotNull();
+        await AssertContrastRatio(
+            foreground2Value,
+            await textBlock2.GetEffectiveBackground(),
+            MinimumContrastSmallText);
     }
 
     [Test]
@@ -326,16 +315,14 @@ public class DialogHostTests : TestBase
         var dialogHost = await grid.GetElement<DialogHost>("DialogHost");
 
         await showButton.LeftClick();
+        await dialogHost.WaitForOpened();
 
-        await Wait.For(async () =>
-        {
-            var contentCoverBorder = await dialogHost.GetElement<Border>("ContentCoverBorder");
+        var contentCoverBorder = await dialogHost.GetElement<Border>("ContentCoverBorder");
 
-            await Assert.That((await contentCoverBorder.GetCornerRadius()).TopLeft).IsEqualTo(1);
-            await Assert.That((await contentCoverBorder.GetCornerRadius()).TopRight).IsEqualTo(2);
-            await Assert.That((await contentCoverBorder.GetCornerRadius()).BottomRight).IsEqualTo(3);
-            await Assert.That((await contentCoverBorder.GetCornerRadius()).BottomLeft).IsEqualTo(4);
-        });
+        await Assert.That((await contentCoverBorder.GetCornerRadius()).TopLeft).IsEqualTo(1);
+        await Assert.That((await contentCoverBorder.GetCornerRadius()).TopRight).IsEqualTo(2);
+        await Assert.That((await contentCoverBorder.GetCornerRadius()).BottomRight).IsEqualTo(3);
+        await Assert.That((await contentCoverBorder.GetCornerRadius()).BottomLeft).IsEqualTo(4);
     }
 
     [Test]
@@ -356,16 +343,14 @@ public class DialogHostTests : TestBase
         var dialogHost = await grid.GetElement<DialogHost>("DialogHost");
 
         await showButton.LeftClick();
+        await dialogHost.WaitForOpened();
 
-        await Wait.For(async () =>
-        {
-            var contentCoverBorder = await dialogHost.GetElement<Border>("ContentCoverBorder");
+        var contentCoverBorder = await dialogHost.GetElement<Border>("ContentCoverBorder");
 
-            await Assert.That((await contentCoverBorder.GetCornerRadius()).TopLeft).IsEqualTo(1);
-            await Assert.That((await contentCoverBorder.GetCornerRadius()).TopRight).IsEqualTo(2);
-            await Assert.That((await contentCoverBorder.GetCornerRadius()).BottomRight).IsEqualTo(3);
-            await Assert.That((await contentCoverBorder.GetCornerRadius()).BottomLeft).IsEqualTo(4);
-        });
+        await Assert.That((await contentCoverBorder.GetCornerRadius()).TopLeft).IsEqualTo(1);
+        await Assert.That((await contentCoverBorder.GetCornerRadius()).TopRight).IsEqualTo(2);
+        await Assert.That((await contentCoverBorder.GetCornerRadius()).BottomRight).IsEqualTo(3);
+        await Assert.That((await contentCoverBorder.GetCornerRadius()).BottomLeft).IsEqualTo(4);
     }
 
     [Test]
@@ -382,9 +367,10 @@ public class DialogHostTests : TestBase
         IVisualElement<Button> closeButton = await dialogHost.GetElement<Button>("CloseButton");
 
         await toggleButton.LeftClick();
+        await dialogHost.WaitForOpened();
 
-        await Wait.For(async () => await Assert.That(await dialogHost.GetIsOpen()).IsTrue());
-        await Wait.For(async () => await Assert.That(await closeButton.GetIsVisible()).IsTrue());
+        await Assert.That(await dialogHost.GetIsOpen()).IsTrue();
+        await Assert.That(await closeButton.GetIsVisible()).IsTrue();
 
         await unloadButton.LeftClick();
 
@@ -394,11 +380,10 @@ public class DialogHostTests : TestBase
 
         await Wait.For(async () => await Assert.That(await closeButton.GetIsVisible()).IsTrue());
 
-        await Wait.For(async () =>
-        {
-            await closeButton.LeftClick();
-            await Assert.That(await dialogHost.GetIsOpen()).IsFalse();
-        });
+        await closeButton.LeftClick();
+        await dialogHost.WaitForClosed();
+
+        await Assert.That(await dialogHost.GetIsOpen()).IsFalse();
     }
 
     [Test]
@@ -406,6 +391,7 @@ public class DialogHostTests : TestBase
     public async Task DialogHost_ChangesSelectedTabItem_DoesNotPerformTabChangeWhenRestoringFocus()
     {
         IVisualElement<Grid> rootGrid = (await LoadUserControl<RestoreFocus>()).As<Grid>();
+        IVisualElement<DialogHost> dialogHost = await rootGrid.GetElement<DialogHost>("DialogHost");
         IVisualElement<TabItem> tabItem1 = await rootGrid.GetElement<TabItem>("TabItem1");
         IVisualElement<TabItem> tabItem2 = await rootGrid.GetElement<TabItem>("TabItem2");
         IVisualElement<Button> navigateHomeButton = await rootGrid.GetElement<Button>("NavigateHomeButton");
@@ -419,11 +405,11 @@ public class DialogHostTests : TestBase
         await Task.Delay(1000, TestContext.Current!.Execution.CancellationToken); // Wait for menu to open
         IVisualElement<MenuItem> menuItem2 = await rootGrid.GetElement<MenuItem>("MenuItem2");
         await menuItem2.LeftClick();
-        await Task.Delay(1000, TestContext.Current.Execution.CancellationToken); // Wait for dialog content to show
+        await dialogHost.WaitForOpened();
 
         // Click navigate button
         await navigateHomeButton.LeftClick();
-        await Task.Delay(1000, TestContext.Current.Execution.CancellationToken); // Wait for dialog content to close
+        await dialogHost.WaitForClosed();
 
         await Assert.That(await tabItem1.GetIsSelected()).IsTrue();
         await Assert.That(await tabItem2.GetIsSelected()).IsFalse();
@@ -434,6 +420,7 @@ public class DialogHostTests : TestBase
     public async Task DialogHost_ChangesSelectedRailItem_DoesNotPerformRailChangeWhenRestoringFocus()
     {
         IVisualElement<Grid> rootGrid = (await LoadUserControl<RestoreFocus>()).As<Grid>();
+        IVisualElement<DialogHost> dialogHost = await rootGrid.GetElement<DialogHost>("DialogHost");
         IVisualElement<TabItem> railItem1 = await rootGrid.GetElement<TabItem>("RailItem1");
         IVisualElement<TabItem> railItem2 = await rootGrid.GetElement<TabItem>("RailItem2");
         IVisualElement<Button> navigateHomeButton = await rootGrid.GetElement<Button>("NavigateHomeButton");
@@ -447,11 +434,11 @@ public class DialogHostTests : TestBase
         await Task.Delay(1000, TestContext.Current!.Execution.CancellationToken); // Wait for menu to open
         IVisualElement<MenuItem> menuItem2 = await rootGrid.GetElement<MenuItem>("MenuItem2");
         await menuItem2.LeftClick();
-        await Task.Delay(1000, TestContext.Current.Execution.CancellationToken); // Wait for dialog content to show
+        await dialogHost.WaitForOpened();
 
         // Click navigate button
         await navigateHomeButton.LeftClick();
-        await Task.Delay(1000, TestContext.Current.Execution.CancellationToken); // Wait for dialog content to close
+        await dialogHost.WaitForClosed();
 
         await Assert.That(await railItem1.GetIsSelected()).IsTrue();
         await Assert.That(await railItem2.GetIsSelected()).IsFalse();
@@ -462,6 +449,7 @@ public class DialogHostTests : TestBase
     public async Task DialogHost_ChangesSelectedTabItem_DoesNotPerformTabChangeWhenRestoreFocusIsDisabled()
     {
         IVisualElement<Grid> rootGrid = (await LoadUserControl<RestoreFocusDisabled>()).As<Grid>();
+        IVisualElement<DialogHost> dialogHost = await rootGrid.GetElement<DialogHost>("DialogHost");
         IVisualElement<TabItem> tabItem1 = await rootGrid.GetElement<TabItem>("TabItem1");
         IVisualElement<TabItem> tabItem2 = await rootGrid.GetElement<TabItem>("TabItem2");
         IVisualElement<Button> navigateHomeButton = await rootGrid.GetElement<Button>("NavigateHomeButton");
@@ -475,11 +463,11 @@ public class DialogHostTests : TestBase
         await Task.Delay(1000, TestContext.Current!.Execution.CancellationToken); // Wait for menu to open
         IVisualElement<MenuItem> menuItem2 = await rootGrid.GetElement<MenuItem>("MenuItem2");
         await menuItem2.LeftClick();
-        await Task.Delay(1000, TestContext.Current.Execution.CancellationToken); // Wait for dialog content to show
+        await dialogHost.WaitForOpened();
 
         // Click navigate button
         await navigateHomeButton.LeftClick();
-        await Task.Delay(1000, TestContext.Current.Execution.CancellationToken); // Wait for dialog content to close
+        await dialogHost.WaitForClosed();
 
         await Assert.That(await tabItem1.GetIsSelected()).IsTrue();
         await Assert.That(await tabItem2.GetIsSelected()).IsFalse();
@@ -490,6 +478,7 @@ public class DialogHostTests : TestBase
     public async Task DialogHost_ChangesSelectedRailItem_DoesNotPerformRailChangeWhenRestoreFocusIsDisabled()
     {
         IVisualElement<Grid> rootGrid = (await LoadUserControl<RestoreFocusDisabled>()).As<Grid>();
+        IVisualElement<DialogHost> dialogHost = await rootGrid.GetElement<DialogHost>("DialogHost");
         IVisualElement<TabItem> railItem1 = await rootGrid.GetElement<TabItem>("RailItem1");
         IVisualElement<TabItem> railItem2 = await rootGrid.GetElement<TabItem>("RailItem2");
         IVisualElement<Button> navigateHomeButton = await rootGrid.GetElement<Button>("NavigateHomeButton");
@@ -503,11 +492,11 @@ public class DialogHostTests : TestBase
         await Task.Delay(1000, TestContext.Current!.Execution.CancellationToken); // Wait for menu to open
         IVisualElement<MenuItem> menuItem2 = await rootGrid.GetElement<MenuItem>("MenuItem2");
         await menuItem2.LeftClick();
-        await Task.Delay(1000, TestContext.Current.Execution.CancellationToken); // Wait for dialog content to show
+        await dialogHost.WaitForOpened();
 
         // Click navigate button
         await navigateHomeButton.LeftClick();
-        await Task.Delay(1000, TestContext.Current.Execution.CancellationToken); // Wait for dialog content to close
+        await dialogHost.WaitForClosed();
 
         await Assert.That(await railItem1.GetIsSelected()).IsTrue();
         await Assert.That(await railItem2.GetIsSelected()).IsFalse();
@@ -517,10 +506,10 @@ public class DialogHostTests : TestBase
     [Description("Issue 3450")]
     public async Task DialogHost_WithComboBox_CanSelectItem()
     {
-        IVisualElement dialogHost = await LoadUserControl<WithComboBox>();
+        IVisualElement<DialogHost> dialogHost = (await LoadUserControl<WithComboBox>()).As<DialogHost>();
+        await dialogHost.WaitForOpened();
 
         var comboBox = await dialogHost.GetElement<ComboBox>("TargetedPlatformComboBox");
-        await Task.Delay(500, TestContext.Current!.Execution.CancellationToken);
         await comboBox.LeftClick();
 
         var item = await Wait.For(() => comboBox.GetElement<ComboBoxItem>("TargetItem"));
@@ -698,7 +687,7 @@ public class DialogHostTests : TestBase
         {
             await dialogHost.RemoteExecute(SetDialogHostStyle, styleName);
         }
-        await Task.Delay(400);
+        await dialogHost.WaitForOpened();
 
         // Select the second TextBox
         var tbTwo = await dialogHost.GetElement<TextBox>("TextBoxTwo");
@@ -741,7 +730,7 @@ public class DialogHostTests : TestBase
         {
             await dialogHost.RemoteExecute(SetDialogHostStyle, styleName);
         }
-        await Task.Delay(400);
+        await dialogHost.WaitForOpened();
 
         var insideTextBox = await dialogHost.GetElement<TextBox>("InsideTextBox");
         var outsideTextBox = await grid.GetElement<TextBox>("OutsideTextBox");

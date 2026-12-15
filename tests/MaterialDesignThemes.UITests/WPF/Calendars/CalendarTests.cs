@@ -1,6 +1,4 @@
-﻿using System.Threading;
-
-namespace MaterialDesignThemes.UITests.WPF.Calendars;
+﻿namespace MaterialDesignThemes.UITests.WPF.Calendars;
 
 public class CalendarTests : TestBase
 {
@@ -59,7 +57,7 @@ public class CalendarTests : TestBase
 
         var button = await dialogHost.GetElement<Button>("OpenDialogButton");
         await button.LeftClick();
-        await dialogHost.RemoteExecute(WaitForOpenedCompletion);
+        await dialogHost.WaitForOpened();
         await Assert.That(dialogHost.GetIsOpen()).IsTrue();
 
         IVisualElement<Popup> popup = await dialogHost.GetElement<Popup>();
@@ -69,22 +67,8 @@ public class CalendarTests : TestBase
 
         IVisualElement<Button> okButton = await popup.GetElement<Button>("[Content=OK]");
         await okButton.LeftClick();
-        await dialogHost.RemoteExecute(WaitForClosedCompletion);
+        await dialogHost.WaitForClosed();
 
         await Assert.That(dialogHost.GetIsOpen()).IsFalse();
-
-        static async Task WaitForOpenedCompletion(DialogHost dialogHost)
-        {
-            CancellationTokenSource cts = new(TimeSpan.FromSeconds(30));
-            Task wait = dialogHost.WaitForOpened(cts.Token);
-            await wait;
-        }
-
-        static async Task WaitForClosedCompletion(DialogHost dialogHost)
-        {
-            CancellationTokenSource cts = new(TimeSpan.FromSeconds(30));
-            Task wait = dialogHost.WaitForClosed(cts.Token);
-            await wait;
-        }
     }
 }
