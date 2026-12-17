@@ -614,6 +614,11 @@ public static class TextFieldAssist
 
     private static void ApplyTextBoxViewVerticalAlignment(Control textBox, VerticalAlignment alignment)
     {
+        if (textBox.Template is null)
+        {
+            return;
+        }
+
         if (textBox is ComboBox
             && textBox.Template.FindName("PART_EditableTextBox", textBox) is TextBox editableTextBox)
         {
