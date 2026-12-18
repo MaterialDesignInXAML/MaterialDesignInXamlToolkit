@@ -97,7 +97,7 @@ public class TextBoxTests : TestBase
         await textBox.SetText("");
 
         //Assert
-        await Wait.For(async () => await Assert.That(await textBox.GetActualHeight()).IsEqualTo(initialHeight));
+        await Wait.For(async () => { await Assert.That(await textBox.GetActualHeight()).IsEqualTo(initialHeight); });
         Rect rect = await textBox.GetCoordinates();
         await Assert.That(rect).IsEqualTo(initialRect);
     }
@@ -591,6 +591,31 @@ public class TextBoxTests : TestBase
         Visibility clearButtonVisibility = await clearButton.GetVisibility();
 
         await Assert.That(clearButtonVisibility).IsEqualTo(Visibility.Collapsed);
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocus_ClickingClearButtonWhileUnfocused_ClearsText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <TextBox x:Name="Target"
+                   Width="200"
+                   Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                   Text="Some text"
+                   materialDesign:TextFieldAssist.HasClearButton="True"
+                   materialDesign:TextFieldAssist.SelectAllOnFocus="True" />
+        </StackPanel>
+        """);
+        var otherTextBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var target = await stackPanel.GetElement<TextBox>("Target");
+        var clearButton = await target.GetElement<Button>("PART_ClearButton");
+
+        await otherTextBox.MoveKeyboardFocus();
+        await clearButton.LeftClick();
+
+        await Wait.For(async () => { await Assert.That(await target.GetText()).IsNullOrEmpty(); });
     }
 }
 

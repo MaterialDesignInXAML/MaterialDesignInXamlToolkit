@@ -330,7 +330,7 @@ public class NumericUpDownTests : TestBase
         await textBox.MoveKeyboardFocus();
         await textBox.SendInput(new KeyboardInput(Key.Tab));
 
-        await Wait.For(async () => await Assert.That(await partTextBox.GetSelectedText()).IsEqualTo("12345"));
+        await Wait.For(async () => { await Assert.That(await partTextBox.GetSelectedText()).IsEqualTo("12345"); });
     }
 
     [Test]
@@ -349,6 +349,38 @@ public class NumericUpDownTests : TestBase
         await textBox.MoveKeyboardFocus();
         await partTextBox.LeftClick(Position.LeftCenter, xOffset: 10);
 
-        await Wait.For(async () => await Assert.That(await partTextBox.GetSelectedText()).IsEqualTo("12345"));
+        await Wait.For(async () => { await Assert.That(await partTextBox.GetSelectedText()).IsEqualTo("12345"); });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocus_IsForwardedToInnerTextBox()
+    {
+        var numericUpDown = await LoadXaml<NumericUpDown>("""
+        <materialDesign:NumericUpDown materialDesign:TextFieldAssist.SelectAllOnFocus="True" />
+        """);
+        var partTextBox = await numericUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await Assert.That(await partTextBox.GetProperty<bool>(TextFieldAssist.SelectAllOnFocusProperty)).IsTrue();
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocus_ClickingIncreaseButtonWhileUnfocused_IncreasesValue()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <materialDesign:NumericUpDown Value="1" materialDesign:TextFieldAssist.SelectAllOnFocus="True" />
+        </StackPanel>
+        """);
+        var textBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var numericUpDown = await stackPanel.GetElement<NumericUpDown>("/NumericUpDown");
+        var increaseButton = await numericUpDown.GetElement<RepeatButton>("PART_IncreaseButton");
+
+        await textBox.MoveKeyboardFocus();
+        await increaseButton.LeftClick();
+
+        await Wait.For(async () => { await Assert.That(await numericUpDown.GetValue()).IsEqualTo(2); });
     }
 }
