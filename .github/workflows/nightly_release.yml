@@ -8,6 +8,9 @@ on:
 env:
   GH_TOKEN: ${{ github.token }}
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh
@@ -17,6 +20,9 @@ jobs:
     #This check prevents this from running on forks
     if: ${{ github.repository == 'MaterialDesignInXAML/MaterialDesignInXamlToolkit' }}
     runs-on: ubuntu-latest
+    # gh run list / gh run view on this workflow's own runs
+    permissions:
+      actions: read
 
     outputs:
       should_run: ${{ steps.check_for_changes.outputs.has_changed }}
@@ -59,7 +65,7 @@ jobs:
 
     steps:
       - name: Download NuGet Artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: NuGets
           path: nugets

@@ -19,6 +19,9 @@ on:
         description: "The version for the MaterialDesignThemes.MahApps library"
         value: ${{ jobs.getting_versions.outputs.mdix-mahapps-version }}
 
+permissions:
+  contents: read
+
 jobs:
   getting_versions:
     env:

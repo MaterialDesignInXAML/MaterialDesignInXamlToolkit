@@ -5,17 +5,24 @@ on:
     #   branches: [ master ]
     workflow_dispatch:
 
+# The wiki push below uses the SA_TOKEN secret, the job token only checks out.
+permissions:
+    contents: read
+
 jobs:
     build:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v7
+            - uses: actions/checkout@v7.0.1
+              with:
+                  persist-credentials: false
             - name: Generate Control Styles Markdown
               run: build/GenerateThemesWikiMarkdown.ps1
               shell: pwsh
             - name: Upload Control Styles to Wiki
-              uses: docker://decathlon/wiki-page-creator-action:latest
+              # The "latest" tag of an archived action (last published 2021-03-17), held to its digest
+              uses: docker://decathlon/wiki-page-creator-action@sha256:77ffd8d45533a3c558911d1f30eb1135a16409ba011e08d5670990304687255a
               env:
                   GH_PAT: ${{ secrets.SA_TOKEN }}
                   ACTION_MAIL: mdixsa@outlook.com

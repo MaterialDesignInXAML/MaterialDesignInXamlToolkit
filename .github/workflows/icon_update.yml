@@ -8,6 +8,10 @@ on:
 env:
     GH_TOKEN: ${{ secrets.SA_PAT }}
 
+# git push of the icon branch rides the checkout's job token, gh uses SA_PAT
+permissions:
+    contents: write
+
 defaults:
     run:
         shell: pwsh
@@ -20,7 +24,7 @@ jobs:
         runs-on: windows-latest
 
         steps:
-            - uses: actions/checkout@v7
+            - uses: actions/checkout@v7.0.1
             
             - name: Run Icon Generation
               run: dotnet run -c Release -- icons

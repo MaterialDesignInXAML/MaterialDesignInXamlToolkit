@@ -12,6 +12,11 @@ env:
   solution: MaterialDesignToolkit.Full.slnx
   GITHUB_TOKEN: ${{ secrets.SA_PAT }}
 
+# gh calls use SA_PAT through GITHUB_TOKEN above, the job token only reads,
+# except for the wiki push.
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh
@@ -42,6 +47,11 @@ jobs:
   build_release_notes:
     runs-on: ubuntu-latest
     name: Generate Release Notes
+    # GitHubHelper only lists the milestone's issues and pull requests
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
 
     steps:
       - name: Get Contributors
@@ -68,7 +78,7 @@ jobs:
           cat "ReleaseNotes.md"
 
       - name: Upload Release Notes
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ReleaseNotes
           path: "ReleaseNotes.md"
@@ -88,12 +98,13 @@ jobs:
     name: Get Icon Changes
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Download NuGet Artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: NuGets
           path: nugets
@@ -109,7 +120,7 @@ jobs:
           dotnet run --project ./src/MaterialDesignToolkit.ResourceGeneration/MaterialDesignToolkit.ResourceGeneration.csproj -c Release -- icon-diff
 
       - name: Upload Icon Changes
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: IconChanges
           path: "IconChanges*.md"
@@ -127,19 +138,19 @@ jobs:
 
     steps:
       - name: Download NuGet Artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: NuGets
           path: nugets
 
       - name: Download Demo App Artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: DemoApp
           path: demo-app
 
       - name: Download Demo3 App Artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: Demo3App
           path: demo3-app
@@ -151,7 +162,7 @@ jobs:
         run: zip -r Demo3App.zip demo3-app/*
 
       - name: Download Release Notes
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: ReleaseNotes
 
@@ -165,15 +176,18 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     name: Update Wiki
+    # git push to the wiki with the checkout's job token
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout Wiki Repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           repository: ${{ github.repository }}.wiki
 
       - name: Download Icon Changes
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: IconChanges
           path: icon-changes
@@ -236,7 +250,7 @@ jobs:
 
     steps:
       - name: Download NuGet Artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: NuGets
           path: nugets
@@ -266,7 +280,9 @@ jobs:
       # Doing a checkout, until this issue is resolved.
       # https://github.com/valeriobelli/gh-milestone/issues/15
       # As of version 2.1.0 the -R doesn't appear to output valid json when filtering. So still using the checkout.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Close Milestone
         run: |
@@ -286,7 +302,7 @@ jobs:
 
     steps:
       # Checkout is needed so that we can update the get_versions.yml file
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           token: ${{ secrets.SA_PAT }}
 
