@@ -5,8 +5,8 @@
              xmlns:domain="clr-namespace:MaterialDesignDemo.Domain"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
              xmlns:shared="clr-namespace:MaterialDesignDemo.Shared.Examples.Dialogs;assembly=MaterialDesignDemo.Shared"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
              d:DataContext="{d:DesignInstance domain:DialogsViewModel}"
              d:DesignHeight="1080"
@@ -379,6 +379,95 @@
                Text="The DialogHost.WaitForOpened() and DialogHost.WaitForClosed() methods can be used to wait until the dialog is fully opened or closed respectively."
                TextWrapping="Wrap" />
     <shared:DialogHostWaitForExample />
+    <!--#endregion-->
+
+    <Rectangle Style="{StaticResource PageSectionSeparator}" />
+
+    <!--#region SAMPLE 8 - DialogCardStyle-->
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Sample 8 - DialogCardStyle" />
+
+    <TextBlock Margin="0,0,0,8"
+               HorizontalAlignment="Left"
+               Text="Customize the card hosting the dialog content with DialogCardStyle. Base your style on MaterialDesignDialogHostCard to keep DialogBackground working."
+               TextWrapping="Wrap" />
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition />
+      </Grid.ColumnDefinitions>
+
+      <smtx:XamlDisplay Grid.Column="0" UniqueKey="dialogs_sample8">
+        <materialDesign:DialogHost CloseOnClickAway="True"
+                                   DialogCardStyle="{StaticResource MaterialDesignOutlinedCard}"
+                                   Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
+          <materialDesign:DialogHost.DialogContent>
+            <StackPanel Margin="16">
+              <TextBlock Text="A dialog with an outlined card." />
+              <Button Margin="0,8,0,0"
+                      HorizontalAlignment="Right"
+                      Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                      Content="CLOSE"
+                      Style="{StaticResource MaterialDesignFlatButton}" />
+            </StackPanel>
+          </materialDesign:DialogHost.DialogContent>
+          <Border MinWidth="256"
+                  MinHeight="256"
+                  BorderBrush="{DynamicResource PrimaryHueMidBrush}"
+                  BorderThickness="1"
+                  ClipToBounds="True">
+            <Button HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                    Content="Open outlined card" />
+          </Border>
+        </materialDesign:DialogHost>
+      </smtx:XamlDisplay>
+
+      <smtx:XamlDisplay Grid.Column="1" UniqueKey="dialogs_sample9">
+        <materialDesign:DialogHost VerticalAlignment="Center"
+                                   CloseOnClickAway="True"
+                                   Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
+          <materialDesign:DialogHost.DialogCardStyle>
+            <Style TargetType="materialDesign:Card" BasedOn="{StaticResource MaterialDesignDialogHostCard}">
+              <Setter Property="Background">
+                <Setter.Value>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Offset="0" Color="#FF7E57C2" />
+                    <GradientStop Offset="1" Color="#FF26A69A" />
+                  </LinearGradientBrush>
+                </Setter.Value>
+              </Setter>
+              <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
+              <Setter Property="BorderThickness" Value="2" />
+            </Style>
+          </materialDesign:DialogHost.DialogCardStyle>
+          <materialDesign:DialogHost.DialogContent>
+            <StackPanel Margin="16">
+              <TextBlock Text="A dialog with a gradient, bordered card." />
+              <Button Margin="0,8,0,0"
+                      HorizontalAlignment="Right"
+                      Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                      Content="CLOSE"
+                      Style="{StaticResource MaterialDesignFlatButton}" />
+            </StackPanel>
+          </materialDesign:DialogHost.DialogContent>
+          <Border MinWidth="256"
+                  MinHeight="256"
+                  BorderBrush="{DynamicResource PrimaryHueMidBrush}"
+                  BorderThickness="1"
+                  ClipToBounds="True">
+            <Button HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                    Content="Open custom card" />
+          </Border>
+        </materialDesign:DialogHost>
+      </smtx:XamlDisplay>
+
+    </Grid>
+
+
     <!--#endregion-->
   </StackPanel>
 </UserControl>
