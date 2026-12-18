@@ -313,4 +313,43 @@ public class NumericUpDownTests : TestBase
             return ((BoundNumericUpDownViewModel)numericUpDown.DataContext).Value;
         }
     }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task IsEditable_WhenFalse_TypingDoesNotChangeValue()
+    {
+        var numericUpDown = await LoadXaml<NumericUpDown>("""
+        <materialDesign:NumericUpDown Value="1" IsEditable="False" />
+        """);
+        var textBox = await numericUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await textBox.MoveKeyboardFocus();
+        await textBox.SendKeyboardInput($"{ModifierKeys.Control}{Key.A}{ModifierKeys.None}5");
+
+        await Wait.For(async () =>
+        {
+            await Assert.That(await textBox.GetProperty<bool>(TextBoxBase.IsReadOnlyProperty)).IsTrue();
+            await Assert.That(await textBox.GetText()).IsEqualTo("1");
+            await Assert.That(await numericUpDown.GetValue()).IsEqualTo(1);
+        });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task IsEditable_WhenFalse_IncreaseButtonStillChangesValue()
+    {
+        var numericUpDown = await LoadXaml<NumericUpDown>("""
+        <materialDesign:NumericUpDown Value="1" IsEditable="False" />
+        """);
+        var plusButton = await numericUpDown.GetElement<RepeatButton>("PART_IncreaseButton");
+        var textBox = await numericUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await plusButton.LeftClick();
+
+        await Wait.For(async () =>
+        {
+            await Assert.That(await textBox.GetText()).IsEqualTo("2");
+            await Assert.That(await numericUpDown.GetValue()).IsEqualTo(2);
+        });
+    }
 }
