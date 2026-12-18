@@ -199,7 +199,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     public static readonly DependencyProperty DecimalPlacesProperty =
         DependencyProperty.Register(nameof(DecimalPlaces), typeof(int?), SelfType,
             new PropertyMetadata(null, OnDecimalPlacesChanged),
-            value => value is null or int and >= 0);
+            value => value is null or int and >= 0 and <= 99);
 
     private static void OnDecimalPlacesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
