@@ -518,8 +518,7 @@ public class TextBoxTests : TestBase
               Width="200" VerticalAlignment="Center" HorizontalAlignment="Center" />
             """);
 
-        await textBox.LeftClick(Position.LeftCenter, xOffset: 30);
-        await textBox.LeftClick(Position.LeftCenter, xOffset: 30);
+        await textBox.LeftDoubleClick(Position.LeftCenter, xOffset: 30);
         await textBox.LeftClick(Position.LeftCenter, xOffset: 30);
 
         await Wait.For(async () =>
@@ -539,8 +538,7 @@ public class TextBoxTests : TestBase
               Width="200" VerticalAlignment="Center" HorizontalAlignment="Center" />
             """);
 
-        await textBox.LeftClick(Position.LeftCenter, xOffset: 30);
-        await textBox.LeftClick(Position.LeftCenter, xOffset: 30);
+        await textBox.LeftDoubleClick(Position.LeftCenter, xOffset: 30);
         await textBox.LeftClick(Position.LeftCenter, xOffset: 30);
 
         await Wait.For(async () =>

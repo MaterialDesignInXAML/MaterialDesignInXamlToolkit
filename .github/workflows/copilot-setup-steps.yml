@@ -34,6 +34,7 @@ jobs:
             8.x
             9.x
             10.x
+            11.x
 
       - name: Restore dependencies
         run: dotnet restore MaterialDesignToolkit.Full.slnx
