@@ -191,6 +191,57 @@ public static class TextFieldAssist
     }
 
     /// <summary>
+    /// Selects all text in a TextBox when it receives keyboard focus, so typing replaces the current text.
+    /// Can also be set on controls whose template forwards it to an inner TextBox, such as <see cref="UpDownBase"/>.
+    /// </summary>
+    public static readonly DependencyProperty SelectAllOnFocusProperty =
+        DependencyProperty.RegisterAttached(
+            "SelectAllOnFocus",
+            typeof(bool),
+            typeof(TextFieldAssist),
+            new PropertyMetadata(false, OnSelectAllOnFocusChanged));
+
+    public static bool GetSelectAllOnFocus(DependencyObject obj) =>
+        (bool)obj.GetValue(SelectAllOnFocusProperty);
+
+    public static void SetSelectAllOnFocus(DependencyObject obj, bool value) =>
+        obj.SetValue(SelectAllOnFocusProperty, value);
+
+    private static void OnSelectAllOnFocusChanged(
+        DependencyObject d,
+        DependencyPropertyChangedEventArgs e)
+    {
+        if (d is TextBoxBase textBox)
+        {
+            textBox.GotKeyboardFocus -= TextBox_GotKeyboardFocus;
+            textBox.PreviewMouseLeftButtonDown -= TextBox_PreviewMouseLeftButtonDown;
+            if ((bool)e.NewValue)
+            {
+                textBox.GotKeyboardFocus += TextBox_GotKeyboardFocus;
+                textBox.PreviewMouseLeftButtonDown += TextBox_PreviewMouseLeftButtonDown;
+            }
+        }
+
+        static void TextBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            if (sender is TextBoxBase textBox)
+            {
+                textBox.SelectAll();
+            }
+        }
+
+        static void TextBox_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            // Without this, the mouse-up that follows the click moves the caret and clears the selection made on focus.
+            if (sender is TextBoxBase { IsKeyboardFocusWithin: false } textBox)
+            {
+                textBox.Focus();
+                e.Handled = true;
+            }
+        }
+    }
+
+    /// <summary>
     /// SuffixText dependency property
     /// </summary>
     public static readonly DependencyProperty SuffixTextProperty = DependencyProperty.RegisterAttached(
