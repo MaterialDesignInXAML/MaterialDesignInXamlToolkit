@@ -116,6 +116,7 @@
           <ControlTemplate.Triggers>
             <Trigger Property="IsEditable" Value="False">
               <Setter TargetName="PART_TextBox" Property="IsReadOnly" Value="True" />
+              <Setter TargetName="PART_TextBox" Property="wpf:TextFieldAssist.HasClearButton" Value="False" />
             </Trigger>
             <!-- PART_Button hovering -->
             <MultiTrigger>
