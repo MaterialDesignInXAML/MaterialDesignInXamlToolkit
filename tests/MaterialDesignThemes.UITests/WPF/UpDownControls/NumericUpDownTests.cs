@@ -1,4 +1,4 @@
-using System.Windows.Data;
+﻿using System.Windows.Data;
 using MaterialDesignThemes.UITests.Samples.UpDownControls;
 
 namespace MaterialDesignThemes.UITests.WPF.UpDownControls;
@@ -312,5 +312,43 @@ public class NumericUpDownTests : TestBase
         {
             return ((BoundNumericUpDownViewModel)numericUpDown.DataContext).Value;
         }
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocus_WhenTabbingIn_SelectsAllText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <materialDesign:NumericUpDown Value="12345" materialDesign:TextFieldAssist.SelectAllOnFocus="True" />
+        </StackPanel>
+        """);
+        var textBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var partTextBox = await stackPanel.GetElement<TextBox>("PART_TextBox");
+
+        await textBox.MoveKeyboardFocus();
+        await textBox.SendInput(new KeyboardInput(Key.Tab));
+
+        await Wait.For(async () => await Assert.That(await partTextBox.GetSelectedText()).IsEqualTo("12345"));
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocus_WhenClickingIn_SelectsAllText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <materialDesign:NumericUpDown Value="12345" materialDesign:TextFieldAssist.SelectAllOnFocus="True" />
+        </StackPanel>
+        """);
+        var textBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var partTextBox = await stackPanel.GetElement<TextBox>("PART_TextBox");
+
+        await textBox.MoveKeyboardFocus();
+        await partTextBox.LeftClick(Position.LeftCenter, xOffset: 10);
+
+        await Wait.For(async () => await Assert.That(await partTextBox.GetSelectedText()).IsEqualTo("12345"));
     }
 }
