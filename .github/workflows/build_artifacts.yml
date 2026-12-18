@@ -20,7 +20,15 @@ on:
 jobs:
   build:
     name: Build and Test
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            arch: x64
+          - os: windows-11-arm
+            arch: arm64
 
     env:
       solution: MaterialDesignToolkit.Full.slnx
@@ -36,6 +44,16 @@ jobs:
             9.x
             10.x
 
+      # XAMLTest ships an x64-only host (XAMLTest.exe) used by the UI tests; give it an x64 runtime on arm64
+      - name: Setup x64 .NET runtime for XAMLTest
+        if: ${{ matrix.arch == 'arm64' }}
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile "$env:RUNNER_TEMP\dotnet-install.ps1"
+          & "$env:RUNNER_TEMP\dotnet-install.ps1" -Channel 10.0 -Runtime dotnet -Architecture x64 -InstallDir "$env:RUNNER_TEMP\dotnet-x64" -NoPath
+          & "$env:RUNNER_TEMP\dotnet-install.ps1" -Channel 10.0 -Runtime windowsdesktop -Architecture x64 -InstallDir "$env:RUNNER_TEMP\dotnet-x64" -NoPath
+          "DOTNET_ROOT_X64=$env:RUNNER_TEMP\dotnet-x64" >> $env:GITHUB_ENV
+
       - name: Restore dependencies
         run: dotnet restore ${{ env.solution }}
 
@@ -46,34 +64,50 @@ jobs:
           MDIXColorsVersion: ${{ inputs.mdix-colors-version }}
           MDIXMahAppsVersion: ${{ inputs.mdix-mahapps-version }}
 
+      # windows-11-arm opens the first-run privacy window (WWAHost) at sign-in, which covers the UI test windows
+      # https://github.com/actions/runner-images/pull/15364
+      - name: Close first-run windows
+        if: ${{ matrix.arch == 'arm64' }}
+        shell: pwsh
+        run: |
+          Get-Process | Where-Object { $_.ProcessName -in @('WWAHost', 'CloudExperienceHostBroker') -or $_.MainWindowTitle -match 'privacy' } |
+            ForEach-Object { Write-Output "Closing $($_.ProcessName) ($($_.Id))"; Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }
+          Start-Sleep -Seconds 2
+          Get-Process -Name StartMenuExperienceHost, SearchHost -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 2
+
       - name: Test
-        timeout-minutes: 20
+        timeout-minutes: ${{ matrix.arch == 'arm64' && 30 || 20 }}
         run: dotnet test ${{ env.solution }} --configuration ${{ inputs.build-configuration }} --no-build
 
       - name: Upload Screenshots
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
-            name: Screenshots-${{ github.run_number }}
+            name: Screenshots-${{ github.run_number }}${{ matrix.arch != 'x64' && format('-{0}', matrix.arch) || '' }}
             path: ${{ github.workspace }}\tests\MaterialDesignThemes.UITests\bin\${{ inputs.build-configuration }}\net10.0-windows\Screenshots
             if-no-files-found: ignore
 
       - name: Build NuGets
+        if: ${{ matrix.arch == 'x64' }}
         run: .\build\BuildNugets.ps1 -MDIXVersion ${{ inputs.mdix-version }} -MDIXColorsVersion ${{ inputs.mdix-colors-version }} -MDIXMahAppsVersion ${{ inputs.mdix-mahapps-version }}
 
       - name: Upload NuGets
+        if: ${{ matrix.arch == 'x64' }}
         uses: actions/upload-artifact@v7
         with:
             name: NuGets
             path: "*.nupkg"
 
       - name: Upload Demo App
+        if: ${{ matrix.arch == 'x64' }}
         uses: actions/upload-artifact@v7
         with:
             name: DemoApp
             path: "src/MainDemo.Wpf/bin/${{ env.buildConfiguration }}"
 
       - name: Upload Demo3 App
+        if: ${{ matrix.arch == 'x64' }}
         uses: actions/upload-artifact@v7
         with:
             name: Demo3App
