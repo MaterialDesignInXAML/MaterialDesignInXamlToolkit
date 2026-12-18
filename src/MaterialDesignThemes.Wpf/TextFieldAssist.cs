@@ -233,12 +233,36 @@ public static class TextFieldAssist
         static void TextBox_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             // Without this, the mouse-up that follows the click moves the caret and clears the selection made on focus.
-            if (sender is TextBoxBase { IsKeyboardFocusWithin: false } textBox)
+            // Only clicks in the text area are intercepted, so buttons in the template (clear button, NumericUpDown
+            // step buttons in TrailingContent, etc.) still receive their first click.
+            if (sender is TextBoxBase { IsKeyboardFocusWithin: false } textBox
+                && IsInTextArea(textBox, e.OriginalSource as DependencyObject))
             {
                 textBox.Focus();
                 e.Handled = true;
             }
         }
+
+        static bool IsInTextArea(TextBoxBase textBox, DependencyObject? source)
+        {
+            if (textBox.Template?.FindName("PART_ContentHost", textBox) is not DependencyObject contentHost)
+            {
+                return false;
+            }
+            for (DependencyObject? current = source; current is not null && current != textBox; current = GetParent(current))
+            {
+                if (current == contentHost)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        static DependencyObject? GetParent(DependencyObject element)
+            => element is Visual or System.Windows.Media.Media3D.Visual3D
+                ? VisualTreeHelper.GetParent(element)
+                : LogicalTreeHelper.GetParent(element);
     }
 
     /// <summary>

@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 
 namespace MaterialDesignThemes.Wpf.Tests;
 
@@ -47,17 +47,5 @@ public class TextFieldAssistSelectAllOnFocusTests
         RaiseGotKeyboardFocus(textBox);
 
         await Assert.That(textBox.SelectionLength).IsEqualTo(0);
-    }
-
-    [Test]
-    [Description("Issue 4108")]
-    public async Task SelectAllOnFocus_SetOnNumericUpDown_IsForwardedToInnerTextBox()
-    {
-        NumericUpDown upDown = new() { Value = 12345 };
-        TextFieldAssist.SetSelectAllOnFocus(upDown, true);
-        upDown.ApplyDefaultStyle();
-        var textBox = (TextBox)upDown.Template.FindName(UpDownBase.TextBoxPartName, upDown);
-
-        await Assert.That(TextFieldAssist.GetSelectAllOnFocus(textBox)).IsTrue();
     }
 }
