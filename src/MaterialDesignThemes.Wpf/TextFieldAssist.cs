@@ -191,6 +191,81 @@ public static class TextFieldAssist
     }
 
     /// <summary>
+    /// Selects all text in a TextBox when it receives keyboard focus, so typing replaces the current text.
+    /// Can also be set on controls whose template forwards it to an inner TextBox, such as <see cref="UpDownBase"/>.
+    /// </summary>
+    public static readonly DependencyProperty SelectAllOnFocusProperty =
+        DependencyProperty.RegisterAttached(
+            "SelectAllOnFocus",
+            typeof(bool),
+            typeof(TextFieldAssist),
+            new PropertyMetadata(false, OnSelectAllOnFocusChanged));
+
+    public static bool GetSelectAllOnFocus(DependencyObject obj) =>
+        (bool)obj.GetValue(SelectAllOnFocusProperty);
+
+    public static void SetSelectAllOnFocus(DependencyObject obj, bool value) =>
+        obj.SetValue(SelectAllOnFocusProperty, value);
+
+    private static void OnSelectAllOnFocusChanged(
+        DependencyObject d,
+        DependencyPropertyChangedEventArgs e)
+    {
+        if (d is TextBoxBase textBox)
+        {
+            textBox.GotKeyboardFocus -= TextBox_GotKeyboardFocus;
+            textBox.PreviewMouseLeftButtonDown -= TextBox_PreviewMouseLeftButtonDown;
+            if ((bool)e.NewValue)
+            {
+                textBox.GotKeyboardFocus += TextBox_GotKeyboardFocus;
+                textBox.PreviewMouseLeftButtonDown += TextBox_PreviewMouseLeftButtonDown;
+            }
+        }
+
+        static void TextBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            if (sender is TextBoxBase textBox)
+            {
+                textBox.SelectAll();
+            }
+        }
+
+        static void TextBox_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            // Without this, the mouse-up that follows the click moves the caret and clears the selection made on focus.
+            // Only clicks in the text area are intercepted, so buttons in the template (clear button, NumericUpDown
+            // step buttons in TrailingContent, etc.) still receive their first click.
+            if (sender is TextBoxBase { IsKeyboardFocusWithin: false } textBox
+                && IsInTextArea(textBox, e.OriginalSource as DependencyObject))
+            {
+                textBox.Focus();
+                e.Handled = true;
+            }
+        }
+
+        static bool IsInTextArea(TextBoxBase textBox, DependencyObject? source)
+        {
+            if (textBox.Template?.FindName("PART_ContentHost", textBox) is not DependencyObject contentHost)
+            {
+                return false;
+            }
+            for (DependencyObject? current = source; current is not null && current != textBox; current = GetParent(current))
+            {
+                if (current == contentHost)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        static DependencyObject? GetParent(DependencyObject element)
+            => element is Visual or System.Windows.Media.Media3D.Visual3D
+                ? VisualTreeHelper.GetParent(element)
+                : LogicalTreeHelper.GetParent(element);
+    }
+
+    /// <summary>
     /// SuffixText dependency property
     /// </summary>
     public static readonly DependencyProperty SuffixTextProperty = DependencyProperty.RegisterAttached(
