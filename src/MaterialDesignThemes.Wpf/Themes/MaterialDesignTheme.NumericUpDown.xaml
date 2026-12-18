@@ -114,6 +114,9 @@
             </wpf:TextFieldAssist.TrailingContent>
           </TextBox>
           <ControlTemplate.Triggers>
+            <Trigger Property="IsEditable" Value="False">
+              <Setter TargetName="PART_TextBox" Property="IsReadOnly" Value="True" />
+            </Trigger>
             <!-- PART_Button hovering -->
             <MultiTrigger>
               <MultiTrigger.Conditions>

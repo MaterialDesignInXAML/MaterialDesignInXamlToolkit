@@ -364,6 +364,20 @@ public class UpDownBase : Control
 
     public void SelectAll() => _textBoxField?.SelectAll();
 
+    /// <summary>
+    /// Gets or sets whether the value can be typed into the text area.
+    /// When <see langword="false"/>, the value can only be changed with the increase and decrease buttons,
+    /// the arrow keys, or the mouse wheel (when <c>AllowChangeOnScroll</c> is enabled).
+    /// </summary>
+    public bool IsEditable
+    {
+        get => (bool)GetValue(IsEditableProperty);
+        set => SetValue(IsEditableProperty, value);
+    }
+
+    public static readonly DependencyProperty IsEditableProperty =
+        DependencyProperty.Register(nameof(IsEditable), typeof(bool), typeof(UpDownBase), new PropertyMetadata(true));
+
     public object? IncreaseContent
     {
         get => GetValue(IncreaseContentProperty);
