@@ -29,13 +29,11 @@
     </Style.Triggers>
   </Style>
 
-  <Style x:Key="MaterialDesignNumericUpDown" TargetType="wpf:UpDownBase" BasedOn="{StaticResource MaterialDesign3.NumericEditorBase}">
+  <Style x:Key="MaterialDesignNumericUpDown" TargetType="wpf:UpDownBase" BasedOn="{internal:TextFieldStyle MaterialDesign3.NumericEditorBase, MaterialDesign3.FieldValidation}">
     <Style.Resources>
       <Style x:Key="NestedTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignFilledTextBox}" />
       <Style x:Key="NestedNumericUpDownButtonsStyle" TargetType="ButtonBase" BasedOn="{StaticResource MaterialDesignNumericUpDownButtonsStyle}" />
     </Style.Resources>
-    <Setter Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
-    <Setter Property="wpf:ValidationAssist.FontSize" Value="12" />
     <Setter Property="wpf:HintAssist.HelperTextFontSize" Value="12" />
     <Setter Property="internal:ScopedTheme.Brushes" Value="{DynamicResource MaterialDesign3.Editor.Brushes}" />
     <Setter Property="MinHeight" Value="56" />

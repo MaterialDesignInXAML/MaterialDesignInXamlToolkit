@@ -75,6 +75,10 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type TextBoxBase}">
           <Grid Cursor="{TemplateBinding Cursor, Converter={x:Static converters:CursorConverter.ArrowInstance}}">
+            <Grid.RowDefinitions>
+              <RowDefinition MinHeight="{Binding MinHeight, RelativeSource={RelativeSource TemplatedParent}}" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <VisualStateManager.VisualStateGroups>
               <VisualStateGroup x:Name="FocusStates">
                 <VisualState x:Name="Focused">
@@ -128,7 +132,7 @@
               </Border.RenderTransform>
             </Border>
             <AdornerDecorator>
-              <Border x:Name="OuterBorder"
+              <internal:FieldOutline x:Name="OuterBorder"
                       Padding="{TemplateBinding Padding}"
                       wpf:BottomDashedLineAdorner.Brush="{TemplateBinding BorderBrush}"
                       wpf:BottomDashedLineAdorner.Thickness="{Binding RelativeSource={RelativeSource Self}, Path=BorderThickness}"
@@ -187,6 +191,7 @@
                     </ScrollViewer>
 
                     <wpf:SmartHint x:Name="Hint"
+                                   internal:InternalTextFieldAssist.IsMaterialDesign3="{TemplateBinding internal:InternalTextFieldAssist.IsMaterialDesign3}"
                                    Grid.Column="1"
                                    Grid.ColumnSpan="3"
                                    VerticalAlignment="Center"
@@ -346,7 +351,7 @@
                     </ScrollBar.Width>
                   </ScrollBar>
                 </Grid>
-              </Border>
+              </internal:FieldOutline>
             </AdornerDecorator>
 
             <wpf:Underline x:Name="Underline"
@@ -371,6 +376,11 @@
                 </Grid>
               </Border>
             </Canvas>
+            <internal:FieldErrorText x:Name="FieldError" Grid.Row="1"
+                                     Background="{TemplateBinding wpf:ValidationAssist.Background}"
+                                     FontSize="{TemplateBinding wpf:ValidationAssist.FontSize}"
+                                     HorizontalAlignment="{TemplateBinding wpf:ValidationAssist.HorizontalAlignment}"
+                                     Style="{TemplateBinding internal:FieldErrorText.MessageStyle}" />
           </Grid>
 
           <ControlTemplate.Triggers>

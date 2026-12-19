@@ -294,8 +294,12 @@
       <converters:BooleanToDashStyleConverter x:Key="BooleanToDashStyleConverter" TrueValue="{x:Static DashStyles.Solid}" />
     </ControlTemplate.Resources>
     <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition MinHeight="{Binding MinHeight, RelativeSource={RelativeSource TemplatedParent}}" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
       <AdornerDecorator>
-        <Border x:Name="OuterBorder"
+        <internal:FieldOutline x:Name="OuterBorder"
                 wpf:BottomDashedLineAdorner.IsAttached="False"
                 wpf:BottomDashedLineAdorner.Brush="{TemplateBinding BorderBrush}"
                 wpf:BottomDashedLineAdorner.Thickness="{TemplateBinding BorderThickness}"
@@ -389,6 +393,7 @@
                        Visibility="Collapsed" />
 
               <wpf:SmartHint x:Name="Hint"
+                             internal:InternalTextFieldAssist.IsMaterialDesign3="{TemplateBinding internal:InternalTextFieldAssist.IsMaterialDesign3}"
                              Grid.Column="1"
                              Grid.ColumnSpan="3"
                              VerticalAlignment="Center"
@@ -498,7 +503,7 @@
               </Button>
             </Grid>
           </Grid>
-        </Border>
+        </internal:FieldOutline>
       </AdornerDecorator>
 
       <wpf:Underline x:Name="Underline"
@@ -564,6 +569,11 @@
           </ScrollViewer>
         </ContentControl>
       </wpf:ComboBoxPopup>
+      <internal:FieldErrorText x:Name="FieldError" Grid.Row="1"
+                               Background="{TemplateBinding wpf:ValidationAssist.Background}"
+                               FontSize="{TemplateBinding wpf:ValidationAssist.FontSize}"
+                               HorizontalAlignment="{TemplateBinding wpf:ValidationAssist.HorizontalAlignment}"
+                               Style="{TemplateBinding internal:FieldErrorText.MessageStyle}" />
     </Grid>
     <ControlTemplate.Triggers>
 

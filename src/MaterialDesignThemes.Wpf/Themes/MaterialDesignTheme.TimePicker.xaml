@@ -63,6 +63,10 @@
             </ControlTemplate>
           </ControlTemplate.Resources>
           <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition MinHeight="{Binding MinHeight, RelativeSource={RelativeSource TemplatedParent}}" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <wpf:TimePickerTextBox x:Name="PART_TextBox"
                                    Padding="{TemplateBinding Padding, Converter={StaticResource TimePickerTextBoxPaddingConverter}}"
                                    VerticalAlignment="Stretch"
@@ -136,6 +140,11 @@
                    PlacementTarget="{Binding ElementName=PART_TextBox}"
                    PopupAnimation="Fade"
                    StaysOpen="False" />
+            <internal:FieldErrorText x:Name="FieldError" Grid.Row="1"
+                                     Background="{TemplateBinding wpf:ValidationAssist.Background}"
+                                     FontSize="{TemplateBinding wpf:ValidationAssist.FontSize}"
+                                     HorizontalAlignment="{TemplateBinding wpf:ValidationAssist.HorizontalAlignment}"
+                                     Style="{TemplateBinding internal:FieldErrorText.MessageStyle}" />
           </Grid>
           <ControlTemplate.Triggers>
             <!-- PART_Button hovering -->
@@ -153,6 +162,10 @@
             <!-- Validation.HasError -->
             <Trigger Property="Validation.HasError" Value="True">
               <Setter TargetName="PART_TextBox" Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.Error}" />
+              <Setter TargetName="PART_TextBox" Property="wpf:ValidationAssist.HasError" Value="True" />
+            </Trigger>
+            <Trigger Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True">
+              <Setter TargetName="PART_TextBox" Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
               <Setter TargetName="PART_TextBox" Property="wpf:ValidationAssist.HasError" Value="True" />
             </Trigger>
             <Trigger Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True">

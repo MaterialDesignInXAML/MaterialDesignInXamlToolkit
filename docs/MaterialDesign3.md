@@ -53,6 +53,16 @@ The **Design tokens** page lists the keys in `MaterialDesign3.Tokens.xaml`. The 
 </Border>
 ```
 
+## Validate text fields
+
+The MD3 field templates display the first WPF validation message below the editor. It replaces helper text and wraps to the available width. Leave the field height automatic and use an auto-sized grid row so the message can grow with the text. Use `MinHeight` to set the minimum editor height.
+
+Open **Validation errors** from the navigation menu or **Fields** to compare validation across text, password, selection, suggestion, date, time and numeric inputs. **Fill examples** supplies valid values and **Reset errors** restores the invalid samples.
+
+The **Fields** demo shows filled and outlined examples. Enter a value to restore helper text or clear it to see the error. Enable **Show email errors in a popup on focus** to try `ValidationAssist.UsePopup` with `ValidationAssist.OnlyShowOnFocus`. This mode requires an adorner layer. Use `ValidationAssist.Suppress` to hide the message while keeping the error state.
+
+The validation message is available through UI Automation help text. On .NET 8 and later, inline messages also raise polite live region notifications.
+
 ## Review visual changes
 
 Run the WPF suite on Windows with `dotnet run --project tests/MaterialDesignThemes.Wpf.Tests -f net10.0-windows`. The suite compares 96 DPI light and dark renders with the PNGs in `tests/MaterialDesignThemes.Wpf.Tests/VisualBaselines`. The top row shows a filled, disabled, focus-ring and outlined button. The lower row shows checked selection controls and both switch states. The focus ring is shown explicitly to avoid taking keyboard focus from the desktop.

@@ -3,6 +3,7 @@
                     xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
                     xmlns:convertersInternal="clr-namespace:MaterialDesignThemes.Wpf.Converters.Internal"
                     xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:internal="clr-namespace:MaterialDesignThemes.Wpf.Internal"
                     xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf"
                     xmlns:behaviors="clr-namespace:MaterialDesignThemes.Wpf.Behaviors">
 
@@ -220,6 +221,15 @@
                 </Grid>
               </Grid>
               <ControlTemplate.Triggers>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition Property="IsHintInFloatingPosition" Value="True" />
+                    <Condition Property="wpf:HintAssist.ApplyHintPaddingBrush" Value="True" />
+                    <Condition Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="HintBackgroundGrid" Property="internal:FieldOutline.Target" Value="{Binding FloatingTarget, RelativeSource={RelativeSource TemplatedParent}}" />
+                  <Setter TargetName="HintBackgroundGrid" Property="Tag" Value="{x:Null}" />
+                </MultiTrigger>
                 <MultiTrigger>
                   <MultiTrigger.Conditions>
                     <Condition Property="IsHintInFloatingPosition" Value="True" />

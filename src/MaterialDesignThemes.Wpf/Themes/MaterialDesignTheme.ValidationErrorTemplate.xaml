@@ -153,4 +153,67 @@
       </MultiDataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
+
+  <Style x:Key="MaterialDesign3.FieldErrorText" TargetType="TextBlock">
+    <Setter Property="Visibility" Value="Visible" />
+    <Setter Property="Text" Value="{Binding Path=(Validation.Errors)/ErrorContent, RelativeSource={RelativeSource TemplatedParent}}" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="LineHeight" Value="16" />
+    <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+    <Setter Property="Margin" Value="0,4,0,0" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding Path=(wpf:TextFieldAssist.HasFilledTextField), RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+        <Setter Property="Margin" Value="16,4,16,0" />
+      </DataTrigger>
+      <DataTrigger Binding="{Binding Path=(wpf:TextFieldAssist.HasOutlinedTextField), RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+        <Setter Property="Margin" Value="16,4,16,0" />
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- MD3 measures inline errors with the editor. Only popup mode needs an adorner. -->
+  <Style x:Key="MaterialDesign3.FieldValidation" TargetType="Control">
+    <Setter Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
+    <Setter Property="wpf:ValidationAssist.FontSize" Value="12" />
+    <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="wpf:ValidationAssist.UsePopup" Value="True" />
+          <Condition Property="wpf:ValidationAssist.Suppress" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource MaterialDesignValidationErrorTemplate}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="Validation.HasError" Value="True" />
+          <Condition Property="Validation.ErrorTemplate" Value="{x:Null}" />
+          <Condition Property="wpf:ValidationAssist.Suppress" Value="False" />
+          <Condition Property="wpf:ValidationAssist.UsePopup" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="internal:FieldErrorText.MessageStyle" Value="{StaticResource MaterialDesign3.FieldErrorText}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="wpf:ValidationAssist.OnlyShowOnFocus" Value="True" />
+          <Condition Property="IsKeyboardFocusWithin" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="internal:FieldErrorText.MessageStyle" Value="{x:Null}" />
+      </MultiTrigger>
+      <Trigger Property="Validation.HasError" Value="True">
+        <Setter Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True" />
+        <Setter Property="AutomationProperties.HelpText" Value="{Binding Path=(Validation.Errors)/ErrorContent, RelativeSource={RelativeSource Self}}" />
+      </Trigger>
+      <Trigger Property="wpf:ValidationAssist.HasError" Value="True">
+        <Setter Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True" />
+      </Trigger>
+      <Trigger Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True">
+        <Setter Property="wpf:HintAssist.HintOpacity" Value="1" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
+        <Setter Property="wpf:TextFieldAssist.UnderlineBrush" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
 </ResourceDictionary>

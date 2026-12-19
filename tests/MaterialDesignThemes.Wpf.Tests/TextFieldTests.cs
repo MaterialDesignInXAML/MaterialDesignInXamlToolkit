@@ -1,12 +1,56 @@
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Data;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using MaterialColorUtilities;
+using MaterialDesignThemes.Wpf.Internal;
 
 namespace MaterialDesignThemes.Wpf.Tests;
 
 [TestExecutor<STAThreadExecutor>]
 public class TextFieldTests
 {
+    [Test]
+    public async Task FloatingLabelCutsOnlyTheTopStrokeAndRestoresItWhenCleared()
+    {
+        var label = new Grid
+        {
+            Width = 40, Height = 12,
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
+            RenderTransform = new TranslateTransform(10, -6)
+        };
+        var outline = new FieldOutline
+        {
+            BorderThickness = new Thickness(2), BorderBrush = Brushes.Black, Child = label
+        };
+
+        byte[] Render()
+        {
+            outline.Measure(new Size(100, 40));
+            outline.Arrange(new Rect(0, 0, 100, 40));
+            outline.UpdateLayout();
+            var bitmap = new RenderTargetBitmap(100, 40, 96, 96, PixelFormats.Pbgra32);
+            bitmap.Render(outline);
+            var pixels = new byte[100 * 40 * 4];
+            bitmap.CopyPixels(pixels, 400, 0);
+            return pixels;
+        }
+
+        FieldOutline.SetTarget(label, outline);
+        var pixels = Render();
+        static byte Alpha(byte[] data, int x, int y) => data[(100 * y + x) * 4 + 3];
+        await Assert.That(Alpha(pixels, 5, 0)).IsEqualTo((byte)255);
+        await Assert.That(Alpha(pixels, 30, 0)).IsEqualTo((byte)0);
+        await Assert.That(Alpha(pixels, 60, 0)).IsEqualTo((byte)255);
+        await Assert.That(Alpha(pixels, 30, 39)).IsEqualTo((byte)255);
+
+        label.Width = 60;
+        await Assert.That(Alpha(Render(), 60, 0)).IsEqualTo((byte)0);
+        FieldOutline.SetTarget(label, null);
+        await Assert.That(Alpha(Render(), 30, 0)).IsEqualTo((byte)255);
+    }
+
     [Test]
     public async Task FieldsFollowThemeAndValidationChanges()
     {
@@ -137,7 +181,91 @@ public class TextFieldTests
         filled.Measure(new Size(300, 100));
         var helper = (TextBlock)filled.Template.FindName("HelperTextTextBlock", filled);
         await Assert.That(helper.LineStackingStrategy).IsEqualTo(LineStackingStrategy.MaxHeight);
+        var binding = filled.SetBinding(Control.TagProperty, new Binding(nameof(Control.Width)) { Source = outlined });
+        Validation.MarkInvalid(binding, new ValidationError(new ExceptionValidationRule(), binding, "Required", null));
+        await Assert.That(Validation.GetErrorTemplate(filled)).IsNotNull();
+        await Assert.That(((TextBlock)filled.Template.FindName("FieldError", filled)).Visibility).IsEqualTo(Visibility.Collapsed);
+        await Assert.That(helper.Visibility).IsEqualTo(Visibility.Visible);
+        Validation.ClearInvalid(binding);
         ValidationAssist.SetHasError(filled, true);
         await Assert.That(TextFieldAssist.GetHasTrailingIcon(filled)).IsFalse();
     }
+
+    [Test]
+    [Arguments(BaseTheme.Light)]
+    [Arguments(BaseTheme.Dark)]
+    public async Task InlineErrorsMeasureWrapAndClearWithoutAnAdorner(BaseTheme mode)
+    {
+        var panel = new StackPanel { Width = 196 };
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        panel.Resources.MergedDictionaries.Add(styles);
+        panel.Resources.SetTheme(Theme.Create(mode, Colors.Indigo, Colors.Lime));
+        var scheme = new SchemeTonalSpot(Hct.FromInt(ColorUtils.ArgbFromColor(Colors.Indigo)), mode == BaseTheme.Dark, 0);
+        var error = new MaterialDynamicColors().Error.GetColor(scheme);
+
+        void Layout()
+        {
+            panel.Measure(new Size(196, double.PositiveInfinity));
+            panel.Arrange(new Rect(panel.DesiredSize));
+            panel.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            panel.UpdateLayout();
+        }
+
+        foreach (Control field in new Control[]
+        {
+            new TextBox(),
+            new TextBox { Style = (Style)styles["MaterialDesignFloatingHintTextBox"] },
+            new PasswordBox { Style = (Style)styles["MaterialDesignRevealPasswordBox"] },
+            new TextBox { Style = (Style)styles["MaterialDesignFilledTextBox"] },
+            new TextBox { Style = (Style)styles["MaterialDesignOutlinedTextBox"] },
+            new RichTextBox { Style = (Style)styles["MaterialDesignOutlinedRichTextBox"] },
+            new PasswordBox { Style = (Style)styles["MaterialDesignFilledPasswordBox"] },
+            new PasswordBox { Style = (Style)styles["MaterialDesignOutlinedRevealPasswordBox"] },
+            new ComboBox { Style = (Style)styles["MaterialDesignOutlinedComboBox"] },
+            new AutoSuggestBox { Style = (Style)styles["MaterialDesignFilledAutoSuggestBox"] },
+            new DatePicker(), new TimePicker(), new NumericUpDown()
+        })
+        {
+            HintAssist.SetHint(field, "Account");
+            HintAssist.SetHelperText(field, "Supporting text");
+            var binding = field.SetBinding(Control.TagProperty, new Binding(nameof(Panel.Width)) { Source = panel });
+            panel.Children.Add(field);
+            Layout();
+            double height = field.ActualHeight;
+            const string message = "Enter your account number. It appears at the top of your statement.";
+            Validation.MarkInvalid(binding, new ValidationError(new ExceptionValidationRule(), binding, message, null));
+            Layout();
+
+            var text = (TextBlock)field.Template.FindName("FieldError", field);
+            await Assert.That(text.Text).IsEqualTo(message).Because(field.GetType().Name);
+            await Assert.That(text.ActualHeight).IsGreaterThan(16d);
+            await Assert.That(text.TranslatePoint(new Point(), field).Y).IsGreaterThanOrEqualTo(height + 3);
+            await Assert.That(field.ActualHeight).IsGreaterThanOrEqualTo(height + text.ActualHeight + 3);
+            await Assert.That(((SolidColorBrush)text.Foreground).Color).IsEqualTo(error);
+            await Assert.That(AutomationProperties.GetHelpText(field)).IsEqualTo(message);
+            await Assert.That(AutomationProperties.GetLiveSetting(text)).IsEqualTo(AutomationLiveSetting.Polite);
+            if (field.Template.FindName("HelperTextTextBlock", field) is TextBlock helper)
+                await Assert.That(helper.Visibility).IsEqualTo(Visibility.Collapsed);
+
+            ValidationAssist.SetSuppress(field, true);
+            Layout();
+            await Assert.That(text.Visibility).IsEqualTo(Visibility.Collapsed);
+            ValidationAssist.SetSuppress(field, false);
+            ValidationAssist.SetOnlyShowOnFocus(field, true);
+            Layout();
+            await Assert.That(text.Visibility).IsEqualTo(Visibility.Collapsed);
+            ValidationAssist.SetOnlyShowOnFocus(field, false);
+            ValidationAssist.SetUsePopup(field, true);
+            Layout();
+            await Assert.That(text.Visibility).IsEqualTo(Visibility.Collapsed);
+            await Assert.That(Validation.GetErrorTemplate(field)).IsNotNull();
+            ValidationAssist.SetUsePopup(field, false);
+            Validation.ClearInvalid(binding);
+            Layout();
+            await Assert.That(field.ActualHeight).IsEqualTo(height);
+            await Assert.That(AutomationProperties.GetHelpText(field)).IsNotEqualTo(message);
+            panel.Children.Clear();
+        }
+    }
+
 }

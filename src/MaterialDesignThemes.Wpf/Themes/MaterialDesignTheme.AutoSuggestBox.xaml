@@ -30,6 +30,10 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type wpf:AutoSuggestBox}">
           <Grid Cursor="{TemplateBinding Cursor, Converter={x:Static converters:CursorConverter.ArrowInstance}}">
+            <Grid.RowDefinitions>
+              <RowDefinition MinHeight="{Binding MinHeight, RelativeSource={RelativeSource TemplatedParent}}" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <VisualStateManager.VisualStateGroups>
               <VisualStateGroup x:Name="FocusStates">
                 <VisualState x:Name="Focused">
@@ -83,7 +87,7 @@
               </Border.RenderTransform>
             </Border>
             <AdornerDecorator>
-              <Border x:Name="OuterBorder"
+              <internal:FieldOutline x:Name="OuterBorder"
                       Padding="{TemplateBinding Padding}"
                       wpf:BottomDashedLineAdorner.Brush="{TemplateBinding BorderBrush}"
                       wpf:BottomDashedLineAdorner.Thickness="{Binding RelativeSource={RelativeSource Self}, Path=BorderThickness}"
@@ -131,6 +135,7 @@
                         VerticalScrollBarVisibility="Hidden" />
 
                   <wpf:SmartHint x:Name="Hint"
+                                 internal:InternalTextFieldAssist.IsMaterialDesign3="{TemplateBinding internal:InternalTextFieldAssist.IsMaterialDesign3}"
                                  Grid.Column="1"
                                  Grid.ColumnSpan="3"
                                  VerticalAlignment="Center"
@@ -253,7 +258,7 @@
                                   Width="auto" />
                   </Button>
                 </Grid>
-              </Border>
+              </internal:FieldOutline>
             </AdornerDecorator>
 
             <wpf:PopupEx x:Name="PART_AutoSuggestBoxPopup"
@@ -313,6 +318,11 @@
                 </Grid>
               </Border>
             </Canvas>
+            <internal:FieldErrorText x:Name="FieldError" Grid.Row="1"
+                                     Background="{TemplateBinding wpf:ValidationAssist.Background}"
+                                     FontSize="{TemplateBinding wpf:ValidationAssist.FontSize}"
+                                     HorizontalAlignment="{TemplateBinding wpf:ValidationAssist.HorizontalAlignment}"
+                                     Style="{TemplateBinding internal:FieldErrorText.MessageStyle}" />
           </Grid>
 
           <ControlTemplate.Triggers>
@@ -613,6 +623,8 @@
               <Setter TargetName="CharacterCounterContainer" Property="Visibility" Value="Collapsed" />
             </MultiTrigger>
             <Trigger Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True">
+              <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
+              <Setter TargetName="Underline" Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
               <Setter TargetName="HelperTextTextBlock" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="Hint" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
               <Setter TargetName="TrailingPackIcon" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.Error}" />

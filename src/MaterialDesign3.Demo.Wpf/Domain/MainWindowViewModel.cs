@@ -253,6 +253,17 @@ public partial class MainWindowViewModel : ViewModelBase
             unselectedIcon: PackIconKind.PencilOutline);
 
         yield return new DemoItem(
+            "Validation errors",
+            typeof(ValidationErrors),
+            [
+                DocumentationLink.DemoPageLink<ValidationErrors>(),
+                DocumentationLink.DemoPageLink<ValidationErrorsViewModel>("Demo View Model"),
+                DocumentationLink.StyleLink("ValidationErrorTemplate")
+            ],
+            selectedIcon: PackIconKind.TextBoxCheck,
+            unselectedIcon: PackIconKind.TextBoxCheckOutline);
+
+        yield return new DemoItem(
             "Suggestions and scrolling",
             typeof(SuggestionsAndScrolling),
             [

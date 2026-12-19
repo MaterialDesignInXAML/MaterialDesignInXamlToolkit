@@ -77,7 +77,7 @@
     </Style.Triggers>
   </Style>
 
-  <Style x:Key="MaterialDesignComboBox" TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBoxBase}">
+  <Style x:Key="MaterialDesignComboBox" TargetType="ComboBox" BasedOn="{internal:TextFieldStyle MaterialDesignComboBoxBase, MaterialDesign3.FieldValidation}">
     <!-- Keep the shared editable field, validation and clear-button logic on the MD3 palette. -->
     <Style.Resources>
       <SolidColorBrush x:Key="MaterialDesign.Brush.Primary" Color="{DynamicResource MaterialDesign3.Color.Primary}" />
@@ -89,8 +89,6 @@
       <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.OutlineInactiveBorder" Color="{DynamicResource MaterialDesign3.Color.OnSurface}" Opacity="0.12" />
       <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.Disabled" Color="{DynamicResource MaterialDesign3.Color.OnSurface}" Opacity="0.38" />
     </Style.Resources>
-    <Setter Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
-    <Setter Property="wpf:ValidationAssist.FontSize" Value="12" />
     <Setter Property="wpf:HintAssist.HelperTextFontSize" Value="12" />
     <Setter Property="wpf:ComboBoxAssist.DropDownTemplate" Value="{StaticResource MaterialDesign3.DropDownTemplate}" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignComboBoxItemStyle}" />

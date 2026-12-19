@@ -38,7 +38,11 @@
   </UserControl.Resources>
 
   <StackPanel Margin="16,0,16,16">
-    <TextBlock Margin="0,12,0,8" Style="{StaticResource PageTitleTextBlock}" Text="Text fields" />
+    <DockPanel Margin="0,12,0,8">
+      <Button DockPanel.Dock="Right" Style="{StaticResource MaterialDesignTextButton}"
+              Content="Validation errors" Click="OpenValidationErrors" />
+      <TextBlock VerticalAlignment="Center" Style="{StaticResource PageTitleTextBlock}" Text="Text fields" />
+    </DockPanel>
     <CheckBox x:Name="PopupErrors" Margin="0,0,0,16" Content="Show email errors in a popup on focus" />
     <AdornerDecorator>
       <UniformGrid Columns="2" Margin="-12,0,-12,8" SizeChanged="FieldExamples_SizeChanged">
@@ -53,11 +57,14 @@
           <TextBox Margin="0,0,0,32"
                    materialDesign:HintAssist.HelperText="Used for notifications"
                    materialDesign:HintAssist.Hint="Email address"
+                   materialDesign:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                   materialDesign:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
                    Style="{StaticResource MaterialDesignFilledTextBox}">
             <TextBox.Text>
               <Binding Path="FilledEmail" UpdateSourceTrigger="PropertyChanged">
                 <Binding.ValidationRules>
-                  <domain:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
+                  <domain:NotEmptyValidationRule ValidatesOnTargetUpdated="True"
+                                                 Message="Enter an email address where you can receive notifications about changes to your account." />
                 </Binding.ValidationRules>
               </Binding>
             </TextBox.Text>
@@ -86,7 +93,8 @@
             <TextBox.Text>
               <Binding Path="OutlinedEmail" UpdateSourceTrigger="PropertyChanged">
                 <Binding.ValidationRules>
-                  <domain:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
+                  <domain:NotEmptyValidationRule ValidatesOnTargetUpdated="True"
+                                                 Message="Enter an email address where you can receive notifications about changes to your account." />
                 </Binding.ValidationRules>
               </Binding>
             </TextBox.Text>
@@ -136,13 +144,13 @@
                           Grid.Column="1"
                           UniqueKey="fields_1">
           <TextBox x:Name="NameTextBox"
-                   materialDesign:HintAssist.HelperText="Helper text longer than error"
+                   materialDesign:HintAssist.HelperText="Use your full name"
                    materialDesign:HintAssist.Hint="Name">
 
             <TextBox.Text>
               <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
                 <Binding.ValidationRules>
-                  <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
+                  <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" Message="Enter your name." />
                 </Binding.ValidationRules>
               </Binding>
             </TextBox.Text>
@@ -566,7 +574,7 @@
               <TextBox.Text>
                 <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
                   <Binding.ValidationRules>
-                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
+                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" Message="Enter your name." />
                   </Binding.ValidationRules>
                 </Binding>
               </TextBox.Text>
@@ -581,7 +589,7 @@
               <TextBox.Text>
                 <Binding Path="Name2" UpdateSourceTrigger="PropertyChanged">
                   <Binding.ValidationRules>
-                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
+                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" Message="Enter your name." />
                   </Binding.ValidationRules>
                 </Binding>
               </TextBox.Text>
@@ -592,7 +600,7 @@
               <TextBox.Text>
                 <Binding Path="Name2" UpdateSourceTrigger="PropertyChanged">
                   <Binding.ValidationRules>
-                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
+                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" Message="Enter your name." />
                   </Binding.ValidationRules>
                 </Binding>
               </TextBox.Text>

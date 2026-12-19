@@ -3,12 +3,40 @@
                     xmlns:internal="clr-namespace:MaterialDesignThemes.Wpf.Internal"
                     xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
   <ResourceDictionary.MergedDictionaries>
-    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.RichTextBox.xaml" />
-    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.PasswordBox.xaml" />
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.RichTextBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.PasswordBox.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="MaterialDesign3.TextBoxBase" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}" />
+      <Style x:Key="MaterialDesign3.FloatingHintTextBoxBase" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignFloatingHintTextBox}" />
+      <Style x:Key="MaterialDesign3.RichTextBoxBase" TargetType="RichTextBox" BasedOn="{StaticResource MaterialDesignRichTextBox}" />
+      <Style x:Key="MaterialDesign3.FloatingHintRichTextBoxBase" TargetType="RichTextBox" BasedOn="{StaticResource MaterialDesignFloatingHintRichTextBox}" />
+      <Style x:Key="MaterialDesign3.PasswordBoxBase" TargetType="PasswordBox" BasedOn="{StaticResource MaterialDesignPasswordBox}" />
+      <Style x:Key="MaterialDesign3.FloatingHintPasswordBoxBase" TargetType="PasswordBox" BasedOn="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
+      <Style x:Key="MaterialDesign3.RevealPasswordBoxBase" TargetType="PasswordBox" BasedOn="{StaticResource MaterialDesignRevealPasswordBox}" />
+      <Style x:Key="MaterialDesign3.FloatingHintRevealPasswordBoxBase" TargetType="PasswordBox" BasedOn="{StaticResource MaterialDesignFloatingHintRevealPasswordBox}" />
+    </ResourceDictionary>
   </ResourceDictionary.MergedDictionaries>
 
-  <Style x:Key="MaterialDesign3.TextField" TargetType="Control">
-    <Setter Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
+  <Style x:Key="MaterialDesignTextBox" TargetType="TextBox"
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.TextBoxBase, MaterialDesign3.FieldValidation}" />
+  <Style x:Key="MaterialDesignFloatingHintTextBox" TargetType="TextBox"
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintTextBoxBase, MaterialDesign3.FieldValidation}" />
+  <Style x:Key="MaterialDesignRichTextBox" TargetType="RichTextBox"
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.RichTextBoxBase, MaterialDesign3.FieldValidation}" />
+  <Style x:Key="MaterialDesignFloatingHintRichTextBox" TargetType="RichTextBox"
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintRichTextBoxBase, MaterialDesign3.FieldValidation}" />
+  <Style x:Key="MaterialDesignPasswordBox" TargetType="PasswordBox"
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.PasswordBoxBase, MaterialDesign3.FieldValidation}" />
+  <Style x:Key="MaterialDesignFloatingHintPasswordBox" TargetType="PasswordBox"
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintPasswordBoxBase, MaterialDesign3.FieldValidation}" />
+  <Style x:Key="MaterialDesignRevealPasswordBox" TargetType="PasswordBox"
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.RevealPasswordBoxBase, MaterialDesign3.FieldValidation}" />
+  <Style x:Key="MaterialDesignFloatingHintRevealPasswordBox" TargetType="PasswordBox"
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintRevealPasswordBoxBase, MaterialDesign3.FieldValidation}" />
+
+  <Style x:Key="MaterialDesign3.TextField" TargetType="Control" BasedOn="{StaticResource MaterialDesign3.FieldValidation}">
     <Setter Property="FontSize" Value="16" />
     <Setter Property="MinHeight" Value="56" />
     <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
@@ -18,7 +46,6 @@
     <Setter Property="wpf:HintAssist.Foreground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
     <Setter Property="wpf:HintAssist.FloatingScale" Value="0.75" />
     <Setter Property="wpf:HintAssist.HelperTextFontSize" Value="12" />
-    <Setter Property="wpf:ValidationAssist.FontSize" Value="12" />
     <Setter Property="wpf:TextFieldAssist.LeadingIconSize" Value="24" />
     <Setter Property="wpf:TextFieldAssist.TrailingIconSize" Value="24" />
     <Setter Property="wpf:TextFieldAssist.UnderlineBrush" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
@@ -31,14 +58,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
         <Setter Property="wpf:TextFieldAssist.OutlinedBorderActiveThickness" Value="2" />
       </Trigger>
-      <Trigger Property="Validation.HasError" Value="True">
-        <Setter Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True" />
-      </Trigger>
-      <Trigger Property="wpf:ValidationAssist.HasError" Value="True">
-        <Setter Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True" />
-      </Trigger>
       <Trigger Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
         <Setter Property="TextBoxBase.CaretBrush" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
         <Setter Property="wpf:TextFieldAssist.HasTrailingIcon" Value="True" />
         <Setter Property="wpf:TextFieldAssist.TrailingIcon" Value="AlertCircle" />
@@ -76,22 +96,22 @@
   </Style>
 
   <Style x:Key="MaterialDesignFilledTextBox" TargetType="TextBox"
-         BasedOn="{internal:TextFieldStyle MaterialDesignFloatingHintTextBox, MaterialDesign3.FilledField}" />
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintTextBoxBase, MaterialDesign3.FilledField}" />
   <Style x:Key="MaterialDesignOutlinedTextBox" TargetType="TextBox"
-         BasedOn="{internal:TextFieldStyle MaterialDesignFloatingHintTextBox, MaterialDesign3.OutlinedField}" />
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintTextBoxBase, MaterialDesign3.OutlinedField}" />
 
   <Style x:Key="MaterialDesignFilledRichTextBox" TargetType="RichTextBox"
-         BasedOn="{internal:TextFieldStyle MaterialDesignFloatingHintRichTextBox, MaterialDesign3.FilledField}" />
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintRichTextBoxBase, MaterialDesign3.FilledField}" />
   <Style x:Key="MaterialDesignOutlinedRichTextBox" TargetType="RichTextBox"
-         BasedOn="{internal:TextFieldStyle MaterialDesignFloatingHintRichTextBox, MaterialDesign3.OutlinedField}" />
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintRichTextBoxBase, MaterialDesign3.OutlinedField}" />
 
   <Style x:Key="MaterialDesignFilledPasswordBox" TargetType="PasswordBox"
-         BasedOn="{internal:TextFieldStyle MaterialDesignFloatingHintPasswordBox, MaterialDesign3.FilledField}" />
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintPasswordBoxBase, MaterialDesign3.FilledField}" />
   <Style x:Key="MaterialDesignOutlinedPasswordBox" TargetType="PasswordBox"
-         BasedOn="{internal:TextFieldStyle MaterialDesignFloatingHintPasswordBox, MaterialDesign3.OutlinedField}" />
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintPasswordBoxBase, MaterialDesign3.OutlinedField}" />
 
   <Style x:Key="MaterialDesignFilledRevealPasswordBox" TargetType="PasswordBox"
-         BasedOn="{internal:TextFieldStyle MaterialDesignFloatingHintRevealPasswordBox, MaterialDesign3.FilledField}" />
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintRevealPasswordBoxBase, MaterialDesign3.FilledField}" />
   <Style x:Key="MaterialDesignOutlinedRevealPasswordBox" TargetType="PasswordBox"
-         BasedOn="{internal:TextFieldStyle MaterialDesignFloatingHintRevealPasswordBox, MaterialDesign3.OutlinedField}" />
+         BasedOn="{internal:TextFieldStyle MaterialDesign3.FloatingHintRevealPasswordBoxBase, MaterialDesign3.OutlinedField}" />
 </ResourceDictionary>
