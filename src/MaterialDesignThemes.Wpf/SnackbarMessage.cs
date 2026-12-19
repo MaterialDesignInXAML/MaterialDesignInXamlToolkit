@@ -21,6 +21,7 @@ public class SnackbarMessage : ContentControl
     };
 
     public const string ActionButtonPartName = "PART_ActionButton";
+    internal Action? DismissQueuedMessage { get; set; }
     private Action _templateCleanupAction = () => { };
 
     static SnackbarMessage()

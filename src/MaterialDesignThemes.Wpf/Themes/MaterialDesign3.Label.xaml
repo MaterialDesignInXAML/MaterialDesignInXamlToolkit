@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Label.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="MaterialDesign3.LabelBase" TargetType="Label" BasedOn="{StaticResource MaterialDesignLabel}" />
+    </ResourceDictionary>
+  </ResourceDictionary.MergedDictionaries>
+
+  <Style x:Key="MaterialDesignLabel" TargetType="Label" BasedOn="{StaticResource MaterialDesign3.LabelBase}">
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="0,4" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding Target.IsKeyboardFocusWithin, RelativeSource={RelativeSource Self}}" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+      </DataTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.38" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

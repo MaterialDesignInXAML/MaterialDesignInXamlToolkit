@@ -10,7 +10,7 @@
              d:DesignHeight="300"
              d:DesignWidth="300"
              mc:Ignorable="d">
-  <Grid Margin="16">
+  <Grid Width="280">
 
     <Grid.RowDefinitions>
       <RowDefinition />
@@ -18,12 +18,11 @@
       <RowDefinition />
       <RowDefinition />
     </Grid.RowDefinitions>
-    <TextBlock>New contact:</TextBlock>
+    <TextBlock Style="{StaticResource MaterialDesignDialogHeadline}" Text="New contact" />
     <TextBox Grid.Row="1"
              Margin="0,6,0,0"
              wpf:HintAssist.Hint="Name"
-             FontSize="18"
-             Style="{StaticResource MaterialDesignFloatingHintTextBox}">
+             Style="{StaticResource DialogTextBox}">
       <TextBox.Text>
         <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
           <Binding.ValidationRules>
@@ -33,29 +32,21 @@
       </TextBox.Text>
     </TextBox>
     <TextBox Grid.Row="2"
-             Margin="0,8,0,0"
+             Margin="0,28,0,0"
              wpf:HintAssist.Hint="Number"
-             FontSize="16"
-             Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
-    <StackPanel Grid.Row="3"
-                Margin="0,16,0,0"
-                Orientation="Horizontal">
-      <Button Command="{x:Static wpf:DialogHost.CloseDialogCommand}"
-              IsDefault="True"
-              Style="{StaticResource MaterialDesignFlatButton}">
-        <Button.CommandParameter>
-          <system:Boolean>True</system:Boolean>
-        </Button.CommandParameter>
-        ACCEPT
-      </Button>
-      <Button Margin="8,0,0,0"
-              Command="{x:Static wpf:DialogHost.CloseDialogCommand}"
-              IsCancel="True"
-              Style="{StaticResource MaterialDesignFlatButton}">
+             Style="{StaticResource DialogTextBox}" />
+    <StackPanel Grid.Row="3" Style="{StaticResource MaterialDesignDialogActions}">
+      <Button Command="{x:Static wpf:DialogHost.CloseDialogCommand}" Content="Cancel"
+              IsCancel="True" Style="{StaticResource MaterialDesignTextButton}">
         <Button.CommandParameter>
           <system:Boolean>False</system:Boolean>
         </Button.CommandParameter>
-        CANCEL
+      </Button>
+      <Button Margin="8,0,0,0" Command="{x:Static wpf:DialogHost.CloseDialogCommand}" Content="Save"
+              IsDefault="True" Style="{StaticResource MaterialDesignTextButton}">
+        <Button.CommandParameter>
+          <system:Boolean>True</system:Boolean>
+        </Button.CommandParameter>
       </Button>
     </StackPanel>
   </Grid>

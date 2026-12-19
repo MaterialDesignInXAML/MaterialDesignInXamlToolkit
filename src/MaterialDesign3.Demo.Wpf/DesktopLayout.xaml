@@ -1,0 +1,76 @@
+<UserControl x:Class="MaterialDesign3Demo.DesktopLayout"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML">
+  <StackPanel>
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Desktop layout" />
+    <TextBlock Margin="0,8,0,16" TextWrapping="Wrap"
+               Text="Drag the dividers or focus one with Tab and use the arrow keys. Press Alt+T to edit the title." />
+    <smtx:XamlDisplay UniqueKey="desktop_layout">
+      <Border CornerRadius="12" ClipToBounds="True" Background="{DynamicResource MaterialDesign3.Brush.Surface}"
+              BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" BorderThickness="1">
+        <DockPanel>
+          <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+              <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="PencilOutline" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <TextBlock Text="Editing" />
+              </StackPanel>
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem Content="{Binding Text.Length, ElementName=Body}" ContentStringFormat="{}{0} characters" />
+            <Separator />
+            <StatusBarItem Content="{Binding ActualWidth, ElementName=Editor}" ContentStringFormat="Editor width: {0:F0}" />
+          </StatusBar>
+          <Grid Height="344">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition x:Name="EditorColumn" Width="3*" MinWidth="164" />
+              <ColumnDefinition Width="16" />
+              <ColumnDefinition x:Name="PreviewColumn" Width="2*" MinWidth="128" />
+            </Grid.ColumnDefinitions>
+            <Grid x:Name="Editor" Margin="16,12">
+              <Grid.RowDefinitions>
+                <RowDefinition x:Name="TitleRow" Height="*" MinHeight="94" />
+                <RowDefinition Height="16" />
+                <RowDefinition x:Name="BodyRow" Height="2*" MinHeight="100" />
+              </Grid.RowDefinitions>
+              <StackPanel>
+                <Label Target="{Binding ElementName=TitleField}" Content="_Title" />
+                <TextBox x:Name="TitleField" Text="Weekend plans" Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+              </StackPanel>
+              <GridSplitter x:Name="RowSplitter" Grid.Row="1" HorizontalAlignment="Stretch" ResizeDirection="Rows"
+                            ShowsPreview="True" AutomationProperties.Name="Resize title and notes" />
+              <DockPanel Grid.Row="2">
+                <Label DockPanel.Dock="Top" Content="_Notes" Target="{Binding ElementName=Body}" />
+                <TextBox x:Name="Body" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"
+                         VerticalScrollBarVisibility="Auto" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Text="Meet at the station at ten. Bring a picnic and a map." />
+              </DockPanel>
+            </Grid>
+            <GridSplitter x:Name="ColumnSplitter" Grid.Column="1" HorizontalAlignment="Stretch"
+                          ResizeDirection="Columns" AutomationProperties.Name="Resize editor and preview" />
+            <DockPanel Grid.Column="2" Margin="16">
+              <Label DockPanel.Dock="Top" Content="Preview" />
+              <TextBlock DockPanel.Dock="Bottom" Margin="0,8,0,0" TextWrapping="Wrap">
+                <Hyperlink x:Name="ResetLink" Click="ResetLayout">Reset layout</Hyperlink>
+              </TextBlock>
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                  <TextBlock Text="{Binding Text, ElementName=TitleField}" TextWrapping="Wrap"
+                             Style="{StaticResource MaterialDesignTitleLargeTextBlock}" />
+                  <TextBlock Text="{Binding Text, ElementName=Body}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                </StackPanel>
+              </ScrollViewer>
+            </DockPanel>
+          </Grid>
+        </DockPanel>
+      </Border>
+    </smtx:XamlDisplay>
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Disabled states" />
+    <WrapPanel>
+      <Label Content="Unavailable label" IsEnabled="False" Margin="0,0,24,0" />
+      <TextBlock VerticalAlignment="Center"><Hyperlink IsEnabled="False">Unavailable link</Hyperlink></TextBlock>
+    </WrapPanel>
+  </StackPanel>
+</UserControl>

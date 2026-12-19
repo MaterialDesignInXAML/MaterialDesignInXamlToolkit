@@ -29,7 +29,45 @@ public class DynamicColorToolViewModel : ViewModelBase
             };
         }
 
+        LoadTheme(_paletteHelper.GetTheme());
+    }
+
+    private void LoadTheme(Theme theme)
+    {
+        var options = theme.MaterialDesign3 ?? new MaterialDesign3Options();
+        SelectedVariant = options.Variant;
+        SelectedSpecVersion = options.SpecVersion;
+        SelectedPlatform = options.Platform;
+        ContrastLevel = options.ContrastLevel;
+        SelectedThemeMode = DynamicColorThemeMode.System;
+        PrimarySourceMode = options.Primary.HasValue ? DynamicColorSourceMode.Custom : DynamicColorSourceMode.Auto;
+        SecondarySourceMode = options.Secondary.HasValue ? DynamicColorSourceMode.Custom : DynamicColorSourceMode.Auto;
+        TertiarySourceMode = options.Tertiary.HasValue ? DynamicColorSourceMode.Custom : DynamicColorSourceMode.Auto;
+        PrimaryColor = options.SeedColor ?? theme.PrimaryMid.Color;
+        if (options.Secondary is Color secondary) SecondaryColor = secondary;
+        if (options.Tertiary is Color tertiary) TertiaryColor = tertiary;
         UpdateComputedState();
+    }
+
+    public void ApplyToDemo()
+    {
+        var theme = _paletteHelper.GetTheme();
+        theme.MaterialDesign3 = new MaterialDesign3Options
+        {
+            SeedColor = PrimaryColor, Variant = SelectedVariant, ContrastLevel = ContrastLevel,
+            Platform = SelectedPlatform, SpecVersion = SelectedSpecVersion,
+            Primary = PrimaryOverrideColor, Secondary = SecondaryOverrideColor, Tertiary = TertiaryOverrideColor
+        };
+        theme.SetBaseTheme(ResolveIsDarkMode() ? BaseTheme.Dark : BaseTheme.Light);
+        _paletteHelper.SetTheme(theme);
+    }
+
+    public void ResetDemo()
+    {
+        var theme = _paletteHelper.GetTheme();
+        theme.MaterialDesign3 = null;
+        _paletteHelper.SetTheme(theme);
+        LoadTheme(theme);
     }
 
     public ICommand CopyColorCommand { get; }

@@ -7,8 +7,9 @@
         xmlns:materialDesignConverters="clr-namespace:MaterialDesignThemes.Wpf.Converters;assembly=MaterialDesignThemes.Wpf"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:system="clr-namespace:System;assembly=mscorlib"
-        Title="Material Design in XAML"
+        Title="Material Design 3 in XAML"
         Width="1100"
+        MinWidth="500"
         Height="800"
         d:DataContext="{d:DesignInstance domain:MainWindowViewModel}"
         AutomationProperties.Name="{Binding Title, RelativeSource={RelativeSource Self}}"
@@ -17,6 +18,9 @@
         Style="{StaticResource MaterialDesignWindow}"
         WindowStartupLocation="CenterScreen"
         mc:Ignorable="d">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="58" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
+  </WindowChrome.WindowChrome>
   <Window.InputBindings>
     <KeyBinding Key="K"
                 Modifiers="Control"
@@ -28,11 +32,9 @@
 
   <Window.Resources>
     <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Shadows.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ToggleButton.xaml" />
-      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="CaptionButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+      </Style>
 
       <!-- data template used for the dialogs example, defines a View for a ViewModel of type DateTime -->
       <DataTemplate DataType="{x:Type system:DateTime}">
@@ -54,263 +56,380 @@
     </ResourceDictionary>
   </Window.Resources>
 
-  <materialDesign:DialogHost DialogTheme="Inherit"
-                             Identifier="RootDialog"
-                             SnackbarMessageQueue="{Binding ElementName=MainSnackbar, Path=MessageQueue}">
+  <Grid>
+    <Grid.Style>
+      <Style TargetType="Grid">
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+            <!-- Keep the app inside the maximized window frame, including its padded border. -->
+            <Setter Property="Margin" Value="8" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+    </Grid.Style>
+    <materialDesign:DialogHost DialogTheme="Inherit"
+                               Identifier="RootDialog"
+                               SnackbarMessageQueue="{Binding ElementName=MainSnackbar, Path=MessageQueue}">
 
-    <materialDesign:DrawerHost Name="NavDrawer"
-                               IsLeftDrawerOpen="{Binding ElementName=MenuToggleButton, Path=IsChecked}"
-                               LeftDrawerCornerRadius="0 20 20 0"
-                               OpenMode="Modal">
-      <materialDesign:DrawerHost.LeftDrawerContent>
-        <DockPanel MinWidth="220">
-          <DockPanel Margin="16"
-                     DockPanel.Dock="Top"
-                     LastChildFill="False">
-            <Image Width="36"
-                   Height="36"
-                   DockPanel.Dock="Left"
-                   Source="Resources/ms-icon-310x310.png"
-                   Stretch="Uniform" />
-            <TextBlock Margin="10,0,10,0"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       DockPanel.Dock="Left"
-                       Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
-                       Text="Material Design In XAML"
-                       TextWrapping="Wrap" />
-
-            <Button x:Name="MenuOpen"
-                    Width="56"
-                    Height="56"
-                    Click="MenuOpen_Click"
-                    DockPanel.Dock="Right"
-                    Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
-                    Style="{StaticResource MaterialDesignIconForegroundButton}">
-              <materialDesign:PackIcon Width="36"
-                                       Height="36"
-                                       Kind="MenuOpen" />
-            </Button>
-          </DockPanel>
-
-          <Button x:Name="DrawerFAB"
-                  Height="56"
-                  Margin="16,6,16,32"
-                  HorizontalContentAlignment="Left"
-                  materialDesign:ButtonAssist.CornerRadius="16"
-                  Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                  BorderThickness="0"
-                  Click="GitHubButton_OnClick"
-                  DockPanel.Dock="Top"
-                  Foreground="{DynamicResource SecondaryHueMidBrushForeground}">
-            <StackPanel Orientation="Horizontal">
-              <materialDesign:PackIcon Width="24"
-                                       Height="24"
-                                       VerticalAlignment="Center"
-                                       Kind="Github" />
-              <TextBlock Margin="20,0,0,0"
+      <materialDesign:DrawerHost Name="NavDrawer"
+                                 IsLeftDrawerOpen="{Binding ElementName=MenuToggleButton, Path=IsChecked}"
+                                 OpenMode="Modal">
+        <materialDesign:DrawerHost.LeftDrawerContent>
+          <DockPanel x:Name="NavigationPane" Width="360" KeyDown="OnDrawerKeyDown" TextElement.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}">
+            <DockPanel Margin="16,8" WindowChrome.IsHitTestVisibleInChrome="True"
+                       DockPanel.Dock="Top"
+                       LastChildFill="False">
+              <Image Width="36"
+                     Height="36"
+                     DockPanel.Dock="Left"
+                     Source="Resources/ms-icon-310x310.png"
+                     Stretch="Uniform" />
+              <TextBlock Margin="12,0"
+                         HorizontalAlignment="Center"
                          VerticalAlignment="Center"
-                         FontSize="20"
-                         Text="Source Code" />
+                         DockPanel.Dock="Left"
+                         Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
+                         Text="Material 3"
+                         TextWrapping="Wrap" />
+
+              <Button x:Name="MenuOpen" AutomationProperties.Name="Close navigation" ToolTip="Close navigation"
+                      Click="MenuOpen_Click"
+                      DockPanel.Dock="Right"
+                      Style="{StaticResource MaterialDesignIconForegroundButton}">
+                <materialDesign:PackIcon Width="24"
+                                         Height="24"
+                                         Kind="MenuOpen" />
+              </Button>
+            </DockPanel>
+
+            <Button x:Name="DrawerFAB" Style="{StaticResource MaterialDesignFloatingActionExtendedButton}"
+                    Height="56"
+                    Margin="16,16,16,32"
+                    HorizontalContentAlignment="Left"
+                    materialDesign:ButtonAssist.CornerRadius="{DynamicResource MaterialDesign3.Shape.Large}"
+                    Background="{DynamicResource MaterialDesign.Brush.Secondary.Container}"
+                    BorderThickness="0"
+                    Click="GitHubButton_OnClick"
+                    DockPanel.Dock="Top"
+                    Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}">
+              <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Width="24"
+                                         Height="24"
+                                         VerticalAlignment="Center"
+                                         Kind="Github" />
+                <TextBlock Margin="12,0,0,0"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource MaterialDesignLabelLargeTextBlock}"
+                           Text="Source code" />
+              </StackPanel>
+            </Button>
+
+
+            <TextBox x:Name="DemoItemsSearchBox" AutomationProperties.Name="Search demo pages"
+                     Margin="16,4,16,4"
+                     materialDesign:HintAssist.Hint="Search"
+                     materialDesign:TextFieldAssist.DecorationVisibility="Collapsed"
+                     materialDesign:TextFieldAssist.HasClearButton="True"
+                     materialDesign:TextFieldAssist.TextFieldCornerRadius="8"
+                     DockPanel.Dock="Top"
+                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                     Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}" />
+            <ListBox x:Name="DemoItemsListBox"
+                     Margin="0,16"
+                     Background="Transparent"
+                     Style="{StaticResource MaterialDesign3.NavigationDrawerListBox}"
+                     AutomationProperties.AutomationId="DemoPagesListBox" AutomationProperties.Name="All demo pages" KeyboardNavigation.TabNavigation="Once"
+                     ItemsSource="{Binding DemoItems}"
+                     PreviewMouseLeftButtonUp="OnDestinationClick"
+                     SelectedIndex="{Binding SelectedIndex}"
+                     SelectedItem="{Binding SelectedItem, UpdateSourceTrigger=PropertyChanged}">
+              <ListBox.Resources>
+                <Style TargetType="ScrollViewer" BasedOn="{StaticResource MaterialDesignScrollViewer}" />
+                <Style TargetType="ScrollBar" BasedOn="{StaticResource MaterialDesignScrollBarMinimal}" />
+                <DataTemplate DataType="{x:Type domain:DemoItem}">
+                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+              </ListBox.Resources>
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationDrawerListBoxItem}">
+                  <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                  <Setter Property="materialDesign:BadgedAssist.Badge" Value="{Binding Notifications}" />
+                  <Setter Property="materialDesign:NavigationDrawerAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
+                  <Setter Property="materialDesign:NavigationDrawerAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
+                </Style>
+              </ListBox.ItemContainerStyle>
+            </ListBox>
+          </DockPanel>
+        </materialDesign:DrawerHost.LeftDrawerContent>
+
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="auto" />
+          </Grid.RowDefinitions>
+          <materialDesign:TopAppBar Title="{Binding SelectedItem.Name, FallbackValue=Material 3}"
+                                    AutomationProperties.Name="Material Design 3 in XAML"
+                                    ScrollOffset="{Binding VerticalOffset, ElementName=MainScrollViewer}">
+            <materialDesign:TopAppBar.Header>
+              <StackPanel Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+                <ToggleButton x:Name="MenuToggleButton"
+                              Margin="0,0,8,0"
+                              AutomationProperties.AutomationId="HamburgerToggleButton" AutomationProperties.Name="Open navigation" ToolTip="Open navigation"
+                              Click="MenuToggleButton_OnClick"
+                              IsChecked="False"
+                              Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+
+                <StackPanel x:Name="HistoryButtons" Orientation="Horizontal">
+                  <StackPanel.Resources>
+                    <Style x:Key="HistoryButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignToolButton}">
+                      <Style.Triggers>
+                        <Trigger Property="FlowDirection" Value="RightToLeft">
+                          <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+                          <Setter Property="RenderTransform">
+                            <Setter.Value>
+                              <ScaleTransform ScaleX="-1" />
+                            </Setter.Value>
+                          </Setter>
+                        </Trigger>
+                      </Style.Triggers>
+                    </Style>
+                  </StackPanel.Resources>
+                  <Button Margin="0,0,0,0"
+                          materialDesign:RippleAssist.Feedback="{Binding RelativeSource={RelativeSource Self}, Path=Foreground, Converter={x:Static materialDesignConverters:BrushRoundConverter.Instance}}"
+                          Command="{Binding MovePrevCommand}"
+                          Content="{materialDesign:PackIcon Kind=ArrowLeft,
+                                                            Size=24}"
+                          Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}, Path=(TextElement.Foreground)}"
+                          Style="{StaticResource HistoryButton}"
+                          AutomationProperties.Name="Previous page" ToolTip="Previous page" />
+
+                  <Button Margin="0"
+                          materialDesign:RippleAssist.Feedback="{Binding RelativeSource={RelativeSource Self}, Path=Foreground, Converter={x:Static materialDesignConverters:BrushRoundConverter.Instance}}"
+                          Command="{Binding MoveNextCommand}"
+                          Content="{materialDesign:PackIcon Kind=ArrowRight,
+                                                            Size=24}"
+                          Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}, Path=(TextElement.Foreground)}"
+                          Style="{StaticResource HistoryButton}"
+                          AutomationProperties.Name="Next page" ToolTip="Next page" />
+                </StackPanel>
+              </StackPanel>
+            </materialDesign:TopAppBar.Header>
+            <StackPanel Orientation="Horizontal" Margin="0,0,164,0" WindowChrome.IsHitTestVisibleInChrome="True">
+              <ToggleButton x:Name="DarkModeToggleButton" AutomationProperties.Name="Dark theme" ToolTip="Dark theme"
+                            Style="{StaticResource MaterialDesignIconToggleButton}" Click="MenuDarkModeButton_Click">
+                <materialDesign:PackIcon Kind="ThemeLightDark" />
+              </ToggleButton>
+              <Button Style="{StaticResource MaterialDesignIconButton}" x:Name="NotificationsButton" AutomationProperties.Name="Notifications"
+                      ToolTip="Notifications" Click="OpenNotifications">
+                <materialDesign:PackIcon Kind="BellOutline" />
+              </Button>
+              <materialDesign:PopupBox x:Name="SettingsPopup" ToggleContent="{materialDesign:PackIcon Kind=DotsVertical, Size=24}"
+                                       PlacementMode="BottomAndAlignRightEdges" StaysOpen="False" AutomationProperties.Name="Demo settings">
+                <StackPanel>
+                  <Grid Margin="{DynamicResource MaterialDesign3.Spacing.Card}">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition />
+                      <RowDefinition />
+                      <RowDefinition />
+                      <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="1"
+                               Margin="0,8,12,0"
+                               Text="Enabled"
+                               VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="ControlsEnabledToggleButton" AutomationProperties.Name="Enable demo controls"
+                                  Grid.Row="1"
+                                  Grid.Column="1"
+                                  Margin="0,8,0,0"
+                                  IsChecked="{Binding ControlsEnabled}" />
+                    <TextBlock Grid.Row="2"
+                               Margin="0,8,12,0"
+                               Text="LTR"
+                               VerticalAlignment="Center"/>
+                    <ToggleButton x:Name="FlowDirectionToggleButton" AutomationProperties.Name="Right-to-left layout"
+                                  Grid.Row="2"
+                                  Grid.Column="1"
+                                  Margin="0,8,0,0"
+                                  Click="FlowDirectionButton_Click" />
+                    <TextBlock Grid.Row="2"
+                               Grid.Column="2"
+                               Margin="12,8,0,0"
+                               Text="RTL"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="3" Margin="0,8,12,0" VerticalAlignment="Center" Text="Reduce motion" />
+                    <ToggleButton x:Name="ReduceMotion" Grid.Row="3" Grid.Column="1" Margin="0,8,0,0"
+                                  AutomationProperties.Name="Reduce motion" Click="ReduceMotion_Click" />
+                  </Grid>
+
+                  <Separator />
+                  <Button Content="Dynamic Color Tool" Click="OpenSettingsPage" />
+                  <Button Content="Design tokens" Click="OpenSettingsPage" />
+                  <Button Content="Accessibility" Click="OpenSettingsPage" />
+                  <Button Content="Source code" Click="GitHubButton_OnClick" />
+                </StackPanel>
+              </materialDesign:PopupBox>
             </StackPanel>
-          </Button>
+          </materialDesign:TopAppBar>
 
-
-          <TextBox x:Name="DemoItemsSearchBox"
-                   Margin="16,4,16,4"
-                   materialDesign:HintAssist.Hint="Search"
-                   materialDesign:TextFieldAssist.DecorationVisibility="Collapsed"
-                   materialDesign:TextFieldAssist.HasClearButton="True"
-                   materialDesign:TextFieldAssist.TextFieldCornerRadius="8"
-                   DockPanel.Dock="Top"
-                   Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                   Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}" />
-          <ListBox x:Name="DemoItemsListBox"
-                   Margin="12,16,12,16"
-                   AutomationProperties.Name="DemoPagesListBox"
-                   ItemsSource="{Binding DemoItems}"
-                   PreviewMouseLeftButtonUp="UIElement_OnPreviewMouseLeftButtonUp"
-                   SelectedIndex="{Binding SelectedIndex}"
-                   SelectedItem="{Binding SelectedItem, UpdateSourceTrigger=PropertyChanged}">
-            <ListBox.Resources>
-              <Style TargetType="ScrollViewer" BasedOn="{StaticResource MaterialDesignScrollViewer}" />
-              <Style TargetType="ScrollBar" BasedOn="{StaticResource MaterialDesignScrollBarMinimal}" />
-              <DataTemplate DataType="{x:Type domain:DemoItem}">
-                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-              </DataTemplate>
-            </ListBox.Resources>
-            <ListBox.ItemContainerStyle>
-              <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationDrawerPrimaryListBoxItem}">
-                <Setter Property="materialDesign:BadgedAssist.Badge" Value="{Binding Notifications}" />
-                <Setter Property="materialDesign:NavigationDrawerAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
-                <Setter Property="materialDesign:NavigationDrawerAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
-              </Style>
-            </ListBox.ItemContainerStyle>
-          </ListBox>
-        </DockPanel>
-      </materialDesign:DrawerHost.LeftDrawerContent>
-
-      <Grid>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="auto" />
-          <RowDefinition Height="*" />
-          <RowDefinition Height="auto" />
-        </Grid.RowDefinitions>
-        <materialDesign:ColorZone Padding="16"
-                                  materialDesign:ElevationAssist.Elevation="Dp0"
-                                  DockPanel.Dock="Top"
-                                  Mode="Standard">
-          <Grid>
+          <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="auto" />
               <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="auto" />
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Orientation="Horizontal">
-              <ToggleButton x:Name="MenuToggleButton"
-                            Margin="5,0,24,0"
-                            AutomationProperties.Name="HamburgerToggleButton"
-                            Click="MenuToggleButton_OnClick"
-                            IsChecked="False"
-                            Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
 
-              <Button Margin="0,0,0,0"
-                      materialDesign:RippleAssist.Feedback="{Binding RelativeSource={RelativeSource Self}, Path=Foreground, Converter={x:Static materialDesignConverters:BrushRoundConverter.Instance}}"
-                      Command="{Binding MovePrevCommand}"
-                      Content="{materialDesign:PackIcon Kind=ArrowLeft,
-                                                        Size=24}"
-                      Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}, Path=(TextElement.Foreground)}"
-                      Style="{StaticResource MaterialDesignToolButton}"
-                      ToolTip="Previous Item" />
+            <Grid x:Name="NavRail"
+                  Width="80"
+                  Background="{DynamicResource MaterialDesign3.Brush.Surface}"
+                  Visibility="Collapsed">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
 
-              <Button Margin="16,0,0,0"
-                      materialDesign:RippleAssist.Feedback="{Binding RelativeSource={RelativeSource Self}, Path=Foreground, Converter={x:Static materialDesignConverters:BrushRoundConverter.Instance}}"
-                      Command="{Binding MoveNextCommand}"
-                      Content="{materialDesign:PackIcon Kind=ArrowRight,
-                                                        Size=24}"
-                      Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}, Path=(TextElement.Foreground)}"
-                      Style="{StaticResource MaterialDesignToolButton}"
-                      ToolTip="Next Item" />
-            </StackPanel>
+              <Button Grid.Row="0" ToolTip="Source code" AutomationProperties.Name="Open source code"
+                      Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}"
+                      Width="56"
+                      Height="56"
+                      Margin="0,16,0,24"
+                      materialDesign:ButtonAssist.CornerRadius="{DynamicResource MaterialDesign3.Shape.Large}"
+                      Background="{DynamicResource MaterialDesign.Brush.Secondary.Container}"
+                      BorderThickness="0"
+                      Click="GitHubButton_OnClick"
+                      Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}">
+                <materialDesign:PackIcon Width="24"
+                                         Height="24"
+                                         Kind="Github" />
+              </Button>
 
+              <ListBox Grid.Row="1" AutomationProperties.Name="Navigation rail" KeyboardNavigation.TabNavigation="Once"
+                         Style="{StaticResource MaterialDesign3.NavigationRailListBox}"
+                         ItemsSource="{Binding RailDemoItems}"
+                         SelectedValue="{Binding SelectedItem}">
+                  <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationRailListBoxItem}">
+                      <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                      <Setter Property="materialDesign:BadgedAssist.Badge" Value="{Binding Notifications}" />
+                      <Setter Property="materialDesign:NavigationRailAssist.IsTextVisible" Value="True" />
+                      <Setter Property="materialDesign:NavigationRailAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
+                      <Setter Property="materialDesign:NavigationRailAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
+                    </Style>
+                  </ListBox.ItemContainerStyle>
+                  <ListBox.Resources>
+                    <DataTemplate DataType="{x:Type domain:DemoItem}">
+                      <TextBlock TextAlignment="Center" AutomationProperties.Name="{Binding Name}">
+                        <TextBlock.Style>
+                          <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="{Binding Name}" />
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Name}" Value="Dynamic Color Tool">
+                                <Setter Property="Text" Value="Colors" />
+                              </DataTrigger>
+                              <DataTrigger Binding="{Binding Name}" Value="Accessibility">
+                                <Setter Property="Text" Value="Access" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </TextBlock.Style>
+                      </TextBlock>
+                    </DataTemplate>
+                  </ListBox.Resources>
+                </ListBox>
+            </Grid>
 
+            <Grid Grid.Column="1">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <domain:DocumentationLinks DataContext="{Binding SelectedItem}" />
 
-            <TextBlock Grid.Column="1"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       AutomationProperties.Name="Material Design In XAML Toolkit"
-                       FontSize="22"
-                       Text="Material Design In XAML Toolkit" />
+              <ScrollViewer x:Name="MainScrollViewer"
+                            Grid.Row="1"
+                            materialDesign:ScrollViewerAssist.IsAutoHideEnabled="{Binding Path=(materialDesign:TransitionAssist.DisableTransitions), RelativeSource={RelativeSource Self}, Converter={x:Static materialDesignConverters:InvertBooleanConverter.Instance}}"
+                            HorizontalScrollBarVisibility="{Binding SelectedItem.HorizontalScrollBarVisibilityRequirement, FallbackValue=Disabled}"
+                            VerticalScrollBarVisibility="{Binding SelectedItem.VerticalScrollBarVisibilityRequirement, FallbackValue=Disabled}">
+                <ContentControl Margin="{Binding MarginRequirement, FallbackValue=16}"
+                                Content="{Binding Content, UpdateSourceTrigger=PropertyChanged, FallbackValue={x:Null}}"
+                                DataContext="{Binding SelectedItem}"
+                                DataContextChanged="OnSelectedItemChanged" />
+              </ScrollViewer>
 
-            <materialDesign:PopupBox Grid.Column="2"
-                                     PlacementMode="BottomAndAlignRightEdges"
-                                     StaysOpen="False">
-              <StackPanel>
-                <Grid Margin="10">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                  </Grid.ColumnDefinitions>
+              <materialDesign:Card x:Name="NotificationPanel" KeyDown="OnNotificationKeyDown" Visibility="Collapsed"
+                                   Grid.Row="0"
+                                   Grid.RowSpan="2"
+                                   Margin="{DynamicResource MaterialDesign3.Spacing.Card}"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Top"
+                                   UniformCornerRadius="{DynamicResource MaterialDesign3.Shape.CardRadius}">
+                <Grid>
                   <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                    <RowDefinition />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="auto" />
                   </Grid.RowDefinitions>
-                  <TextBlock Margin="0,0,10,0"
-                             Text="Light"
-                             VerticalAlignment="Center" />
-                  <ToggleButton x:Name="DarkModeToggleButton"
-                                Grid.Column="1"
-                                Click="MenuDarkModeButton_Click" />
-                  <TextBlock Grid.Column="2"
-                             Margin="10,0,0,0"
-                             Text="Dark"
-                             VerticalAlignment="Center"/>
+                  <Button Grid.Row="0"
+                          HorizontalAlignment="Right"
+                          x:Name="CloseNotifications" AutomationProperties.Name="Close notifications" ToolTip="Close notifications"
+                          Click="CloseNotificationPanel_Click"
+                          Content="{materialDesign:PackIcon Kind=Close}"
+                          Style="{StaticResource MaterialDesignIconForegroundButton}" />
                   <TextBlock Grid.Row="1"
-                             Margin="0,10,10,0"
-                             Text="Enabled"
-                             VerticalAlignment="Center"/>
-                  <ToggleButton x:Name="ControlsEnabledToggleButton"
-                                Grid.Row="1"
-                                Grid.Column="1"
-                                Margin="0,10,0,0"
-                                IsChecked="{Binding ControlsEnabled}" />
-                  <TextBlock Grid.Row="2"
-                             Margin="0,10,10,0"
-                             Text="LTR"
-                             VerticalAlignment="Center"/>
-                  <ToggleButton x:Name="FlowDirectionToggleButton"
-                                Grid.Row="2"
-                                Grid.Column="1"
-                                Margin="0,10,0,0"
-                                Click="FlowDirectionButton_Click" />
-                  <TextBlock Grid.Row="2"
-                             Grid.Column="2"
-                             Margin="10,10,0,0"
-                             Text="RTL"
-                             VerticalAlignment="Center"/>
+                             Margin="0,0,0,20"
+                             Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
+                             Text="{Binding DemoItems[0].Notifications, StringFormat={}Notifications · {0}, TargetNullValue=No notifications}"
+                             TextAlignment="Center"
+                             TextWrapping="Wrap" />
+                  <StackPanel Grid.Row="2"
+                              Margin="{DynamicResource MaterialDesign3.Spacing.Card}"
+                              HorizontalAlignment="Right"
+                              Orientation="Horizontal">
+                    <RepeatButton Margin="0,0,8,0"
+                                  materialDesign:ButtonAssist.CornerRadius="{DynamicResource MaterialDesign3.Shape.Large}"
+                                  Command="{Binding AddNewNotificationCommand}"
+                                  Content="Add notification"
+                                  Style="{StaticResource MaterialDesignFlatButton}" />
+                    <Button materialDesign:ButtonAssist.CornerRadius="{DynamicResource MaterialDesign3.Shape.Large}"
+                            Command="{Binding DismissAllNotificationsCommand}"
+                            Content="Dismiss all"
+                            Style="{StaticResource MaterialDesignFlatMidBgButton}" />
+                  </StackPanel>
+
                 </Grid>
+              </materialDesign:Card>
 
-                <Separator />
-
-                <Button Click="MenuPopupButton_OnClick" Content="Hello World" />
-
-                <Button Click="MenuPopupButton_OnClick" Content="Nice Popup" />
-
-                <Button Content="Can't Touch This" IsEnabled="False" />
-
-                <Separator />
-
-                <Button Click="MenuPopupButton_OnClick" Content="Goodbye" />
-              </StackPanel>
-            </materialDesign:PopupBox>
+              <materialDesign:Snackbar x:Name="MainSnackbar"
+                                       Grid.Row="1"
+                                       Margin="16"
+                                       HasCloseButton="True"
+                                       MessageQueue="{materialDesign:MessageQueue}" />
+            </Grid>
           </Grid>
-        </materialDesign:ColorZone>
 
-        <Grid Grid.Row="1">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-
-          <Grid x:Name="NavRail"
-                Width="80"
-                Background="{DynamicResource MaterialDesign.Brush.Background}"
-                Visibility="{Binding ElementName=drawer, Path=IsLeftDrawerOpen, Converter={StaticResource InverseBoolToVisConverter}}">
+          <Grid x:Name="NavBar" Grid.Row="2" Visibility="Collapsed">
             <Grid.RowDefinitions>
               <RowDefinition Height="auto" />
               <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Button Grid.Row="0"
-                    Width="56"
-                    Height="56"
-                    Margin="0,25,0,60"
-                    materialDesign:ButtonAssist.CornerRadius="16"
-                    Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                    BorderThickness="0"
-                    Click="GitHubButton_OnClick"
-                    Foreground="{DynamicResource SecondaryHueMidBrushForeground}">
-              <materialDesign:PackIcon Width="24"
-                                       Height="24"
-                                       Kind="Github" />
-            </Button>
-
-            <Viewbox Grid.Row="1"
-                     VerticalAlignment="Top"
-                     Stretch="Uniform">
-              <ListBox VerticalAlignment="Top"
-                       ItemsSource="{Binding MainDemoItems}"
-                       SelectedValue="{Binding SelectedItem}">
+            <materialDesign:ColorZone Grid.Row="1"
+                                      Height="64"
+                                      Mode="Custom" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}">
+              <ListBox AutomationProperties.Name="Main navigation" KeyboardNavigation.TabNavigation="Once" ItemsSource="{Binding MainDemoItems}"
+                       SelectedValue="{Binding SelectedItem}"
+                       Style="{StaticResource MaterialDesign3.NavigationBarListBox}">
                 <ListBox.ItemContainerStyle>
-                  <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationRailPrimaryListBoxItem}">
+                  <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarListBoxItem}">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
                     <Setter Property="materialDesign:BadgedAssist.Badge" Value="{Binding Notifications}" />
-                    <Setter Property="materialDesign:BadgedAssist.BadgeBackground" Value="#930006" />
-                    <Setter Property="materialDesign:BadgedAssist.BadgeForeground" Value="#FFDAD4" />
-                    <Setter Property="materialDesign:NavigationRailAssist.IsTextVisible" Value="True" />
-                    <Setter Property="materialDesign:NavigationRailAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
-                    <Setter Property="materialDesign:NavigationRailAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
+                    <Setter Property="materialDesign:NavigationBarAssist.IsTextVisible" Value="True" />
+                    <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
+                    <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
                   </Style>
                 </ListBox.ItemContainerStyle>
                 <ListBox.Resources>
@@ -321,125 +440,44 @@
                   </DataTemplate>
                 </ListBox.Resources>
               </ListBox>
-            </Viewbox>
+            </materialDesign:ColorZone>
           </Grid>
 
-          <Grid Grid.Column="1">
-            <Grid.RowDefinitions>
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <domain:DocumentationLinks DataContext="{Binding SelectedItem}" />
-
-            <ScrollViewer x:Name="MainScrollViewer"
-                          Grid.Row="1"
-                          materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True"
-                          HorizontalScrollBarVisibility="{Binding SelectedItem.HorizontalScrollBarVisibilityRequirement, FallbackValue=Disabled}"
-                          VerticalScrollBarVisibility="{Binding SelectedItem.VerticalScrollBarVisibilityRequirement, FallbackValue=Disabled}">
-              <ContentControl Margin="{Binding MarginRequirement, FallbackValue=16}"
-                              Content="{Binding Content, UpdateSourceTrigger=PropertyChanged, FallbackValue={x:Null}}"
-                              DataContext="{Binding SelectedItem}"
-                              DataContextChanged="OnSelectedItemChanged" />
-            </ScrollViewer>
-
-            <materialDesign:Card x:Name="NotificationPanel"
-                                 Grid.Row="0"
-                                 Grid.RowSpan="2"
-                                 Margin="10"
-                                 HorizontalAlignment="Right"
-                                 VerticalAlignment="Top"
-                                 UniformCornerRadius="25">
-              <Grid>
-                <Grid.RowDefinitions>
-                  <RowDefinition Height="auto" />
-                  <RowDefinition Height="*" />
-                  <RowDefinition Height="auto" />
-                </Grid.RowDefinitions>
-                <Button Grid.Row="0"
-                        HorizontalAlignment="Right"
-                        Click="CloseNotificationPanel_Click"
-                        Content="{materialDesign:PackIcon Kind=Close}"
-                        Style="{StaticResource MaterialDesignIconForegroundButton}" />
-                <TextBlock Grid.Row="1"
-                           Margin="0,0,0,20"
-                           FontSize="18"
-                           Text="{Binding DemoItems[0].Notifications, StringFormat={}You have {0} new notifications!}"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap" />
-                <StackPanel Grid.Row="2"
-                            Margin="10"
-                            HorizontalAlignment="Right"
-                            Orientation="Horizontal">
-                  <RepeatButton Margin="0,0,10,0"
-                                materialDesign:ButtonAssist.CornerRadius="16"
-                                Command="{Binding AddNewNotificationCommand}"
-                                Content="Add New Notification"
-                                Style="{StaticResource MaterialDesignFlatButton}" />
-                  <Button materialDesign:ButtonAssist.CornerRadius="16"
-                          Command="{Binding DismissAllNotificationsCommand}"
-                          Content="Dismiss All"
-                          Style="{StaticResource MaterialDesignFlatMidBgButton}" />
-                </StackPanel>
-
-              </Grid>
-            </materialDesign:Card>
-
-            <materialDesign:Snackbar x:Name="MainSnackbar"
-                                     Grid.Row="1"
-                                     MessageQueue="{materialDesign:MessageQueue}" />
-          </Grid>
         </Grid>
+      </materialDesign:DrawerHost>
+    </materialDesign:DialogHost>
 
-        <Grid x:Name="NavBar" Grid.Row="2">
-          <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="*" />
-          </Grid.RowDefinitions>
-
-          <materialDesign:ColorZone Grid.Row="1"
-                                    Height="80"
-                                    Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
-            <ListBox ItemsSource="{Binding MainDemoItems}"
-                     SelectedValue="{Binding SelectedItem}"
-                     Style="{StaticResource MaterialDesign3.NavigationBarListBox}">
-              <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarPrimaryListBoxItem}">
-                  <Setter Property="materialDesign:BadgedAssist.Badge" Value="{Binding Notifications}" />
-                  <Setter Property="materialDesign:BadgedAssist.BadgeBackground" Value="#930006" />
-                  <Setter Property="materialDesign:BadgedAssist.BadgeForeground" Value="#FFDAD4" />
-                  <Setter Property="materialDesign:NavigationBarAssist.IsTextVisible" Value="True" />
-                  <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
-                  <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
-                </Style>
-              </ListBox.ItemContainerStyle>
-              <ListBox.Resources>
-                <DataTemplate DataType="{x:Type domain:DemoItem}">
-                  <TextBlock Text="{Binding Name}"
-                             TextAlignment="Center"
-                             TextWrapping="Wrap" />
-                </DataTemplate>
-              </ListBox.Resources>
-            </ListBox>
-          </materialDesign:ColorZone>
-        </Grid>
-
-        <Button x:Name="FAB"
-                Grid.Row="1"
-                Width="96"
-                Height="96"
-                Margin="0,0,16,16"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
-                materialDesign:ButtonAssist.CornerRadius="28"
-                Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                BorderThickness="0"
-                Click="GitHubButton_OnClick"
-                Foreground="{DynamicResource SecondaryHueMidBrushForeground}">
-          <materialDesign:PackIcon Width="36"
-                                   Height="36"
-                                   Kind="Github" />
-        </Button>
-      </Grid>
-    </materialDesign:DrawerHost>
-  </materialDesign:DialogHost>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,6,0"
+                WindowChrome.IsHitTestVisibleInChrome="True">
+      <Border Width="1" Height="24" Margin="0,0,8,0" Background="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
+      <Button Style="{StaticResource CaptionButton}" ToolTip="Minimize" Click="Minimize_Click"
+              Content="{materialDesign:PackIcon Kind=WindowMinimize, Size=16}" />
+      <Button Click="MaximizeRestore_Click">
+        <Button.Style>
+          <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+            <Setter Property="ToolTip" Value="Maximize" />
+            <Setter Property="Content" Value="{materialDesign:PackIcon Kind=WindowMaximize, Size=16}" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                <Setter Property="ToolTip" Value="Restore" />
+                <Setter Property="Content" Value="{materialDesign:PackIcon Kind=WindowRestore, Size=16}" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Button.Style>
+      </Button>
+      <Button ToolTip="Close" Click="Close_Click" Content="{materialDesign:PackIcon Kind=WindowClose, Size=18}">
+        <Button.Style>
+          <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+            <Style.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
+                <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnError}" />
+              </Trigger>
+            </Style.Triggers>
+          </Style>
+        </Button.Style>
+      </Button>
+    </StackPanel>
+  </Grid>
 </Window>

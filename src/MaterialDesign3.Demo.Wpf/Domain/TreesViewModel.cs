@@ -110,6 +110,8 @@ public sealed class TreesViewModel : ViewModelBase
             TreeItems.Add(CreateTestItem(random, 1));
         }
 
+        SelectedTreeItem = TreeItems[0];
+
         static TestItem CreateTestItem(Random random, int depth)
         {
             int numberOfChildren = depth < 5 ? random.Next(0, 6) : 0;

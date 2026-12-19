@@ -31,14 +31,14 @@
         <ResourceDictionary Source="pack://application:,,,/ShowMeTheXAML.AvalonEdit;component/Themes/xamldisplayer.xaml" />
       </ResourceDictionary.MergedDictionaries>
 
+      <Style x:Key="DialogTextBox" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+        <Setter Property="materialDesign:HintAssist.HintPaddingBrush"
+                Value="{Binding Background, RelativeSource={RelativeSource AncestorType=materialDesign:Card}}" />
+      </Style>
+
       <Style TargetType="smtx:XamlDisplay" BasedOn="{StaticResource {x:Type smtx:XamlDisplay}}">
         <Style.Resources>
           <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-              <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
-              <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.ToggleButton.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-
             <smtxAe:TextDocumentValueConverter x:Key="TextDocumentValueConverter" />
           </ResourceDictionary>
         </Style.Resources>
@@ -57,7 +57,7 @@
           <Setter.Value>
             <ControlTemplate TargetType="smtx:XamlDisplay">
               <DockPanel>
-                <materialDesign:PopupBox x:Name="PopupBox"
+                <materialDesign:PopupBox x:Name="PopupBox" AutomationProperties.Name="View XAML"
                                          Padding="10"
                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -68,7 +68,7 @@
                     <materialDesign:PackIcon Margin="3"
                                              Background="Transparent"
                                              Cursor="Hand"
-                                             Foreground="{DynamicResource MaterialDesign.Brush.Primary.Dark}"
+                                             Foreground="{DynamicResource MaterialDesign3.Brush.Primary}"
                                              Kind="Xml"
                                              ToolTip="View XAML">
                       <materialDesign:PackIcon.Style>
@@ -101,7 +101,7 @@
                 <Grid>
                   <AdornerDecorator>
                     <Border Margin="-5"
-                            BorderBrush="{DynamicResource MaterialDesign.Brush.Secondary}"
+                            BorderBrush="{DynamicResource MaterialDesign3.Brush.Secondary}"
                             Opacity=".4">
                       <Border.Style>
                         <Style TargetType="Border">
@@ -125,18 +125,19 @@
         <Setter Property="materialDesignDemo:XamlDisplayEx.ButtonDock" Value="Right" />
       </Style>
 
-      <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignHeadline5TextBlock}" x:Key="PageTitleTextBlock">
+      <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignHeadlineSmallTextBlock}" x:Key="PageTitleTextBlock">
         <Setter Property="Margin" Value="0 0 0 24"/>
       </Style>
 
-      <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignHeadline6TextBlock}" x:Key="PageSectionTitleTextBlock">
+      <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignTitleLargeTextBlock}" x:Key="PageSectionTitleTextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="Margin" Value="0 0 0 16"/>
       </Style>
 
       <Style TargetType="Rectangle" x:Key="PageSectionSeparator">
         <Setter Property="Margin" Value="0,24" />
         <Setter Property="Height" Value="1" />
-        <Setter Property="Fill" Value="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}" />
+        <Setter Property="Fill" Value="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
       </Style>
       
     </ResourceDictionary>

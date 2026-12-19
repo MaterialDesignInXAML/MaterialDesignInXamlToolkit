@@ -21,9 +21,9 @@
                                  Grid.Column="1"
                                  DefaultTransitionOrigin="1, 1"
                                  SelectedIndex="0">
-      <Border Background="#009688">
+      <Border Background="{DynamicResource MaterialDesign.Brush.Tertiary.Container}">
         <TextBlock Margin="24"
-                   Foreground="Azure"
+                   Foreground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}"
                    TextWrapping="Wrap">
           You can set .DefaultTransitionOrigin, to help with transitions such as the circle wipe, which are triggered from code.
         </TextBlock>
@@ -32,7 +32,7 @@
         <materialDesign:TransitionerSlide.BackwardWipe>
           <materialDesign:CircleWipe />
         </materialDesign:TransitionerSlide.BackwardWipe>
-        <Border Background="#E64A19" />
+        <Border Background="{DynamicResource MaterialDesign3.Brush.Primary}" />
       </materialDesign:TransitionerSlide>
     </materialDesign:Transitioner>
     <StackPanel Margin="16,0,16,0">
@@ -44,10 +44,10 @@
                 Margin="16"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal">
-      <Button Command="{x:Static materialDesign:Transitioner.MovePreviousCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniButton}">
+      <Button AutomationProperties.Name="Previous slide" Command="{x:Static materialDesign:Transitioner.MovePreviousCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniButton}">
         <materialDesign:PackIcon Kind="StepBackward" />
       </Button>
-      <Button Margin="16,0,0,0"
+      <Button AutomationProperties.Name="Next slide" Margin="16,0,0,0"
               Command="{x:Static materialDesign:Transitioner.MoveNextCommand}"
               Style="{StaticResource MaterialDesignFloatingActionMiniButton}">
         <materialDesign:PackIcon Kind="StepForward" />

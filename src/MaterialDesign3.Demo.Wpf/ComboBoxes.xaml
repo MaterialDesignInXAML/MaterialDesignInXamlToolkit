@@ -16,7 +16,7 @@
   <UserControl.Resources>
     <Style x:Key="SectionTitle"
            TargetType="TextBlock"
-           BasedOn="{StaticResource MaterialDesignHeadline5TextBlock}">
+           BasedOn="{StaticResource MaterialDesignHeadlineSmallTextBlock}">
       <Setter Property="Margin" Value="0,24,0,0" />
     </Style>
 
@@ -31,12 +31,12 @@
                Style="{StaticResource SectionTitle}"
                Text="ComboBoxes" />
 
-    <StackPanel Orientation="Horizontal">
-      <StackPanel.Resources>
+    <WrapPanel Orientation="Horizontal">
+      <WrapPanel.Resources>
         <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
           <Setter Property="Width" Value="96" />
         </Style>
-      </StackPanel.Resources>
+      </WrapPanel.Resources>
 
       <smtx:XamlDisplay Margin="0" UniqueKey="comboboxes_1">
 
@@ -76,7 +76,7 @@
                   materialDesign:HintAssist.Hint="OS"
                   materialDesign:TextFieldAssist.HasClearButton="True"
                   materialDesign:TextFieldAssist.SuffixText="sw"
-                  materialDesign:TextFieldAssist.UnderlineBrush="{DynamicResource MaterialDesign.Brush.Secondary}"
+                  materialDesign:TextFieldAssist.UnderlineBrush="{DynamicResource MaterialDesign3.Brush.Secondary}"
                   Style="{StaticResource MaterialDesignFloatingHintComboBox}">
           <ComboBoxItem Content="Android" />
           <ComboBoxItem Content="iOS" />
@@ -92,15 +92,15 @@
           <ComboBoxItem Content="Selected" IsSelected="True" />
         </ComboBox>
       </smtx:XamlDisplay>
-    </StackPanel>
+    </WrapPanel>
 
-    <StackPanel Margin="0,16,0,0" Orientation="Horizontal">
-      <StackPanel.Resources>
+    <WrapPanel Margin="0,16,0,0" Orientation="Horizontal">
+      <WrapPanel.Resources>
         <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
           <Setter Property="HorizontalAlignment" Value="Left" />
           <Setter Property="Margin" Value="0,8,0,0" />
         </Style>
-      </StackPanel.Resources>
+      </WrapPanel.Resources>
 
       <smtx:XamlDisplay Margin="0" UniqueKey="comboboxes_9">
         <StackPanel>
@@ -117,14 +117,14 @@
           </ComboBox>
         </StackPanel>
       </smtx:XamlDisplay>
-    </StackPanel>
+    </WrapPanel>
 
     <Rectangle Height="1"
                Margin="0,32,0,0"
-               Fill="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}" />
+               Fill="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
     <TextBlock Style="{StaticResource SectionTitle}" Text="Virtualised ComboBoxes" />
 
-    <StackPanel Orientation="Horizontal">
+    <WrapPanel Orientation="Horizontal">
 
       <smtx:XamlDisplay Margin="0" UniqueKey="comboboxes_5">
         <ComboBox MinWidth="72"
@@ -150,7 +150,7 @@
         </ComboBox>
       </smtx:XamlDisplay>
 
-      <smtx:XamlDisplay UniqueKey="comboboxes_6">
+      <smtx:XamlDisplay Margin="0,0,0,32" UniqueKey="comboboxes_6">
 
         <ComboBox MinWidth="72"
                   materialDesign:HintAssist.Hint="(editable)"
@@ -209,14 +209,14 @@
           </ComboBox.ItemsPanel>
         </ComboBox>
       </smtx:XamlDisplay>
-    </StackPanel>
+    </WrapPanel>
 
     <Rectangle Height="1"
                Margin="0,32,0,0"
-               Fill="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}" />
+               Fill="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
     <TextBlock Style="{StaticResource SectionTitle}" Text="Filled ComboBox" />
 
-    <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+    <WrapPanel Margin="0,8,0,0" Orientation="Horizontal">
       <smtx:XamlDisplay HorizontalAlignment="Left" UniqueKey="comboboxes_filled_combobox">
 
         <StackPanel>
@@ -266,11 +266,11 @@
           </ComboBox.SelectedItem>
         </ComboBox>
       </smtx:XamlDisplay>
-    </StackPanel>
+    </WrapPanel>
 
     <TextBlock Style="{StaticResource SectionTitle}" Text="Outlined ComboBox" />
 
-    <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+    <WrapPanel Margin="0,8,0,0" Orientation="Horizontal">
       <smtx:XamlDisplay HorizontalAlignment="Left" UniqueKey="comboboxes_outlined_combobox">
 
         <StackPanel>
@@ -317,6 +317,6 @@
           </ComboBox.SelectedItem>
         </ComboBox>
       </smtx:XamlDisplay>
-    </StackPanel>
+    </WrapPanel>
   </StackPanel>
 </UserControl>

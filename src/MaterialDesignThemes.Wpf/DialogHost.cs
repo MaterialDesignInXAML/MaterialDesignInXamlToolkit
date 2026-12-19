@@ -604,7 +604,39 @@ public class DialogHost : ContentControl
     }
 
     public static readonly DependencyProperty DialogThemeProperty =
-        DependencyProperty.Register(nameof(DialogTheme), typeof(BaseTheme), typeof(DialogHost), new PropertyMetadata(default(BaseTheme)));
+        DependencyProperty.Register(nameof(DialogTheme), typeof(BaseTheme), typeof(DialogHost), new PropertyMetadata(default(BaseTheme), OnDialogThemeChanged));
+
+    internal static readonly DependencyProperty DialogThemeOptionsProperty =
+        DependencyProperty.Register(nameof(DialogThemeOptions), typeof(MaterialDesign3Options), typeof(DialogHost), new PropertyMetadata(null, OnDialogThemeChanged));
+
+    internal MaterialDesign3Options? DialogThemeOptions
+    {
+        get => (MaterialDesign3Options?)GetValue(DialogThemeOptionsProperty);
+        set => SetValue(DialogThemeOptionsProperty, value);
+    }
+
+    private ResourceDictionary? _dialogColors;
+
+    private static void OnDialogThemeChanged(DependencyObject host, DependencyPropertyChangedEventArgs args)
+        => ((DialogHost)host).UpdateDialogColors();
+
+    private void UpdateDialogColors()
+    {
+        if (_popupContentControl is null) return;
+
+        // Only the MD3 styles supply a seed. Inherit keeps the live application resources.
+        if (_dialogColors is not null)
+        {
+            _popupContentControl.Resources.MergedDictionaries.Remove(_dialogColors);
+            _dialogColors = null;
+        }
+        if (DialogThemeOptions is { } options && DialogTheme != BaseTheme.Inherit)
+        {
+            _dialogColors = new ResourceDictionary();
+            ResourceDictionaryExtensions.ApplyMaterialDesign3Colors(_dialogColors, options, DialogTheme);
+            _popupContentControl.Resources.MergedDictionaries.Add(_dialogColors);
+        }
+    }
 
     /// <summary>
     /// Set the theme (light/dark) for the dialog.
@@ -622,6 +654,16 @@ public class DialogHost : ContentControl
     {
         get => (Style?)GetValue(PopupStyleProperty);
         set => SetValue(PopupStyleProperty, value);
+    }
+
+    public static readonly DependencyProperty DialogCardStyleProperty = DependencyProperty.Register(
+        nameof(DialogCardStyle), typeof(Style), typeof(DialogHost));
+
+    /// <summary>Styles the card containing the dialog without affecting the host's main content.</summary>
+    public Style? DialogCardStyle
+    {
+        get => (Style?)GetValue(DialogCardStyleProperty);
+        set => SetValue(DialogCardStyleProperty, value);
     }
 
     public static readonly DependencyProperty OverlayBackgroundProperty = DependencyProperty.Register(
@@ -673,6 +715,7 @@ public class DialogHost : ContentControl
 
         _popup = GetTemplateChild(PopupPartName) as Popup;
         _popupContentControl = GetTemplateChild(PopupContentPartName) as ContentControl;
+        UpdateDialogColors();
         _contentCoverGrid = GetTemplateChild(ContentCoverGridName) as Grid;
 
         if (_contentCoverGrid != null)

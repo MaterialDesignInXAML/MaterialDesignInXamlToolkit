@@ -9,20 +9,13 @@
              d:DesignHeight="300"
              d:DesignWidth="300"
              mc:Ignorable="d">
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBlock.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-  </UserControl.Resources>
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
       <RowDefinition Height="256" />
     </Grid.RowDefinitions>
-    <TextBlock Style="{StaticResource MaterialDesignHeadline3TextBlock}">Transitions Demo</TextBlock>
+    <TextBlock Style="{StaticResource MaterialDesignDisplaySmallTextBlock}">Transitions Demo</TextBlock>
 
     <smtx:XamlDisplay Grid.Row="1" UniqueKey="transitions">
       <!-- the transitioner will manage your transitions. notice how SelectedIndex is set to zero: the first slide (instead of the default of -1) -->
@@ -52,9 +45,9 @@
         </materialDesign:TransitionerSlide>
 
         <!-- now we are going to slide this in by combining some extra effects.  the inner content slides in, so we'll set the outer background and clip, to keep things nice -->
-        <materialDesign:TransitionerSlide Background="{DynamicResource MaterialDesign.Brush.Background}"
+        <materialDesign:TransitionerSlide Background="{DynamicResource MaterialDesign3.Brush.Surface}"
                                           ClipToBounds="True"
-                                          Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
+                                          Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}">
           <materialDesign:TransitionerSlide.OpeningEffects>
             <materialDesign:TransitionEffect Kind="SlideInFromLeft" Duration="0:0:0.8" />
             <materialDesign:TransitionEffect Kind="SlideInFromBottom"

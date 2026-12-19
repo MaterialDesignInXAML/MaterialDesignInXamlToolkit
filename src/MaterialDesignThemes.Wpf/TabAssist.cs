@@ -7,6 +7,13 @@ public enum TabControlHeaderBehavior
 }
 public static class TabAssist
 {
+    /// <summary>Optional icon above a primary tab label or beside a secondary tab label.</summary>
+    public static readonly DependencyProperty HeaderIconProperty = DependencyProperty.RegisterAttached(
+        "HeaderIcon", typeof(PackIconKind), typeof(TabAssist), new PropertyMetadata(PackIconKind.None));
+
+    public static void SetHeaderIcon(TabItem element, PackIconKind value) => element.SetValue(HeaderIconProperty, value);
+    public static PackIconKind GetHeaderIcon(TabItem element) => (PackIconKind)element.GetValue(HeaderIconProperty);
+
     public static readonly DependencyProperty HasFilledTabProperty = DependencyProperty.RegisterAttached(
         "HasFilledTab", typeof(bool), typeof(TabAssist), new PropertyMetadata(false));
 

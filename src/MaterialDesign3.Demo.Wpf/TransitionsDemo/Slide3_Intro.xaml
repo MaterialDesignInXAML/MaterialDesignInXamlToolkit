@@ -14,19 +14,19 @@
     <StackPanel Margin="64"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center">
-      <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+      <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
                  TextAlignment="Center"
                  TextWrapping="Wrap">
         OK, we've seen some cool stuff.  Let's take a look at some more transition types.
       </TextBlock>
       <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-        <Button Margin="16"
+        <Button AutomationProperties.Name="Previous slide" Margin="16"
                 VerticalAlignment="Center"
                 Command="{x:Static materialDesign:Transitioner.MovePreviousCommand}"
                 Style="{StaticResource MaterialDesignFloatingActionMiniButton}">
           <materialDesign:PackIcon Kind="StepBackward" />
         </Button>
-        <Button Margin="16"
+        <Button AutomationProperties.Name="Next slide" Margin="16"
                 Command="{x:Static materialDesign:Transitioner.MoveNextCommand}"
                 Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}">
           <materialDesign:PackIcon Kind="StepForward" />

@@ -269,6 +269,9 @@ public class SmartHint : Control
 
             IsHintInFloatingPosition = state == HintFloatingPositionName;
 
+            if (TemplatedParent is DependencyObject field && Internal.InternalTextFieldAssist.GetIsMaterialDesign3(field))
+                useTransitions &= SystemParameters.ClientAreaAnimation && !TransitionAssist.GetDisableTransitions(this);
+
             VisualStateManager.GoToState(this, state, useTransitions);
         });
 

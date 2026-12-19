@@ -346,6 +346,7 @@ public class SnackbarMessageQueue : ISnackbarMessageQueue, IDisposable
 
         //wait until time span completed (including pauses and mouse overs), or the action is clicked
         await WaitForCompletionAsync(mouseNotOverManagedWaitHandle, durationPassedWaitHandle, actionClickWaitHandle);
+        snackbarMessage.DismissQueuedMessage = null;
 
         //close message on snackbar
         snackbar.SetCurrentValue(Snackbar.IsActiveProperty, false);
@@ -374,16 +375,17 @@ public class SnackbarMessageQueue : ISnackbarMessageQueue, IDisposable
             Content = messageQueueItem.Content,
             ActionContent = messageQueueItem.ActionContent
         };
+        snackbarMessage.DismissQueuedMessage = () =>
+        {
+            if (!actionClickWaitHandle.SafeWaitHandle.IsInvalid && !actionClickWaitHandle.SafeWaitHandle.IsClosed)
+                actionClickWaitHandle.Set();
+        };
         snackbarMessage.ActionClick += (sender, args) =>
         {
             if (++clickCount == 1)
                 DoActionCallback(messageQueueItem);
 
-            // Don't operate with eventWaitHandle if disposed/invalid
-            if (actionClickWaitHandle.SafeWaitHandle.IsInvalid || actionClickWaitHandle.SafeWaitHandle.IsClosed)
-                return;
-
-            actionClickWaitHandle.Set();
+            snackbarMessage.DismissQueuedMessage?.Invoke();
         };
         snackbar.SetCurrentValue(Snackbar.MessageProperty, snackbarMessage);
         snackbar.SetCurrentValue(Snackbar.IsActiveProperty, true);

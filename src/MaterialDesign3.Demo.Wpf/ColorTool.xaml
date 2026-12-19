@@ -16,13 +16,6 @@
              mc:Ignorable="d">
   <UserControl.Resources>
     <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.RadioButton.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Slider.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBlock.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-
       <converters:ColorToBrushConverter x:Key="ColorToBrushConverter" />
       <converters:BrushToHexConverter x:Key="BrushToHexConverter" />
       <converters:MultiValueEqualityConverter x:Key="MultiValueEqualityConverter" />
@@ -34,17 +27,17 @@
 
       <Style x:Key="HexLabelTextBlock"
              TargetType="TextBlock"
-             BasedOn="{StaticResource MaterialDesignBody2TextBlock}">
+             BasedOn="{StaticResource MaterialDesignBodyMediumTextBlock}">
         <Setter Property="Margin" Value="8" />
       </Style>
 
       <Style TargetType="Border">
-        <Setter Property="BorderBrush" Value="LightGray" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
         <Setter Property="BorderThickness" Value="1" />
       </Style>
 
       <DataTemplate x:Key="SwatchColorTemplate" DataType="{x:Type Color}">
-        <Button Width="40"
+        <Button Width="40" AutomationProperties.Name="{Binding StringFormat=Select color {0}}"
                 Height="40"
                 Background="{Binding Converter={StaticResource ColorToBrushConverter}}"
                 Command="{Binding DataContext.ChangeHueCommand, RelativeSource={RelativeSource AncestorType=local:ColorTool}}"
@@ -119,223 +112,56 @@
   </UserControl.Resources>
 
   <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource PageTitleTextBlock}" Text="Generated Material 3 colors" />
+    <local:Palette DockPanel.Dock="Top" Margin="0,8,0,12" />
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource MaterialDesignBodyMediumTextBlock}" TextWrapping="Wrap"
+               Text="The primary seed generates the colors above. The editor below also lets you adjust the separate secondary and foreground brushes for legacy styles." />
     <local:ThemeSettings Margin="8" DockPanel.Dock="Top" />
 
-    <DockPanel>
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+      <DockPanel MinWidth="900">
 
-      <sharedColorTools:SemanticColorsExamples DockPanel.Dock="Bottom"/>
+        <sharedColorTools:SemanticColorsExamples DockPanel.Dock="Bottom"/>
 
-      <Rectangle DockPanel.Dock="Bottom" Style="{StaticResource PageSectionSeparator}" />
+        <Rectangle DockPanel.Dock="Bottom" Style="{StaticResource PageSectionSeparator}" />
 
-      <!-- Selection controls -->
-      <Border DockPanel.Dock="Bottom">
-        <Grid>
-          <Grid.Resources>
-            <Style x:Key="PaletteButton"
-                   TargetType="Button"
-                   BasedOn="{StaticResource MaterialDesignRaisedButton}">
-              <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Background}" />
-              <Setter Property="BorderBrush" Value="Transparent" />
-              <Setter Property="Height" Value="Auto" />
-              <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-              <Setter Property="Margin" Value="0" />
-              <Setter Property="Padding" Value="16" />
-              <Setter Property="VerticalContentAlignment" Value="Stretch" />
-              <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp0" />
-              <Setter Property="materialDesign:RippleAssist.Feedback" Value="LightGray" />
-              <Setter Property="materialDesign:RippleAssist.RippleOnTop" Value="True" />
-            </Style>
-          </Grid.Resources>
+        <!-- Selection controls -->
+        <Border DockPanel.Dock="Bottom">
+          <Grid>
+            <Grid.Resources>
+              <Style x:Key="PaletteButton"
+                     TargetType="Button"
+                     BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Surface.ContainerLow}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Height" Value="Auto" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp0" />
+                <Setter Property="materialDesign:RippleAssist.Feedback" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+                <Setter Property="materialDesign:RippleAssist.RippleOnTop" Value="True" />
+              </Style>
+            </Grid.Resources>
 
-          <Grid.RowDefinitions>
-            <RowDefinition Height="300" />
-          </Grid.RowDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="300" />
+            </Grid.RowDefinitions>
 
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="2*" />
-            <ColumnDefinition Width="2*" />
-            <ColumnDefinition />
-          </Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="2*" />
+              <ColumnDefinition Width="2*" />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
 
-          <!-- Primary selection -->
-          <Border BorderBrush="LightGray" BorderThickness="0,0,1,0">
-            <Button Command="{Binding ChangeToPrimaryCommand}">
-              <Button.Style>
-                <Style TargetType="Button" BasedOn="{StaticResource PaletteButton}">
-                  <Style.Triggers>
-                    <DataTrigger Binding="{Binding ActiveScheme}" Value="Primary">
-                      <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp8" />
-                    </DataTrigger>
-                  </Style.Triggers>
-                </Style>
-              </Button.Style>
-
-              <Grid>
-                <Grid.RowDefinitions>
-                  <RowDefinition Height="Auto" />
-                  <RowDefinition Height="2*" />
-                  <RowDefinition />
-                </Grid.RowDefinitions>
-
-                <TextBlock Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
-                           Style="{StaticResource MaterialDesignBody1TextBlock}"
-                           Text="Primary" />
-
-                <!-- Primary mid section -->
-                <Border Grid.Row="1" Background="{DynamicResource MaterialDesign.Brush.Primary}">
-                  <Grid>
-                    <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Primary}"
-                               Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
-                               Style="{StaticResource HexLabelTextBlock}"
-                               Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
-
-                    <Border Width="30"
-                            Height="30"
-                            CornerRadius="15">
-                      <Border.Style>
-                        <Style TargetType="Border">
-                          <Style.Triggers>
-                            <DataTrigger Binding="{Binding ActiveScheme}" Value="Primary">
-                              <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Foreground}" />
-                            </DataTrigger>
-                          </Style.Triggers>
-                        </Style>
-                      </Border.Style>
-
-                      <TextBlock HorizontalAlignment="Center"
-                                 VerticalAlignment="Center"
-                                 FontSize="22"
-                                 Text="P">
-                        <TextBlock.Style>
-                          <Style TargetType="TextBlock">
-                            <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Foreground}" />
-                            <Style.Triggers>
-                              <DataTrigger Binding="{Binding ActiveScheme}" Value="Primary">
-                                <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
-                              </DataTrigger>
-                            </Style.Triggers>
-                          </Style>
-                        </TextBlock.Style>
-                      </TextBlock>
-                    </Border>
-                  </Grid>
-                </Border>
-
-                <UniformGrid Grid.Row="2" Rows="1">
-                  <!-- Primary light -->
-                  <Border Background="{DynamicResource MaterialDesign.Brush.Primary.Light}">
-                    <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Primary.Light}"
-                               Foreground="{DynamicResource MaterialDesign.Brush.Primary.Light.Foreground}"
-                               Style="{StaticResource HexLabelTextBlock}"
-                               Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
-                  </Border>
-                  <!-- Primary dark -->
-                  <Border Background="{DynamicResource MaterialDesign.Brush.Primary.Dark}">
-                    <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Primary.Dark}"
-                               Foreground="{DynamicResource MaterialDesign.Brush.Primary.Dark.Foreground}"
-                               Style="{StaticResource HexLabelTextBlock}"
-                               Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
-                  </Border>
-                </UniformGrid>
-              </Grid>
-            </Button>
-          </Border>
-
-          <!-- Secondary selection -->
-          <Border Grid.Column="1"
-                  BorderBrush="LightGray"
-                  BorderThickness="0,0,1,0">
-            <Button Command="{Binding ChangeToSecondaryCommand}">
-              <Button.Style>
-                <Style TargetType="Button" BasedOn="{StaticResource PaletteButton}">
-                  <Style.Triggers>
-                    <DataTrigger Binding="{Binding ActiveScheme}" Value="Secondary">
-                      <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp8" />
-                    </DataTrigger>
-                  </Style.Triggers>
-                </Style>
-              </Button.Style>
-
-              <Grid>
-                <Grid.RowDefinitions>
-                  <RowDefinition Height="Auto" />
-                  <RowDefinition Height="2*" />
-                  <RowDefinition />
-                </Grid.RowDefinitions>
-
-                <TextBlock Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
-                           Style="{StaticResource MaterialDesignBody1TextBlock}"
-                           Text="Secondary" />
-
-                <!-- Secondary mid section -->
-                <Border Grid.Row="1" Background="{DynamicResource MaterialDesign.Brush.Secondary}">
-                  <Grid>
-                    <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Secondary}"
-                               Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
-                               Style="{StaticResource HexLabelTextBlock}"
-                               Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
-
-                    <Border Width="30"
-                            Height="30"
-                            CornerRadius="15">
-                      <Border.Style>
-                        <Style TargetType="Border">
-                          <Style.Triggers>
-                            <DataTrigger Binding="{Binding ActiveScheme}" Value="Secondary">
-                              <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}" />
-                            </DataTrigger>
-                          </Style.Triggers>
-                        </Style>
-                      </Border.Style>
-
-                      <TextBlock HorizontalAlignment="Center"
-                                 VerticalAlignment="Center"
-                                 FontSize="22"
-                                 Text="S">
-                        <TextBlock.Style>
-                          <Style TargetType="TextBlock">
-                            <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}" />
-                            <Style.Triggers>
-                              <DataTrigger Binding="{Binding ActiveScheme}" Value="Secondary">
-                                <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary}" />
-                              </DataTrigger>
-                            </Style.Triggers>
-                          </Style>
-                        </TextBlock.Style>
-                      </TextBlock>
-                    </Border>
-                  </Grid>
-                </Border>
-
-                <UniformGrid Grid.Row="2" Rows="1">
-                  <!-- Secondary light -->
-                  <Border Background="{DynamicResource MaterialDesign.Brush.Secondary.Light}">
-                    <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Secondary.Light}"
-                               Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Light.Foreground}"
-                               Style="{StaticResource HexLabelTextBlock}"
-                               Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
-                  </Border>
-
-                  <!-- Secondary dark -->
-                  <Border Background="{DynamicResource MaterialDesign.Brush.Secondary.Dark}">
-                    <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Secondary.Dark}"
-                               Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Dark.Foreground}"
-                               Style="{StaticResource HexLabelTextBlock}"
-                               Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
-                  </Border>
-                </UniformGrid>
-              </Grid>
-            </Button>
-          </Border>
-
-          <UniformGrid Grid.Column="2" Columns="1">
-            <!-- Primary foreground selection -->
-            <Border BorderBrush="LightGray" BorderThickness="0,0,0,1">
-              <Button Command="{Binding ChangeToPrimaryForegroundCommand}">
+            <!-- Primary selection -->
+            <Border BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" BorderThickness="0,0,1,0">
+              <Button AutomationProperties.Name="Edit Primary" Command="{Binding ChangeToPrimaryCommand}">
                 <Button.Style>
                   <Style TargetType="Button" BasedOn="{StaticResource PaletteButton}">
                     <Style.Triggers>
-                      <DataTrigger Binding="{Binding ActiveScheme}" Value="PrimaryForeground">
+                      <DataTrigger Binding="{Binding ActiveScheme}" Value="Primary">
                         <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp8" />
                       </DataTrigger>
                     </Style.Triggers>
@@ -345,16 +171,18 @@
                 <Grid>
                   <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
+                    <RowDefinition Height="2*" />
+                    <RowDefinition />
                   </Grid.RowDefinitions>
 
-                  <TextBlock Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
-                             Style="{StaticResource MaterialDesignBody1TextBlock}"
-                             Text="Text on Primary" />
+                  <TextBlock Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}"
+                             Style="{StaticResource MaterialDesignBodyLargeTextBlock}"
+                             Text="Primary seed" />
 
+                  <!-- Primary mid section -->
                   <Border Grid.Row="1" Background="{DynamicResource MaterialDesign.Brush.Primary}">
                     <Grid>
-                      <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
+                      <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Primary}"
                                  Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
                                  Style="{StaticResource HexLabelTextBlock}"
                                  Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
@@ -365,7 +193,7 @@
                         <Border.Style>
                           <Style TargetType="Border">
                             <Style.Triggers>
-                              <DataTrigger Binding="{Binding ActiveScheme}" Value="PrimaryForeground">
+                              <DataTrigger Binding="{Binding ActiveScheme}" Value="Primary">
                                 <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Foreground}" />
                               </DataTrigger>
                             </Style.Triggers>
@@ -375,12 +203,12 @@
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontSize="22"
-                                   Text="T">
+                                   Text="P">
                           <TextBlock.Style>
                             <Style TargetType="TextBlock">
                               <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Foreground}" />
                               <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActiveScheme}" Value="PrimaryForeground">
+                                <DataTrigger Binding="{Binding ActiveScheme}" Value="Primary">
                                   <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
                                 </DataTrigger>
                               </Style.Triggers>
@@ -390,17 +218,36 @@
                       </Border>
                     </Grid>
                   </Border>
+
+                  <UniformGrid Grid.Row="2" Rows="1">
+                    <!-- Primary light -->
+                    <Border Background="{DynamicResource MaterialDesign.Brush.Primary.Light}">
+                      <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Primary.Light}"
+                                 Foreground="{DynamicResource MaterialDesign.Brush.Primary.Light.Foreground}"
+                                 Style="{StaticResource HexLabelTextBlock}"
+                                 Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
+                    </Border>
+                    <!-- Primary dark -->
+                    <Border Background="{DynamicResource MaterialDesign.Brush.Primary.Dark}">
+                      <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Primary.Dark}"
+                                 Foreground="{DynamicResource MaterialDesign.Brush.Primary.Dark.Foreground}"
+                                 Style="{StaticResource HexLabelTextBlock}"
+                                 Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
+                    </Border>
+                  </UniformGrid>
                 </Grid>
               </Button>
             </Border>
 
-            <!-- Secondary foreground selection -->
-            <Border>
-              <Button Command="{Binding ChangeToSecondaryForegroundCommand}">
+            <!-- Secondary selection -->
+            <Border Grid.Column="1"
+                    BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}"
+                    BorderThickness="0,0,1,0">
+              <Button AutomationProperties.Name="Edit Secondary" Command="{Binding ChangeToSecondaryCommand}">
                 <Button.Style>
                   <Style TargetType="Button" BasedOn="{StaticResource PaletteButton}">
                     <Style.Triggers>
-                      <DataTrigger Binding="{Binding ActiveScheme}" Value="SecondaryForeground">
+                      <DataTrigger Binding="{Binding ActiveScheme}" Value="Secondary">
                         <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp8" />
                       </DataTrigger>
                     </Style.Triggers>
@@ -410,16 +257,18 @@
                 <Grid>
                   <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
+                    <RowDefinition Height="2*" />
+                    <RowDefinition />
                   </Grid.RowDefinitions>
 
-                  <TextBlock Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
-                             Style="{StaticResource MaterialDesignBody1TextBlock}"
-                             Text="Text on Secondary" />
+                  <TextBlock Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}"
+                             Style="{StaticResource MaterialDesignBodyLargeTextBlock}"
+                             Text="Secondary brush" />
 
+                  <!-- Secondary mid section -->
                   <Border Grid.Row="1" Background="{DynamicResource MaterialDesign.Brush.Secondary}">
                     <Grid>
-                      <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
+                      <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Secondary}"
                                  Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
                                  Style="{StaticResource HexLabelTextBlock}"
                                  Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
@@ -430,7 +279,7 @@
                         <Border.Style>
                           <Style TargetType="Border">
                             <Style.Triggers>
-                              <DataTrigger Binding="{Binding ActiveScheme}" Value="SecondaryForeground">
+                              <DataTrigger Binding="{Binding ActiveScheme}" Value="Secondary">
                                 <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}" />
                               </DataTrigger>
                             </Style.Triggers>
@@ -440,12 +289,12 @@
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontSize="22"
-                                   Text="T">
+                                   Text="S">
                           <TextBlock.Style>
                             <Style TargetType="TextBlock">
                               <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}" />
                               <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActiveScheme}" Value="SecondaryForeground">
+                                <DataTrigger Binding="{Binding ActiveScheme}" Value="Secondary">
                                   <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary}" />
                                 </DataTrigger>
                               </Style.Triggers>
@@ -455,107 +304,257 @@
                       </Border>
                     </Grid>
                   </Border>
+
+                  <UniformGrid Grid.Row="2" Rows="1">
+                    <!-- Secondary light -->
+                    <Border Background="{DynamicResource MaterialDesign.Brush.Secondary.Light}">
+                      <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Secondary.Light}"
+                                 Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Light.Foreground}"
+                                 Style="{StaticResource HexLabelTextBlock}"
+                                 Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
+                    </Border>
+
+                    <!-- Secondary dark -->
+                    <Border Background="{DynamicResource MaterialDesign.Brush.Secondary.Dark}">
+                      <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Secondary.Dark}"
+                                 Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Dark.Foreground}"
+                                 Style="{StaticResource HexLabelTextBlock}"
+                                 Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
+                    </Border>
+                  </UniformGrid>
                 </Grid>
               </Button>
             </Border>
-          </UniformGrid>
-        </Grid>
-      </Border>
 
-      <!-- Current scheme label -->
-      <Border BorderThickness="1,0,1,0" DockPanel.Dock="Bottom">
-        <TextBlock Margin="16"
-                   Style="{StaticResource MaterialDesignBody1TextBlock}"
-                   Text="CURRENT SCHEME" />
-      </Border>
+            <UniformGrid Grid.Column="2" Columns="1">
+              <!-- Primary foreground selection -->
+              <Border BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" BorderThickness="0,0,0,1">
+                <Button AutomationProperties.Name="Edit Primary foreground" Command="{Binding ChangeToPrimaryForegroundCommand}">
+                  <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource PaletteButton}">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding ActiveScheme}" Value="PrimaryForeground">
+                          <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp8" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
 
-      <!-- Color picker section -->
-      <DockPanel Margin="16">
-        <UniformGrid Columns="1" DockPanel.Dock="Right">
-          <RadioButton x:Name="MdPaletteButton"
-                       Margin="4"
-                       Content="MD Palette"
-                       IsChecked="True"
-                       Style="{StaticResource MaterialDesignTabRadioButton}" />
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-          <RadioButton x:Name="CustomPaletteButton"
-                       Margin="4"
-                       Content="Custom"
-                       IsChecked="False"
-                       Style="{StaticResource MaterialDesignTabRadioButton}" />
-        </UniformGrid>
+                    <TextBlock Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}"
+                               Style="{StaticResource MaterialDesignBodyLargeTextBlock}"
+                               Text="Text on Primary" />
 
-        <Grid DockPanel.Dock="Left">
-          <Grid Visibility="{Binding IsChecked, ElementName=CustomPaletteButton, Converter={x:Static materialDesignConverters:BooleanToVisibilityConverter.CollapsedInstance}}">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="160" />
-              <ColumnDefinition />
-            </Grid.ColumnDefinitions>
+                    <Border Grid.Row="1" Background="{DynamicResource MaterialDesign.Brush.Primary}">
+                      <Grid>
+                        <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
+                                   Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
+                                   Style="{StaticResource HexLabelTextBlock}"
+                                   Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
 
-            <DockPanel>
-              <TextBox Margin="2,0,10,2"
-                       materialDesign:HintAssist.Hint="Color HEX value"
-                       DockPanel.Dock="Top"
-                       Style="{StaticResource MaterialDesignFilledTextBox}"
-                       Text="{Binding Color, ElementName=ColorPicker, UpdateSourceTrigger=PropertyChanged}" />
+                        <Border Width="30"
+                                Height="30"
+                                CornerRadius="15">
+                          <Border.Style>
+                            <Style TargetType="Border">
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActiveScheme}" Value="PrimaryForeground">
+                                  <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Foreground}" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </Border.Style>
 
-              <Rectangle Margin="2,0,10,2" Fill="{Binding Color, ElementName=ColorPicker, Converter={StaticResource ColorToBrushConverter}}" />
-            </DockPanel>
+                          <TextBlock HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     FontSize="22"
+                                     Text="T">
+                            <TextBlock.Style>
+                              <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Foreground}" />
+                                <Style.Triggers>
+                                  <DataTrigger Binding="{Binding ActiveScheme}" Value="PrimaryForeground">
+                                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </TextBlock.Style>
+                          </TextBlock>
+                        </Border>
+                      </Grid>
+                    </Border>
+                  </Grid>
+                </Button>
+              </Border>
 
-            <materialDesign:ColorPicker x:Name="ColorPicker"
-                                        Grid.Column="1"
-                                        Color="{Binding SelectedColor, Delay=25}" />
+              <!-- Secondary foreground selection -->
+              <Border>
+                <Button AutomationProperties.Name="Edit Secondary foreground" Command="{Binding ChangeToSecondaryForegroundCommand}">
+                  <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource PaletteButton}">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding ActiveScheme}" Value="SecondaryForeground">
+                          <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp8" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
+
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}"
+                               Style="{StaticResource MaterialDesignBodyLargeTextBlock}"
+                               Text="Text on Secondary" />
+
+                    <Border Grid.Row="1" Background="{DynamicResource MaterialDesign.Brush.Secondary}">
+                      <Grid>
+                        <TextBlock DataContext="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
+                                   Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
+                                   Style="{StaticResource HexLabelTextBlock}"
+                                   Text="{Binding Converter={StaticResource BrushToHexConverter}}" />
+
+                        <Border Width="30"
+                                Height="30"
+                                CornerRadius="15">
+                          <Border.Style>
+                            <Style TargetType="Border">
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActiveScheme}" Value="SecondaryForeground">
+                                  <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </Border.Style>
+
+                          <TextBlock HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     FontSize="22"
+                                     Text="T">
+                            <TextBlock.Style>
+                              <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}" />
+                                <Style.Triggers>
+                                  <DataTrigger Binding="{Binding ActiveScheme}" Value="SecondaryForeground">
+                                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary}" />
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </TextBlock.Style>
+                          </TextBlock>
+                        </Border>
+                      </Grid>
+                    </Border>
+                  </Grid>
+                </Button>
+              </Border>
+            </UniformGrid>
           </Grid>
+        </Border>
 
-          <StackPanel Visibility="{Binding IsChecked, ElementName=MdPaletteButton, Converter={x:Static materialDesignConverters:BooleanToVisibilityConverter.CollapsedInstance}}">
-            <StackPanel Orientation="Horizontal">
-              <StackPanel.Resources>
-                <Style TargetType="TextBlock">
-                  <Setter Property="Margin" Value="1,1,0,0" />
-                  <Setter Property="TextAlignment" Value="Center" />
-                  <Setter Property="Width" Value="40" />
-                </Style>
-              </StackPanel.Resources>
+        <!-- Current scheme label -->
+        <Border BorderThickness="1,0,1,0" DockPanel.Dock="Bottom">
+          <TextBlock Margin="16"
+                     Style="{StaticResource MaterialDesignBodyLargeTextBlock}"
+                     Text="CURRENT SCHEME" />
+        </Border>
 
-              <Rectangle Width="80" />
-              <TextBlock Text="50" />
-              <TextBlock Text="100" />
-              <TextBlock Text="200" />
-              <TextBlock Text="300" />
-              <TextBlock Text="400" />
-              <TextBlock Text="500" />
-              <TextBlock Text="600" />
-              <TextBlock Text="700" />
-              <TextBlock Text="800" />
-              <TextBlock Text="900" />
-              <TextBlock Text="A100" />
-              <TextBlock Text="A200" />
-              <TextBlock Text="A400" />
-              <TextBlock Text="A700" />
+        <!-- Color picker section -->
+        <DockPanel Margin="16">
+          <UniformGrid Columns="1" DockPanel.Dock="Right">
+            <RadioButton x:Name="MdPaletteButton"
+                         Margin="4"
+                         Content="MD Palette"
+                         IsChecked="True"
+                         Style="{StaticResource MaterialDesignTabRadioButton}" />
+
+            <RadioButton x:Name="CustomPaletteButton"
+                         Margin="4"
+                         Content="Custom"
+                         IsChecked="False"
+                         Style="{StaticResource MaterialDesignTabRadioButton}" />
+          </UniformGrid>
+
+          <Grid DockPanel.Dock="Left">
+            <Grid Visibility="{Binding IsChecked, ElementName=CustomPaletteButton, Converter={x:Static materialDesignConverters:BooleanToVisibilityConverter.CollapsedInstance}}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160" />
+                <ColumnDefinition />
+              </Grid.ColumnDefinitions>
+
+              <DockPanel>
+                <TextBox Margin="2,0,10,2"
+                         materialDesign:HintAssist.Hint="Color HEX value"
+                         DockPanel.Dock="Top"
+                         Style="{StaticResource MaterialDesignFilledTextBox}"
+                         Text="{Binding Color, ElementName=ColorPicker, UpdateSourceTrigger=PropertyChanged}" />
+
+                <Rectangle Margin="2,0,10,2" Fill="{Binding Color, ElementName=ColorPicker, Converter={StaticResource ColorToBrushConverter}}" />
+              </DockPanel>
+
+              <materialDesign:ColorPicker x:Name="ColorPicker"
+                                          Grid.Column="1"
+                                          Color="{Binding SelectedColor, Delay=25}" />
+            </Grid>
+
+            <StackPanel Visibility="{Binding IsChecked, ElementName=MdPaletteButton, Converter={x:Static materialDesignConverters:BooleanToVisibilityConverter.CollapsedInstance}}">
+              <StackPanel Orientation="Horizontal">
+                <StackPanel.Resources>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="Margin" Value="1,1,0,0" />
+                    <Setter Property="TextAlignment" Value="Center" />
+                    <Setter Property="Width" Value="40" />
+                  </Style>
+                </StackPanel.Resources>
+
+                <Rectangle Width="80" />
+                <TextBlock Text="50" />
+                <TextBlock Text="100" />
+                <TextBlock Text="200" />
+                <TextBlock Text="300" />
+                <TextBlock Text="400" />
+                <TextBlock Text="500" />
+                <TextBlock Text="600" />
+                <TextBlock Text="700" />
+                <TextBlock Text="800" />
+                <TextBlock Text="900" />
+                <TextBlock Text="A100" />
+                <TextBlock Text="A200" />
+                <TextBlock Text="A400" />
+                <TextBlock Text="A700" />
+              </StackPanel>
+
+              <ItemsControl ItemsSource="{Binding Swatches}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="{x:Type materialDesignColors:ISwatch}">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Width="80"
+                                 VerticalAlignment="Center"
+                                 Text="{Binding Name}" />
+                      <ItemsControl ItemTemplate="{StaticResource SwatchColorTemplate}"
+                                    ItemsSource="{Binding Lookup.Values, Mode=OneTime}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <VirtualizingStackPanel Orientation="Horizontal" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
             </StackPanel>
-
-            <ItemsControl ItemsSource="{Binding Swatches}">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate DataType="{x:Type materialDesignColors:ISwatch}">
-                  <StackPanel Orientation="Horizontal">
-                    <TextBlock Width="80"
-                               VerticalAlignment="Center"
-                               Text="{Binding Name}" />
-                    <ItemsControl ItemTemplate="{StaticResource SwatchColorTemplate}"
-                                  ItemsSource="{Binding Lookup.Values, Mode=OneTime}">
-                      <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                          <VirtualizingStackPanel Orientation="Horizontal" />
-                        </ItemsPanelTemplate>
-                      </ItemsControl.ItemsPanel>
-                    </ItemsControl>
-                  </StackPanel>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </StackPanel>
-        </Grid>
+          </Grid>
+        </DockPanel>
       </DockPanel>
-    </DockPanel>
+    </ScrollViewer>
   </DockPanel>
 </UserControl>

@@ -6,6 +6,30 @@ public partial class Snackbars
 {
     public Snackbars() => InitializeComponent();
 
+    private void ShowExamples(object sender, RoutedEventArgs e)
+    {
+        SingleLine.IsActive = true;
+        WithAction.IsActive = true;
+        TwoLines.IsActive = true;
+        SeparateAction.IsActive = true;
+    }
+
+    private void OnExampleAction(object sender, RoutedEventArgs e)
+    {
+        if (sender is MaterialDesignThemes.Wpf.Snackbar snackbar)
+        {
+            snackbar.IsActive = false;
+            ActionResult.Text = snackbar == WithAction ? "Message restored" : "Automatic updates enabled";
+        }
+    }
+
+    private void QueueExamples(object sender, RoutedEventArgs e)
+    {
+        ActionResult.Text = "Message archived";
+        PreviewQueue.MessageQueue?.Enqueue("Message archived", "Undo", () => ActionResult.Text = "Message restored");
+        PreviewQueue.MessageQueue?.Enqueue("Inbox synced");
+    }
+
     private void SnackBar3_OnClick(object sender, RoutedEventArgs e)
     {
         if (SnackbarThree.MessageQueue is { } messageQueue)

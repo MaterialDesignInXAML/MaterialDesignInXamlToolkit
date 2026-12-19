@@ -1,8 +1,16 @@
+using System.Windows.Media;
+
 namespace MaterialDesignThemes.Wpf;
 
 public class CheckBoxAssist
 {
     private const double DefaultCheckBoxSize = 18.0;
+
+    public static readonly DependencyProperty CheckMarkBrushProperty =
+        DependencyProperty.RegisterAttached("CheckMarkBrush", typeof(Brush), typeof(CheckBoxAssist));
+
+    public static Brush? GetCheckMarkBrush(CheckBox element) => (Brush?)element.GetValue(CheckMarkBrushProperty);
+    public static void SetCheckMarkBrush(CheckBox element, Brush? value) => element.SetValue(CheckMarkBrushProperty, value);
 
     #region AttachedProperty : CheckBoxSizeProperty
     public static readonly DependencyProperty CheckBoxSizeProperty

@@ -8,22 +8,11 @@
              d:DesignHeight="300"
              d:DesignWidth="300"
              mc:Ignorable="d">
-  <Grid Margin="16">
-    <Grid.RowDefinitions>
-      <RowDefinition />
-      <RowDefinition />
-    </Grid.RowDefinitions>
-    <TextBlock x:Name="Message"
-               Grid.Row="0"
-               Margin="0,6,0,0"
-               FontSize="18" />
-    <Button Grid.Row="1"
-            Margin="16,16,16,0"
-            HorizontalAlignment="Right"
-            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
-            IsDefault="True"
-            Style="{StaticResource MaterialDesignFlatButton}">
-      ACCEPT
-    </Button>
-  </Grid>
+  <StackPanel>
+    <TextBlock x:Name="Message" Style="{StaticResource MaterialDesignDialogSupportingText}" />
+    <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
+      <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="OK"
+              IsDefault="True" Style="{StaticResource MaterialDesignTextButton}" />
+    </StackPanel>
+  </StackPanel>
 </UserControl>

@@ -57,6 +57,17 @@ public class BundledTheme : ResourceDictionary, IMaterialDesignThemeDictionary
         }
     }
 
+    private MaterialDesign3Options? _materialDesign3;
+    public MaterialDesign3Options? MaterialDesign3
+    {
+        get => _materialDesign3;
+        set
+        {
+            _materialDesign3 = value;
+            SetTheme();
+        }
+    }
+
     private void SetTheme()
     {
         if (BaseTheme is not BaseTheme baseTheme ||
@@ -79,6 +90,7 @@ public class BundledTheme : ResourceDictionary, IMaterialDesignThemeDictionary
 
         Theme theme = Theme.Create(baseTheme, colorPrimary, colorSecondary);
         theme.ColorAdjustment = ColorAdjustment;
+        theme.MaterialDesign3 = MaterialDesign3;
 
         ApplyTheme(theme);
     }

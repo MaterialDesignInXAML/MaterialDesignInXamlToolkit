@@ -15,7 +15,18 @@
     <Setter Property="StaysOpen" Value="True" />
   </Style>
 
-  <Style TargetType="{x:Type wpf:DialogHost}">
+  <Style x:Key="MaterialDesignDialogCard" TargetType="wpf:Card" BasedOn="{StaticResource {x:Type wpf:Card}}">
+    <Setter Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}" />
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="{x:Null}">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Background}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignDialogHostBase" TargetType="{x:Type wpf:DialogHost}">
+    <Setter Property="DialogCardStyle" Value="{StaticResource MaterialDesignDialogCard}" />
     <Setter Property="DialogMargin" Value="35" />
     <Setter Property="DialogTheme" Value="Inherit" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -188,24 +199,13 @@
                           ContentTemplateSelector="{TemplateBinding DialogContentTemplateSelector}"
                           FocusManager.IsFocusScope="False"
                           Focusable="True"
-                          Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
+                          Style="{TemplateBinding DialogCardStyle}"
                           IsHitTestVisible="True"
                           IsTabStop="False"
                           Opacity="0"
                           RenderTransformOrigin=".5,.5"
                           Tag="{TemplateBinding DialogBackground}"
-                          TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                           UniformCornerRadius="{TemplateBinding DialogContentUniformCornerRadius}">
-                  <wpf:Card.Style>
-                    <Style TargetType="wpf:Card" BasedOn="{StaticResource {x:Type wpf:Card}}">
-                      <Setter Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource Self}}" />
-                      <Style.Triggers>
-                        <Trigger Property="Tag" Value="{x:Null}">
-                          <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Background}" />
-                        </Trigger>
-                      </Style.Triggers>
-                    </Style>
-                  </wpf:Card.Style>
                   <wpf:Card.RenderTransform>
                     <TransformGroup>
                       <ScaleTransform x:Name="CardScaleTransform" ScaleX="0" ScaleY="0" />
@@ -272,7 +272,10 @@
     <Setter Property="wpf:ElevationAssist.Elevation" Value="Dp24" />
   </Style>
 
-  <Style x:Key="MaterialDesignEmbeddedDialogHost" TargetType="{x:Type wpf:DialogHost}">
+  <Style TargetType="wpf:DialogHost" BasedOn="{StaticResource MaterialDesignDialogHostBase}" />
+
+  <Style x:Key="MaterialDesignEmbeddedDialogHostBase" TargetType="{x:Type wpf:DialogHost}">
+    <Setter Property="DialogCardStyle" Value="{StaticResource MaterialDesignDialogCard}" />
     <Setter Property="DialogMargin" Value="35" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="Placement" Value="Center" />
@@ -483,29 +486,18 @@
                         ContentTemplateSelector="{TemplateBinding DialogContentTemplateSelector}"
                         FocusManager.IsFocusScope="False"
                         Focusable="True"
-                        Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
+                        Style="{TemplateBinding DialogCardStyle}"
                         IsTabStop="False"
                         KeyboardNavigation.TabNavigation="Cycle"
                         Opacity="0"
                         RenderTransformOrigin=".5,.5"
                         Tag="{TemplateBinding DialogBackground}"
-                        TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                         UniformCornerRadius="{TemplateBinding DialogContentUniformCornerRadius}">
                 <wpf:Card.RenderTransform>
                   <TransformGroup>
                     <ScaleTransform x:Name="CardScaleTransform" ScaleX="0" ScaleY="0" />
                   </TransformGroup>
                 </wpf:Card.RenderTransform>
-                <wpf:Card.Style>
-                  <Style TargetType="wpf:Card" BasedOn="{StaticResource {x:Type wpf:Card}}">
-                    <Setter Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource Self}}" />
-                    <Style.Triggers>
-                      <Trigger Property="Tag" Value="{x:Null}">
-                        <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Background}" />
-                      </Trigger>
-                    </Style.Triggers>
-                  </Style>
-                </wpf:Card.Style>
               </wpf:Card>
             </Grid>
           </Grid>
@@ -550,4 +542,6 @@
       </Trigger>
     </Style.Triggers>
   </Style>
+
+  <Style x:Key="MaterialDesignEmbeddedDialogHost" TargetType="wpf:DialogHost" BasedOn="{StaticResource MaterialDesignEmbeddedDialogHostBase}" />
 </ResourceDictionary>

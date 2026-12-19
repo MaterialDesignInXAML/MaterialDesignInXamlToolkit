@@ -63,6 +63,17 @@ public class CustomColorTheme : ResourceDictionary, IMaterialDesignThemeDictiona
         }
     }
 
+    private MaterialDesign3Options? _materialDesign3;
+    public MaterialDesign3Options? MaterialDesign3
+    {
+        get => _materialDesign3;
+        set
+        {
+            _materialDesign3 = value;
+            SetTheme();
+        }
+    }
+
     private void SetTheme()
     {
         if (BaseTheme is BaseTheme baseTheme &&
@@ -71,6 +82,7 @@ public class CustomColorTheme : ResourceDictionary, IMaterialDesignThemeDictiona
         {
             var theme = Theme.Create(baseTheme, primaryColor, secondaryColor);
             theme.ColorAdjustment = ColorAdjustment;
+            theme.MaterialDesign3 = MaterialDesign3;
             ApplyTheme(theme);
         }
     }

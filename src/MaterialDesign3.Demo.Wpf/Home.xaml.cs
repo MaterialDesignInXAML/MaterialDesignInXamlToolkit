@@ -7,6 +7,17 @@ public partial class Home
 {
     public Home() => InitializeComponent();
 
+    private void BrowseComponents(object sender, RoutedEventArgs e)
+        => (Window.GetWindow(this) as MainWindow)?.BrowseComponents();
+
+    private void Navigate(object sender, RoutedEventArgs e)
+    {
+        if (Window.GetWindow(this)?.DataContext is not MainWindowViewModel shell ||
+            sender is not FrameworkElement { Tag: string name }) return;
+
+        shell.NavigateTo(name);
+    }
+
     private void GitHubButton_OnClick(object sender, RoutedEventArgs e)
         => Link.OpenInBrowser(ConfigurationManager.AppSettings["GitHub"]);
 

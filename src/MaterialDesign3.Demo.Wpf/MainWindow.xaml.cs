@@ -1,6 +1,6 @@
-﻿using System.Configuration;
+﻿using System.ComponentModel;
+using System.Configuration;
 using System.Diagnostics;
-using System.Threading;
 using System.Windows.Media;
 using MaterialDesign3Demo.Domain;
 using MaterialDesignThemes.Wpf;
@@ -10,23 +10,18 @@ namespace MaterialDesign3Demo;
 public partial class MainWindow
 {
     public static Snackbar Snackbar = new();
+    private enum NavigationLayout { BottomBar, Rail, Drawer }
+    private NavigationLayout? _layout;
+    private bool _wideDrawerOpen = true;
+
     public MainWindow()
     {
         InitializeComponent();
-
-        Task.Factory.StartNew(() => Thread.Sleep(2500)).ContinueWith(t =>
-        {
-            //note you can use the message queue from any thread, but just for the demo here we 
-            //need to get the message queue from the snackbar, so need to be on the dispatcher
-            MainSnackbar.MessageQueue?.Enqueue("Welcome to Material Design In XAML Toolkit");
-        }, TaskScheduler.FromCurrentSynchronizationContext());
 
         App app = (App)Application.Current;
         DataContext = new MainWindowViewModel(MainSnackbar.MessageQueue!, app.StartupPage);
 
         var paletteHelper = new PaletteHelper();
-        var theme = paletteHelper.GetTheme();
-
         switch (app.InitialTheme)
         {
             case BaseTheme.Dark:
@@ -43,7 +38,7 @@ public partial class MainWindow
             FlowDirection = FlowDirection.RightToLeft;
         }
 
-        DarkModeToggleButton.IsChecked = theme.GetBaseTheme() == BaseTheme.Dark;
+        DarkModeToggleButton.IsChecked = paletteHelper.GetTheme().GetBaseTheme() == BaseTheme.Dark;
 
         if (paletteHelper.GetThemeManager() is { } themeManager)
         {
@@ -52,35 +47,108 @@ public partial class MainWindow
         }
 
         Snackbar = MainSnackbar;
+        ApplySystemContrast(SystemParameters.HighContrast);
+        UpdateMotionPreference();
+        SystemParameters.StaticPropertyChanged += OnSystemParametersChanged;
+        Closed += (_, _) => SystemParameters.StaticPropertyChanged -= OnSystemParametersChanged;
     }
 
-    private void UIElement_OnPreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    private readonly ResourceDictionary _contrastResources = new();
+
+    private void ReduceMotion_Click(object sender, RoutedEventArgs e)
     {
-        if (NavDrawer.OpenMode is not DrawerHostOpenMode.Standard)
+        _reduceMotion = ReduceMotion.IsChecked == true;
+        UpdateMotionPreference();
+    }
+
+    private bool _reduceMotion;
+
+    private void UpdateMotionPreference()
+    {
+        bool systemAllowsMotion = SystemParameters.ClientAreaAnimation;
+        ReduceMotion.IsEnabled = systemAllowsMotion;
+        ReduceMotion.IsChecked = !systemAllowsMotion || _reduceMotion;
+        TransitionAssist.SetDisableTransitions(this, ReduceMotion.IsChecked == true);
+    }
+
+    private void OnSystemParametersChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SystemParameters.ClientAreaAnimation))
+            UpdateMotionPreference();
+        if (e.PropertyName == nameof(SystemParameters.HighContrast))
+            ApplySystemContrast(SystemParameters.HighContrast);
+    }
+
+    // Keep Windows contrast colors local to this window. Removing the overlay restores
+    // the latest dynamic scheme even if the user changed it while contrast mode was on.
+    internal void ApplySystemContrast(bool enabled)
+    {
+        Resources.MergedDictionaries.Remove(_contrastResources);
+        if (!enabled) return;
+
+        void Map(Brush brush, params string[] roles)
         {
-            //until we had a StaysOpen flag to Drawer, this will help with scroll bars
-            var dependencyObject = Mouse.Captured as DependencyObject;
+            foreach (string role in roles)
+                _contrastResources["MaterialDesign3.Brush." + role] = brush;
+        }
 
-            while (dependencyObject != null)
-            {
-                if (dependencyObject is ScrollBar) return;
-                dependencyObject = VisualTreeHelper.GetParent(dependencyObject);
-            }
+        Map(SystemColors.WindowBrush, "Surface", "SurfaceContainer", "SurfaceContainerHighest", "InverseOnSurface");
+        Map(SystemColors.WindowTextBrush, "OnSurface", "OnSurfaceVariant", "Outline", "OutlineVariant", "InverseSurface");
+        Map(SystemColors.GrayTextBrush, "OnSurfaceDisabled");
+        Map(SystemColors.HighlightBrush, "Primary", "Secondary", "Tertiary", "Error", "ErrorContainer", "SuccessContainer", "WarningContainer");
+        Map(SystemColors.HighlightTextBrush, "OnPrimary", "OnSecondary", "OnTertiary", "OnError", "OnErrorContainer", "OnSuccessContainer", "OnWarningContainer");
+        foreach (string role in new[] { "Primary", "Secondary", "Tertiary" })
+        {
+            _contrastResources[$"MaterialDesign.Brush.{role}.Container"] = SystemColors.HighlightBrush;
+            _contrastResources[$"MaterialDesign.Brush.{role}.Container.Foreground"] = SystemColors.HighlightTextBrush;
+        }
+        _contrastResources["MaterialDesign.Brush.Surface.ContainerLow"] = SystemColors.WindowBrush;
+        _contrastResources["MaterialDesign.Brush.Surface.ContainerHigh"] = SystemColors.WindowBrush;
+        Resources.MergedDictionaries.Add(_contrastResources);
+    }
 
-            MenuToggleButton.IsChecked = false;
+    private void OnDestinationClick(object sender, MouseButtonEventArgs e)
+    {
+        if (NavDrawer.OpenMode == DrawerHostOpenMode.Modal && e.OriginalSource is DependencyObject source &&
+            ItemsControl.ContainerFromElement(DemoItemsListBox, source) is ListBoxItem)
+            CloseDrawer();
+    }
+
+    private void OnDrawerKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            CloseDrawer();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Enter && DemoItemsSearchBox.IsKeyboardFocusWithin && DemoItemsListBox.Items.Count > 0)
+        {
+            DemoItemsListBox.SelectedIndex = 0;
+            if (NavDrawer.OpenMode == DrawerHostOpenMode.Modal)
+                CloseDrawer();
+            else
+                DemoItemsListBox.Focus();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Enter && DemoItemsListBox.IsKeyboardFocusWithin && NavDrawer.OpenMode == DrawerHostOpenMode.Modal)
+        {
+            CloseDrawer();
+            e.Handled = true;
         }
     }
 
-    private async void MenuPopupButton_OnClick(object sender, RoutedEventArgs e)
+    private void OpenNotifications(object sender, RoutedEventArgs e)
     {
-        var sampleMessageDialog = new SampleMessageDialog
-        {
-            Message = { Text = ((ButtonBase)sender).Content.ToString() }
-        };
-
-        await DialogHost.Show(sampleMessageDialog, "RootDialog");
+        NotificationPanel.Visibility = Visibility.Visible;
+        CloseNotifications.Focus();
     }
 
+    private void OpenSettingsPage(object sender, RoutedEventArgs e)
+    {
+        SettingsPopup.IsPopupOpen = false;
+        if (DataContext is MainWindowViewModel shell && sender is Button { Content: string page })
+            shell.NavigateTo(page);
+    }
     private void OnCopy(object sender, ExecutedRoutedEventArgs e)
     {
         if (e.Parameter is string stringValue)
@@ -96,17 +164,29 @@ public partial class MainWindow
         }
     }
 
-    private void MenuToggleButton_OnClick(object sender, RoutedEventArgs e)
+    internal void BrowseComponents()
     {
-        DemoItemsSearchBox.Focus();
-        if (ActualWidth > 1600)
+        if (_layout == NavigationLayout.Drawer)
+            _wideDrawerOpen = true;
+        MenuToggleButton.IsChecked = true;
+        UpdateNavigation();
+        Dispatcher.InvokeAsync(() =>
         {
-            NavRail.Visibility = Visibility.Collapsed;
-            MenuToggleButton.Visibility = Visibility.Collapsed;
-        }
-
+            if (NavDrawer.IsLeftDrawerOpen)
+                DemoItemsSearchBox.Focus();
+        }, System.Windows.Threading.DispatcherPriority.Input);
     }
 
+    private void MenuToggleButton_OnClick(object sender, RoutedEventArgs e) => BrowseComponents();
+
+    private void CloseDrawer()
+    {
+        if (_layout == NavigationLayout.Drawer)
+            _wideDrawerOpen = false;
+        MenuToggleButton.IsChecked = false;
+        UpdateNavigation();
+        MenuToggleButton.Focus();
+    }
 
     private void MenuDarkModeButton_Click(object sender, RoutedEventArgs e)
         => ModifyTheme(DarkModeToggleButton.IsChecked == true);
@@ -131,50 +211,70 @@ public partial class MainWindow
     private void GitHubButton_OnClick(object sender, RoutedEventArgs e)
         => Link.OpenInBrowser(ConfigurationManager.AppSettings["GitHub"]);
 
+    private void Minimize_Click(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
+
+    private void MaximizeRestore_Click(object sender, RoutedEventArgs e)
+    {
+        if (WindowState == WindowState.Maximized)
+            SystemCommands.RestoreWindow(this);
+        else
+            SystemCommands.MaximizeWindow(this);
+    }
+
+    private void Close_Click(object sender, RoutedEventArgs e) => SystemCommands.CloseWindow(this);
+
     private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (ActualWidth <= 700)
+        if (!e.WidthChanged) return;
+        HistoryButtons.Visibility = e.NewSize.Width < 680 ? Visibility.Collapsed : Visibility.Visible;
+        var next = e.NewSize.Width switch
         {
-            NavRail.Visibility = Visibility.Collapsed;
-            NavBar.Visibility = Visibility.Visible;
-            NavDrawer.OpenMode = DrawerHostOpenMode.Modal;
-            NavDrawer.IsLeftDrawerOpen = false;
-            MenuToggleButton.Visibility = Visibility.Visible;
-            FAB.Visibility = Visibility.Visible;
-            DrawerFAB.Visibility = Visibility.Collapsed;
-        }
-        else if (ActualWidth > 700 && ActualWidth <= 1600)
+            < 600 => NavigationLayout.BottomBar,
+            < 1200 => NavigationLayout.Rail,
+            _ => NavigationLayout.Drawer
+        };
+        if (next == _layout) return;
+
+        bool restoreFocus = NavigationPane.IsKeyboardFocusWithin || NavRail.IsKeyboardFocusWithin ||
+                            NavBar.IsKeyboardFocusWithin || MenuToggleButton.IsKeyboardFocused || HistoryButtons.IsKeyboardFocusWithin;
+        bool wide = next == NavigationLayout.Drawer;
+        _layout = next;
+        NavDrawer.OpenMode = wide ? DrawerHostOpenMode.Standard : DrawerHostOpenMode.Modal;
+        KeyboardNavigation.SetTabNavigation(NavigationPane, wide ? KeyboardNavigationMode.Continue : KeyboardNavigationMode.Cycle);
+        // The toggle owns the two-way binding. Setting IsLeftDrawerOpen directly removes it.
+        MenuToggleButton.IsChecked = wide && _wideDrawerOpen;
+        UpdateNavigation();
+        if (restoreFocus)
         {
-            NavRail.Visibility = Visibility.Visible;
-            NavBar.Visibility = Visibility.Collapsed;
-            NavDrawer.OpenMode = DrawerHostOpenMode.Modal;
-            NavDrawer.IsLeftDrawerOpen = false;
-            MenuToggleButton.Visibility = Visibility.Visible;
-            FAB.Visibility = Visibility.Collapsed;
-            DrawerFAB.Visibility = Visibility.Collapsed;
-        }
-        else if (ActualWidth > 1600)
-        {
-            NavRail.Visibility = Visibility.Collapsed;
-            NavBar.Visibility = Visibility.Collapsed;
-            NavDrawer.OpenMode = DrawerHostOpenMode.Standard;
-            NavDrawer.IsLeftDrawerOpen = true;
-            MenuToggleButton.Visibility = Visibility.Collapsed;
-            FAB.Visibility = Visibility.Collapsed;
-            DrawerFAB.Visibility = Visibility.Visible;
+            if (MenuToggleButton.IsVisible)
+                MenuToggleButton.Focus();
+            else
+                DemoItemsSearchBox.Focus();
         }
     }
 
-    private void MenuOpen_Click(object sender, RoutedEventArgs e)
+    private void UpdateNavigation()
     {
-        NavDrawer.IsLeftDrawerOpen = false;
-        if (ActualWidth > 1600)
-        {
-            NavRail.Visibility = Visibility.Visible;
-            MenuToggleButton.Visibility = Visibility.Visible;
-        }
-
+        bool compact = _layout == NavigationLayout.BottomBar;
+        bool pinned = _layout == NavigationLayout.Drawer && _wideDrawerOpen;
+        NavBar.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
+        NavRail.Visibility = compact || pinned ? Visibility.Collapsed : Visibility.Visible;
+        MenuToggleButton.Visibility = pinned ? Visibility.Collapsed : Visibility.Visible;
+        DrawerFAB.Visibility = compact || pinned ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void CloseNotificationPanel_Click(object sender, RoutedEventArgs e) => NotificationPanel.Visibility = Visibility.Collapsed;
+    private void MenuOpen_Click(object sender, RoutedEventArgs e) => CloseDrawer();
+
+    private void CloseNotificationPanel_Click(object sender, RoutedEventArgs e)
+    {
+        NotificationPanel.Visibility = Visibility.Collapsed;
+        NotificationsButton.Focus();
+    }
+
+    private void OnNotificationKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape) return;
+        CloseNotificationPanel_Click(sender, e);
+        e.Handled = true;
+    }
 }

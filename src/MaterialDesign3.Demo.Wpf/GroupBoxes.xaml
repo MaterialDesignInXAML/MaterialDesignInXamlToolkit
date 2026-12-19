@@ -9,89 +9,56 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
 
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.GroupBox.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-  </UserControl.Resources>
-
-  <Grid>
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition />
-      <ColumnDefinition />
-      <ColumnDefinition />
-    </Grid.ColumnDefinitions>
-
-    <Grid.RowDefinitions>
-      <RowDefinition />
-      <RowDefinition />
-      <RowDefinition />
-    </Grid.RowDefinitions>
-    <smtx:XamlDisplay Grid.Row="0"
-                      Grid.Column="0"
-                      UniqueKey="groupbox_1">
-      <GroupBox Margin="16" Header="Default Look">
-        <TextBlock Text="My Content" />
+  <WrapPanel ItemWidth="318">
+    <smtx:XamlDisplay UniqueKey="groupbox_1">
+      <GroupBox Margin="16" Header="Outlined group">
+        <TextBlock TextWrapping="Wrap" Text="A thin outline separates related controls from the rest of the page." />
       </GroupBox>
     </smtx:XamlDisplay>
 
-    <smtx:XamlDisplay Grid.Row="0"
-                      Grid.Column="1"
-                      UniqueKey="groupbox_2">
+    <smtx:XamlDisplay UniqueKey="groupbox_2">
       <GroupBox Margin="16"
-                materialDesign:ElevationAssist.Elevation="Dp8"
+                materialDesign:ColorZoneAssist.Mode="PrimaryMid"
                 BorderThickness="0"
-                Header="Shadow Header"
+                Header="Primary header"
                 Style="{StaticResource MaterialDesignGroupBox}">
-        <TextBlock Margin="6,6,6,6"
-                   Text="Short loin picanha boudin pork belly. Ground round porchetta biltong, cow t-bone tri-tip strip steak chuck filet mignon jowl turducken. Landjaeger strip steak pork chop, jowl sirloin pork capicola andouille. Kevin ribeye tongue, drumstick hamburger frankfurter t-bone corned beef beef biltong cow venison. Biltong picanha bresaola pork belly, filet mignon spare ribs doner pork chop kielbasa. Swine flank drumstick pork belly pancetta spare ribs rump filet mignon."
-                   TextWrapping="Wrap" />
+        <TextBlock Text="Use the primary container color to draw attention to the header." TextWrapping="Wrap" />
       </GroupBox>
     </smtx:XamlDisplay>
 
-    <smtx:XamlDisplay Grid.Row="0"
-                      Grid.Column="2"
-                      UniqueKey="groupbox_3">
-      <Border Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
+    <smtx:XamlDisplay UniqueKey="groupbox_3">
+      <Border Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}">
         <GroupBox Margin="16"
-                  Header="Transparent Background"
+                  Background="Transparent" Header="Transparent background"
                   Style="{StaticResource MaterialDesignGroupBox}"
                   UseLayoutRounding="True">
-          <TextBlock Text="My Content" />
+          <TextBlock TextWrapping="Wrap" Text="The surface behind the group shows through." />
         </GroupBox>
       </Border>
     </smtx:XamlDisplay>
-    <smtx:XamlDisplay Grid.Row="1"
-                      Grid.Column="0"
-                      UniqueKey="groupbox_4">
+    <smtx:XamlDisplay UniqueKey="groupbox_4">
       <GroupBox Margin="16"
                 materialDesign:ColorZoneAssist.Mode="SecondaryMid"
-                Header="Secondary Header"
+                Header="Secondary header"
                 Style="{StaticResource MaterialDesignGroupBox}">
-        <TextBlock Text="My Content" />
+        <TextBlock TextWrapping="Wrap" Text="A secondary container pairs with its matching foreground." />
       </GroupBox>
     </smtx:XamlDisplay>
 
-    <smtx:XamlDisplay Grid.Row="1"
-                      Grid.Column="1"
-                      UniqueKey="groupbox_5">
+    <smtx:XamlDisplay UniqueKey="groupbox_5">
       <GroupBox Margin="16"
-                materialDesign:ColorZoneAssist.Background="Black"
-                materialDesign:ColorZoneAssist.Foreground="White"
+                materialDesign:ColorZoneAssist.Background="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
+                materialDesign:ColorZoneAssist.Foreground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}"
                 materialDesign:ColorZoneAssist.Mode="Custom"
-                Header="Custom Header"
+                Header="Custom header"
                 Style="{StaticResource MaterialDesignGroupBox}">
-        <TextBlock Text="My Content" />
+        <TextBlock TextWrapping="Wrap" Text="This custom header uses the tertiary container colors." />
       </GroupBox>
     </smtx:XamlDisplay>
 
-    <smtx:XamlDisplay Grid.Row="2"
-                      Grid.Column="0"
-                      UniqueKey="groupbox_6">
+    <smtx:XamlDisplay UniqueKey="groupbox_6">
       <GroupBox Margin="16"
-                Header="Card Group Box"
+                Header="Filled group"
                 Style="{StaticResource MaterialDesignCardGroupBox}">
         <GroupBox.HeaderTemplate>
           <DataTemplate>
@@ -103,7 +70,7 @@
 
               <TextBlock Margin="8,0,0,0"
                          VerticalAlignment="Center"
-                         Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                         Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                          Text="{Binding}" />
             </StackPanel>
           </DataTemplate>
@@ -115,12 +82,10 @@
       </GroupBox>
     </smtx:XamlDisplay>
 
-    <smtx:XamlDisplay Grid.Row="2"
-                      Grid.Column="1"
-                      UniqueKey="groupbox_7">
+    <smtx:XamlDisplay UniqueKey="groupbox_7">
       <GroupBox Margin="16"
                 materialDesign:ColorZoneAssist.Mode="SecondaryMid"
-                Header="Card Group Box Secondary"
+                Header="Secondary"
                 Style="{StaticResource MaterialDesignCardGroupBox}">
         <GroupBox.HeaderTemplate>
           <DataTemplate>
@@ -132,7 +97,7 @@
 
               <TextBlock Margin="8,0,0,0"
                          VerticalAlignment="Center"
-                         Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                         Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                          Text="{Binding}" />
             </StackPanel>
           </DataTemplate>
@@ -144,14 +109,12 @@
       </GroupBox>
     </smtx:XamlDisplay>
 
-    <smtx:XamlDisplay Grid.Row="2"
-                      Grid.Column="2"
-                      UniqueKey="groupbox_8">
+    <smtx:XamlDisplay UniqueKey="groupbox_8">
       <GroupBox Margin="16"
-                materialDesign:ColorZoneAssist.Background="Black"
-                materialDesign:ColorZoneAssist.Foreground="White"
+                materialDesign:ColorZoneAssist.Background="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
+                materialDesign:ColorZoneAssist.Foreground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}"
                 materialDesign:ColorZoneAssist.Mode="Custom"
-                Header="Card Group Box Custom"
+                Header="Custom"
                 Style="{StaticResource MaterialDesignCardGroupBox}">
         <GroupBox.HeaderTemplate>
           <DataTemplate>
@@ -163,7 +126,7 @@
 
               <TextBlock Margin="8,0,0,0"
                          VerticalAlignment="Center"
-                         Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                         Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                          Text="{Binding}" />
             </StackPanel>
           </DataTemplate>
@@ -174,8 +137,5 @@
                Source="Resources/Contact.png" />
       </GroupBox>
     </smtx:XamlDisplay>
-  </Grid>
+  </WrapPanel>
 </UserControl>
-
-
-

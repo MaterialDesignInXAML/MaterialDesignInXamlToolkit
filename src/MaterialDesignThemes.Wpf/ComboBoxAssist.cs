@@ -2,6 +2,13 @@
 
 public static class ComboBoxAssist
 {
+    /// <summary>Template for the drop-down surface surrounding the scrollable items.</summary>
+    public static readonly DependencyProperty DropDownTemplateProperty = DependencyProperty.RegisterAttached(
+        "DropDownTemplate", typeof(ControlTemplate), typeof(ComboBoxAssist));
+
+    public static ControlTemplate? GetDropDownTemplate(ComboBox element) => (ControlTemplate?)element.GetValue(DropDownTemplateProperty);
+    public static void SetDropDownTemplate(ComboBox element, ControlTemplate? value) => element.SetValue(DropDownTemplateProperty, value);
+
     #region AttachedProperty : ShowSelectedItem
     /// <summary>
     /// By default the selected item is displayed in the drop down list, as per Material Design specifications.

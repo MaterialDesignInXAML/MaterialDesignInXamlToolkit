@@ -12,12 +12,8 @@
              mc:Ignorable="d">
   <UserControl.Resources>
     <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBlock.xaml" />
-      </ResourceDictionary.MergedDictionaries>
       <DataTemplate DataType="{x:Type domain:DocumentationLink}">
-        <Button x:Name="Root"
+        <Button x:Name="Root" AutomationProperties.Name="{Binding Label}"
                 Command="{Binding Open}"
                 Style="{StaticResource MaterialDesignFlatButton}"
                 ToolTip="Wiki Article"
@@ -27,7 +23,7 @@
                                      VerticalAlignment="Center"
                                      Kind="BookOpenVariant" />
             <TextBlock Margin="8,0,0,0"
-                       Style="{StaticResource MaterialDesignBody1TextBlock}"
+                       Style="{StaticResource MaterialDesignBodyLargeTextBlock}"
                        Text="{Binding Label, Mode=OneWay}" />
           </StackPanel>
         </Button>
@@ -78,6 +74,6 @@
         </ItemsControl>
       </StackPanel>
     </ScrollViewer>
-    <Border BorderBrush="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}" BorderThickness="0,0,0,1" />
+    <Border BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" BorderThickness="0,0,0,1" />
   </Grid>
 </UserControl>

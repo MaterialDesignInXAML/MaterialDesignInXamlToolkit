@@ -21,17 +21,17 @@
       <TextBlock Margin="32"
                  HorizontalAlignment="Stretch"
                  VerticalAlignment="Center"
-                 Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+                 Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
                  TextWrapping="Wrap">
         The transition will originate from where the user clicks the button.  Experiment with the back/forward buttons.
       </TextBlock>
-      <Button Grid.Row="1"
+      <Button AutomationProperties.Name="Previous slide" Grid.Row="1"
               HorizontalAlignment="Left"
               Command="{x:Static materialDesign:Transitioner.MovePreviousCommand}"
               Style="{StaticResource MaterialDesignFloatingActionMiniButton}">
         <materialDesign:PackIcon Kind="StepBackward" />
       </Button>
-      <Button Grid.Row="1"
+      <Button AutomationProperties.Name="Next slide" Grid.Row="1"
               HorizontalAlignment="Right"
               Command="{x:Static materialDesign:Transitioner.MoveNextCommand}"
               Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}">

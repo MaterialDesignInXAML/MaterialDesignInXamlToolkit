@@ -1,0 +1,271 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:motion3="clr-namespace:MaterialDesignThemes.Wpf.Transitions"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:keyboard="clr-namespace:MaterialDesignThemes.Wpf.Behaviors.Internal"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Tokens.xaml" />
+    <!-- Keep the shared scrolling and virtualization templates. -->
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ListView.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="MaterialDesign3.ListBoxBase" TargetType="ListBox" BasedOn="{StaticResource MaterialDesignListBox}" />
+      <Style x:Key="MaterialDesign3.ListViewBase" TargetType="ListView" BasedOn="{StaticResource MaterialDesignListView}" />
+    </ResourceDictionary>
+  </ResourceDictionary.MergedDictionaries>
+
+  <Style x:Key="MaterialDesignListBoxItem" TargetType="ListBoxItem">
+    <Setter Property="keyboard:KeyboardFocusAssist.Track" Value="True" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Padding" Value="16,8" />
+    <Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=ListBox}, FallbackValue=Stretch}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="{Binding Path=(wpf:ListBoxItemAssist.Cursor), RelativeSource={RelativeSource AncestorType=ListBox}}" />
+    <Setter Property="wpf:ListBoxItemAssist.ShowSelection" Value="{Binding Path=(wpf:ListBoxItemAssist.ShowSelection), RelativeSource={RelativeSource AncestorType=ListBox}, FallbackValue=True}" />
+    <Setter Property="wpf:ListBoxItemAssist.HoverBackground" Value="{Binding Foreground, RelativeSource={RelativeSource Self}, Converter={x:Static converters:BrushOpacityConverter.Instance}, ConverterParameter=0.08}" />
+    <Setter Property="wpf:ListBoxItemAssist.SelectedFocusedBackground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+    <Setter Property="wpf:ListBoxItemAssist.SelectedUnfocusedBackground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <Grid>
+              <Border x:Name="Selection" Background="{TemplateBinding wpf:ListBoxItemAssist.SelectedUnfocusedBackground}" Visibility="Collapsed" />
+              <Border x:Name="StateLayer" Background="{TemplateBinding wpf:ListBoxItemAssist.HoverBackground}" Visibility="Collapsed" />
+              <wpf:Ripple x:Name="Ripple" Padding="{TemplateBinding Padding}" Focusable="False"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                          Feedback="{TemplateBinding Foreground}" Content="{TemplateBinding Content}"
+                          ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Selection" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="Selector.IsSelectionActive" Value="True">
+              <Setter TargetName="Selection" Property="Background" Value="{Binding Path=(wpf:ListBoxItemAssist.SelectedFocusedBackground), RelativeSource={RelativeSource TemplatedParent}}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="StateLayer" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="keyboard:KeyboardFocusAssist.IsVisible" Value="True">
+              <Setter TargetName="StateLayer" Property="Visibility" Value="Visible" />
+              <Setter TargetName="StateLayer" Property="Background" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+              <Setter TargetName="StateLayer" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Focus}" />
+            </Trigger>
+            <Trigger SourceName="Ripple" Property="motion3:MaterialDesign3StateManager.IsRippling" Value="True">
+              <Setter TargetName="StateLayer" Property="Opacity" Value="0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="StateLayer" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="wpf:ListBoxItemAssist.ShowSelection" Value="False">
+              <Setter TargetName="Selection" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="StateLayer" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Ripple" Property="Feedback" Value="Transparent" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="wpf:ListBoxItemAssist.ShowSelection" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}" />
+      </MultiTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContent}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignTwoLineListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+    <Setter Property="MinHeight" Value="72" />
+  </Style>
+  <Style x:Key="MaterialDesignThreeLineListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+    <Setter Property="MinHeight" Value="88" />
+    <Setter Property="Padding" Value="16,12" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <Style x:Key="MaterialDesignListSupportingText" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="LineHeight" Value="{StaticResource MaterialDesign3.Type.BodyMedium.LineHeight}" />
+    <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignListBox" TargetType="ListBox" BasedOn="{StaticResource MaterialDesign3.ListBoxBase}">
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignListBoxItem}" />
+  </Style>
+
+  <!-- Clip the whole surface, including ripple feedback and the first and last rows. -->
+  <Style x:Key="MaterialDesign3.RoundedListSurface" TargetType="ListBox" BasedOn="{StaticResource MaterialDesignListBox}">
+    <Setter Property="wpf:ListBoxItemAssist.CornerRadius" Value="16" />
+    <Setter Property="Clip">
+      <Setter.Value>
+        <MultiBinding Converter="{x:Static converters:BorderClipConverter.Instance}">
+          <Binding RelativeSource="{RelativeSource Self}" Path="ActualWidth" />
+          <Binding RelativeSource="{RelativeSource Self}" Path="ActualHeight" />
+          <Binding RelativeSource="{RelativeSource Self}" Path="(wpf:ListBoxItemAssist.CornerRadius)" />
+        </MultiBinding>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="MaterialDesignRoundedListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="wpf:ListBoxItemAssist.CornerRadius" Value="16" />
+    <Setter Property="Clip">
+      <Setter.Value>
+        <MultiBinding Converter="{x:Static converters:BorderClipConverter.Instance}">
+          <Binding RelativeSource="{RelativeSource Self}" Path="ActualWidth" />
+          <Binding RelativeSource="{RelativeSource Self}" Path="ActualHeight" />
+          <Binding RelativeSource="{RelativeSource Self}" Path="(wpf:ListBoxItemAssist.CornerRadius)" />
+        </MultiBinding>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="MaterialDesignRoundedListBox" TargetType="ListBox" BasedOn="{StaticResource MaterialDesign3.RoundedListSurface}">
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignRoundedListBoxItem}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignSegmentedListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignRoundedListBoxItem}">
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Surface}" />
+    <Setter Property="Margin" Value="0,1" />
+    <Setter Property="wpf:ListBoxItemAssist.CornerRadius" Value="4" />
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="wpf:ListBoxItemAssist.CornerRadius" Value="12" />
+      </Trigger>
+      <Trigger Property="keyboard:KeyboardFocusAssist.IsVisible" Value="True">
+        <Setter Property="wpf:ListBoxItemAssist.CornerRadius" Value="16" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="wpf:ListBoxItemAssist.ShowSelection" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="wpf:ListBoxItemAssist.CornerRadius" Value="16" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignSegmentedListBox" TargetType="ListBox" BasedOn="{StaticResource MaterialDesign3.RoundedListSurface}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignSegmentedListBoxItem}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignNavigationListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignRoundedListBoxItem}">
+    <Setter Property="wpf:ListBoxItemAssist.CornerRadius" Value="28" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Margin" Value="4,2" />
+  </Style>
+
+  <Style x:Key="MaterialDesignNavigationPrimaryListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignNavigationListBoxItem}">
+    <Setter Property="wpf:ListBoxItemAssist.SelectedFocusedBackground" Value="{DynamicResource MaterialDesign.Brush.Primary.Container}" />
+    <Setter Property="wpf:ListBoxItemAssist.SelectedUnfocusedBackground" Value="{DynamicResource MaterialDesign.Brush.Primary.Container}" />
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="wpf:ListBoxItemAssist.ShowSelection" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignNavigationSecondaryListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignNavigationListBoxItem}" />
+
+  <Style x:Key="MaterialDesignNavigationListBox" TargetType="ListBox" BasedOn="{StaticResource MaterialDesign3.RoundedListSurface}">
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignNavigationListBoxItem}" />
+  </Style>
+  <Style x:Key="MaterialDesignNavigationPrimaryListBox" TargetType="ListBox" BasedOn="{StaticResource MaterialDesign3.RoundedListSurface}">
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignNavigationPrimaryListBoxItem}" />
+  </Style>
+  <Style x:Key="MaterialDesignNavigationSecondaryListBox" TargetType="ListBox" BasedOn="{StaticResource MaterialDesign3.RoundedListSurface}">
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignNavigationSecondaryListBoxItem}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignCardsListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+    <Setter Property="Margin" Value="4,4,4,8" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <wpf:Card x:Name="Card" Padding="{TemplateBinding Padding}"
+                    Content="{TemplateBinding Content}" ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                    Foreground="{TemplateBinding Foreground}" />
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Card" Property="wpf:ElevationAssist.Elevation" Value="{StaticResource MaterialDesign3.Elevation.Level2}" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsSelected" Value="True" />
+                <Condition Property="wpf:ListBoxItemAssist.ShowSelection" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Card" Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+            </MultiTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MaterialDesignCardsListBox" TargetType="ListBox" BasedOn="{StaticResource MaterialDesignListBox}">
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignCardsListBoxItem}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignGridViewItem" TargetType="ListViewItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListViewItem">
+          <Border Background="{TemplateBinding Background}" BorderThickness="0,0,0,1"
+                  BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}"
+                  Padding="{Binding RelativeSource={RelativeSource Self}, Path=(wpf:ListViewAssist.ListViewItemPadding)}">
+            <GridViewRowPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Background" Value="{Binding Path=(wpf:ListBoxItemAssist.HoverBackground), RelativeSource={RelativeSource Self}}" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="MaterialDesignListView" TargetType="ListView" BasedOn="{StaticResource MaterialDesign3.ListViewBase}">
+    <Style.Resources>
+      <SolidColorBrush x:Key="MaterialDesign.Brush.ListView.Separator" Color="{DynamicResource MaterialDesign3.Color.OutlineVariant}" />
+      <converters:ListViewGridViewConverter x:Key="ItemStyle" DefaultValue="{StaticResource MaterialDesignListBoxItem}"
+                                            ViewValue="{StaticResource MaterialDesignGridViewItem}" />
+    </Style.Resources>
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="ItemContainerStyle" Value="{Binding View, RelativeSource={RelativeSource Self}, Converter={StaticResource ItemStyle}}" />
+  </Style>
+</ResourceDictionary>

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:domain="clr-namespace:MaterialDesign3Demo.Domain"
+             xmlns:local="clr-namespace:MaterialDesign3Demo"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:sharedCbs="clr-namespace:MaterialDesignDemo.Shared.Examples.CheckBoxExamples;assembly=MaterialDesignDemo.Shared"
              xmlns:sharedRbs="clr-namespace:MaterialDesignDemo.Shared.Examples.RadioButtonExamples;assembly=MaterialDesignDemo.Shared"
@@ -29,14 +30,101 @@
     </Grid.RowDefinitions>
 
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="Auto" />
-      <ColumnDefinition Width="1*" />
+      <ColumnDefinition Width="3*" />
+      <ColumnDefinition Width="2*" />
     </Grid.ColumnDefinitions>
 
-    <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}" Text="Toggles" />
+    <StackPanel Grid.ColumnSpan="2">
+      <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}" Text="Toggles" />
+      <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Switches" />
+      <WrapPanel>
+        <StackPanel Margin="8,4,16,8">
+          <TextBlock Text="Standard" />
+          <StackPanel Orientation="Horizontal">
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_46">
+              <ToggleButton AutomationProperties.Name="Notifications" ToolTip="Notifications"
+                            Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+            </smtx:XamlDisplay>
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_49">
+              <ToggleButton AutomationProperties.Name="Automatic updates" ToolTip="Automatic updates"
+                            IsChecked="True"
+                            Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+            </smtx:XamlDisplay>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Margin="8,4,16,8">
+          <TextBlock Text="Without icons" />
+          <StackPanel Orientation="Horizontal">
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_switch_no_icon">
+              <ToggleButton AutomationProperties.Name="Sync" ToolTip="Sync"
+                            IsChecked="True" materialDesign:ToggleButtonAssist.OnContent="{x:Null}"
+                            Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+            </smtx:XamlDisplay>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Margin="8,4,16,8">
+          <TextBlock Text="With icons" />
+          <StackPanel Orientation="Horizontal">
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_52">
+              <ToggleButton AutomationProperties.Name="Airplane mode" ToolTip="Airplane mode"
+                            Content="{materialDesign:PackIcon Kind=AirplaneOff, Size=16}"
+                            materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Airplane, Size=16}"
+                            Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+            </smtx:XamlDisplay>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Margin="8,4,16,8">
+          <TextBlock Text="Disabled" />
+          <StackPanel Orientation="Horizontal">
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_47">
+              <ToggleButton AutomationProperties.Name="Disabled off" ToolTip="Disabled off"
+                            IsEnabled="False"
+                            Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+            </smtx:XamlDisplay>
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_switch_disabled_on">
+              <ToggleButton AutomationProperties.Name="Disabled on" ToolTip="Disabled on"
+                            IsEnabled="False" IsChecked="True"
+                            Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+            </smtx:XamlDisplay>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Margin="8,4,16,8">
+          <TextBlock Text="Color variants" />
+          <WrapPanel>
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_48">
+              <ToggleButton AutomationProperties.Name="Light" ToolTip="Light"
+                            IsChecked="True"
+                            Style="{StaticResource MaterialDesignSwitchLightToggleButton}" />
+            </smtx:XamlDisplay>
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_50">
+              <ToggleButton AutomationProperties.Name="Dark" ToolTip="Dark"
+                            IsChecked="True"
+                            Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" />
+            </smtx:XamlDisplay>
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_51">
+              <ToggleButton AutomationProperties.Name="Secondary" ToolTip="Secondary"
+                            IsChecked="True"
+                            Style="{StaticResource MaterialDesignSwitchSecondaryToggleButton}" />
+            </smtx:XamlDisplay>
+            <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_64">
+              <ToggleButton AutomationProperties.Name="Custom track" ToolTip="Custom track"
+                            IsChecked="True"
+                            materialDesign:ToggleButtonAssist.SwitchTrackOnBackground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}"
+                            materialDesign:ToggleButtonAssist.SwitchTrackOffBackground="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
+                            Background="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
+                            Foreground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}"
+                            materialDesign:RippleAssist.Feedback="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
+                            Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+            </smtx:XamlDisplay>
+          </WrapPanel>
+        </StackPanel>
+      </WrapPanel>
 
-    <StackPanel Grid.Row="1"
-                Grid.Column="0"
+      <local:ToggleButtonExamples Margin="0,24,0,0" />
+    </StackPanel>
+
+    <WrapPanel Grid.Row="1"
+                Grid.ColumnSpan="2"
                 Margin="0,24,0,0"
                 Orientation="Horizontal">
       <smtx:XamlDisplay Margin="5,5,8,8" UniqueKey="buttons_33">
@@ -85,14 +173,50 @@
                  Text="Customise On Content:" />
 
       <smtx:XamlDisplay UniqueKey="buttons_39">
-        <ToggleButton materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=EmoticonHappy}"
+        <ToggleButton AutomationProperties.Name="Happy" materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=EmoticonHappy}"
                       Content="{materialDesign:PackIcon Kind=EmoticonSad}"
                       Style="{StaticResource MaterialDesignActionToggleButton}"
                       ToolTip="MaterialDesignActionLightToggleButton" />
       </smtx:XamlDisplay>
-    </StackPanel>
 
-    <StackPanel Grid.Row="2"
+      <smtx:XamlDisplay HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        UniqueKey="buttons_56">
+        <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
+        <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesignToolToggleListBox}">
+          <ListBox.ToolTip>
+            <StackPanel>
+              <TextBlock Text="MaterialDesignToolToggleListBox" />
+              <TextBlock Text="Exclusive selection" />
+              <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
+            </StackPanel>
+          </ListBox.ToolTip>
+          <ListBoxItem AutomationProperties.Name="Align left" Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
+          <ListBoxItem AutomationProperties.Name="Center" Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
+          <ListBoxItem AutomationProperties.Name="Align right" Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
+          <ListBoxItem AutomationProperties.Name="Justify" Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
+        </ListBox>
+      </smtx:XamlDisplay>
+
+      <smtx:XamlDisplay Margin="8,0,0,0" HorizontalAlignment="Left" UniqueKey="buttons_63">
+        <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
+        <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesignToolVerticalToggleListBox}" materialDesign:ListBoxAssist.CanUserToggleSelectedItem="True">
+          <ListBox.ToolTip>
+            <StackPanel>
+              <TextBlock Text="MaterialDesignToolToggleListBox" />
+              <TextBlock Text="Exclusive selection (allows un-toggling selected item)" />
+              <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
+            </StackPanel>
+          </ListBox.ToolTip>
+          <ListBoxItem AutomationProperties.Name="Align left" Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
+          <ListBoxItem AutomationProperties.Name="Center" Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
+          <ListBoxItem AutomationProperties.Name="Align right" Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
+          <ListBoxItem AutomationProperties.Name="Justify" Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
+        </ListBox>
+      </smtx:XamlDisplay>
+    </WrapPanel>
+
+    <WrapPanel Grid.Row="2"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
                 Margin="0,24,0,0"
@@ -100,7 +224,8 @@
       <smtx:XamlDisplay Margin="5,5,8,8"
                         VerticalAlignment="Center"
                         UniqueKey="buttons_40">
-        <RadioButton Content="Radio"
+        <RadioButton Content="Required"
+                     GroupName="Validation"
                      Style="{StaticResource MaterialDesignRadioButton}"
                      Tag="True">
           <RadioButton.IsChecked>
@@ -116,13 +241,13 @@
       <smtx:XamlDisplay Margin="0,5,8,8"
                         VerticalAlignment="Center"
                         UniqueKey="buttons_41">
-        <RadioButton Content="Ga Ga" Style="{StaticResource MaterialDesignRadioButton}" />
+        <RadioButton Content="Show error" GroupName="Validation" Style="{StaticResource MaterialDesignRadioButton}" />
       </smtx:XamlDisplay>
 
       <smtx:XamlDisplay Margin="0,5,8,8"
                         VerticalAlignment="Center"
                         UniqueKey="buttons_42221">
-        <RadioButton Content="Custom RadioButton Size" materialDesign:RadioButtonAssist.RadioButtonSize="40" Style="{StaticResource MaterialDesignRadioButton}" />
+        <RadioButton Content="Custom size" materialDesign:RadioButtonAssist.RadioButtonSize="32" Style="{StaticResource MaterialDesignRadioButton}" />
       </smtx:XamlDisplay>
 
       <smtx:XamlDisplay Margin="0,5,8,8"
@@ -163,202 +288,103 @@
                   IsEnabled="False"
                   Style="{StaticResource MaterialDesignCheckBox}" />
       </smtx:XamlDisplay>
-    </StackPanel>
+    </WrapPanel>
 
-    <StackPanel Grid.Row="3"
-                Grid.Column="0"
-                Margin="5,8,0,8"
-                Orientation="Horizontal">
-      <smtx:XamlDisplay UniqueKey="buttons_65">
-        <RadioButton Content="Light"
-                     IsChecked="True"
-                     Style="{StaticResource MaterialDesignLightRadioButton}" />
-      </smtx:XamlDisplay>
+    <WrapPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="5,8,0,8">
+      <WrapPanel MaxWidth="360">
+        <smtx:XamlDisplay UniqueKey="buttons_65">
+          <RadioButton Content="Light"
+                       IsChecked="True"
+                       Style="{StaticResource MaterialDesignLightRadioButton}" />
+        </smtx:XamlDisplay>
 
-      <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_66">
-        <RadioButton Content="Dark"
-                     IsChecked="True"
-                     Style="{StaticResource MaterialDesignDarkRadioButton}" />
-      </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_66">
+          <RadioButton Content="Dark"
+                       IsChecked="True"
+                       Style="{StaticResource MaterialDesignDarkRadioButton}" />
+        </smtx:XamlDisplay>
 
-      <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_67">
-        <RadioButton Content="Secondary"
-                     IsChecked="True"
-                     Style="{StaticResource MaterialDesignSecondaryRadioButton}" />
-      </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_67">
+          <RadioButton Content="Secondary"
+                       IsChecked="True"
+                       Style="{StaticResource MaterialDesignSecondaryRadioButton}" />
+        </smtx:XamlDisplay>
 
-      <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_68">
-        <CheckBox Content="Light"
-                  IsChecked="True"
-                  Style="{StaticResource MaterialDesignLightCheckBox}" />
-      </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_68">
+          <CheckBox Content="Light"
+                    IsChecked="True"
+                    Style="{StaticResource MaterialDesignLightCheckBox}" />
+        </smtx:XamlDisplay>
 
-      <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_69">
-        <CheckBox Content="Dark"
-                  IsChecked="True"
-                  Style="{StaticResource MaterialDesignDarkCheckBox}" />
-      </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_69">
+          <CheckBox Content="Dark"
+                    IsChecked="True"
+                    Style="{StaticResource MaterialDesignDarkCheckBox}" />
+        </smtx:XamlDisplay>
 
-      <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_70">
-        <CheckBox Content="Secondary"
-                  IsChecked="True"
-                  Style="{StaticResource MaterialDesignSecondaryCheckBox}" />
-      </smtx:XamlDisplay>
-    </StackPanel>
+        <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="buttons_70">
+          <CheckBox Content="Secondary"
+                    IsChecked="True"
+                    Style="{StaticResource MaterialDesignSecondaryCheckBox}" />
+        </smtx:XamlDisplay>
+      </WrapPanel>
 
-    <sharedRbs:ContentPlacementExample Grid.Row="3" Grid.Column="1" />
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <sharedRbs:ContentPlacementExample MinWidth="650" />
+      </ScrollViewer>
+    </WrapPanel>
 
-    <StackPanel Grid.Row="4"
-                Grid.Column="0"
-                Margin="0,24,0,0"
-                Orientation="Horizontal">
-      <smtx:XamlDisplay Margin="5,0,0,0"
-                        VerticalAlignment="Center"
-                        UniqueKey="buttons_46">
-        <ToggleButton Style="{StaticResource MaterialDesignSwitchToggleButton}" ToolTip="Default ToggleButton Style" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        UniqueKey="buttons_47">
-        <ToggleButton IsEnabled="False" Style="{StaticResource MaterialDesignSwitchToggleButton}" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        UniqueKey="buttons_48">
-        <ToggleButton IsChecked="True"
-                      Style="{StaticResource MaterialDesignSwitchLightToggleButton}"
-                      ToolTip="MaterialDesignSwitchLightToggleButton" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        UniqueKey="buttons_49">
-        <ToggleButton IsChecked="True"
-                      Style="{StaticResource MaterialDesignSwitchToggleButton}"
-                      ToolTip="MaterialDesignSwitchToggleButton" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        UniqueKey="buttons_50">
-        <ToggleButton IsChecked="True"
-                      Style="{StaticResource MaterialDesignSwitchDarkToggleButton}"
-                      ToolTip="MaterialDesignSwitchDarkToggleButton" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        UniqueKey="buttons_51">
-        <ToggleButton IsChecked="True"
-                      Style="{StaticResource MaterialDesignSwitchSecondaryToggleButton}"
-                      ToolTip="MaterialDesignSwitchSecondaryToggleButton" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        UniqueKey="buttons_52">
-        <ToggleButton Style="{StaticResource MaterialDesignSwitchToggleButton}" ToolTip="MaterialDesignSwitchToggleButton with Content and ToggleButtonAssist.OnContent">
-          <materialDesign:PackIcon Kind="Pin" RenderTransformOrigin=".5,.5">
-            <materialDesign:PackIcon.RenderTransform>
-              <RotateTransform Angle="45" />
-            </materialDesign:PackIcon.RenderTransform>
-          </materialDesign:PackIcon>
-
-          <materialDesign:ToggleButtonAssist.OnContent>
-            <materialDesign:PackIcon Kind="Pin" />
-          </materialDesign:ToggleButtonAssist.OnContent>
-        </ToggleButton>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        UniqueKey="buttons_64">
-        <ToggleButton Style="{StaticResource MaterialDesignSwitchToggleButton}" ToolTip="MaterialDesignSwitchToggleButton with Custom Track Background">
-          <materialDesign:ToggleButtonAssist.SwitchTrackOnBackground>
-            <SolidColorBrush Color="Green" />
-          </materialDesign:ToggleButtonAssist.SwitchTrackOnBackground>
-
-          <materialDesign:ToggleButtonAssist.SwitchTrackOffBackground>
-            <SolidColorBrush Color="Red" />
-          </materialDesign:ToggleButtonAssist.SwitchTrackOffBackground>
-        </ToggleButton>
-      </smtx:XamlDisplay>
-    </StackPanel>
-
-    <StackPanel Grid.Row="5"
-                Grid.Column="0"
-                Margin="0,24,0,0"
-                Orientation="Horizontal">
-      <smtx:XamlDisplay UniqueKey="toggle_buttons_43">
-        <ListBox SelectedIndex="0" Style="{StaticResource SegmentedListBox}"
-                 VerticalAlignment="Center">
-          <ListBoxItem>Male</ListBoxItem>
-          <ListBoxItem>Female</ListBoxItem>
-          <ListBoxItem>Diverse</ListBoxItem>
-        </ListBox>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay UniqueKey="toggle_buttons_44">
-        <ListBox SelectedIndex="0" Style="{StaticResource SegmentedListBox}"
-                 VerticalAlignment="Center">
-          <ListBoxItem>
-            <StackPanel Orientation="Horizontal">
-              <materialDesign:PackIcon VerticalAlignment="Center" Kind="ListBox" />
-              <TextBlock Text="List" />
-            </StackPanel>
-          </ListBoxItem>
-          <ListBoxItem>
-            <StackPanel Orientation="Horizontal">
-              <materialDesign:PackIcon VerticalAlignment="Center" Kind="FileTree" />
-              <TextBlock Text="Tree" />
-            </StackPanel>
-          </ListBoxItem>
-        </ListBox>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay UniqueKey="toggle_buttons_45">
-        <ListBox materialDesign:ListBoxItemAssist.CornerRadius="16"
-                 BorderBrush="{DynamicResource MaterialDesign.Brush.Foreground}"
-                 BorderThickness="1"
-                 FontSize="20"
+    <WrapPanel Grid.Row="5"
+               Grid.ColumnSpan="2"
+               Margin="0,24,0,0"
+               IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource AncestorType=Window}}">
+      <smtx:XamlDisplay Margin="8,4" UniqueKey="toggle_buttons_43">
+        <ListBox AutomationProperties.Name="Disabled calendar view"
+                 IsEnabled="False"
                  SelectedIndex="0"
                  Style="{StaticResource SegmentedListBox}">
-          <ListBox.ItemContainerStyle>
-            <Style TargetType="ListBoxItem" BasedOn="{StaticResource SegmentedListBoxItem}">
-              <Setter Property="materialDesign:ListBoxItemAssist.SelectedFocusedBackground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
-              <Setter Property="materialDesign:ListBoxItemAssist.SelectedUnfocusedBackground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
-            </Style>
-          </ListBox.ItemContainerStyle>
-          <ListBoxItem>Monthly</ListBoxItem>
+          <ListBoxItem Content="Day" />
+          <ListBoxItem Content="Week" />
+          <ListBoxItem Content="Month" />
+        </ListBox>
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Margin="8,4" UniqueKey="toggle_buttons_44">
+        <ListBox AutomationProperties.Name="Layout"
+                 SelectedIndex="0"
+                 Style="{StaticResource SegmentedListBox}">
           <ListBoxItem>
             <StackPanel Orientation="Horizontal">
-              <TextBlock VerticalAlignment="Center" Text="Yearly" />
-              <materialDesign:Chip Background="Red"
-                                   Content="-20%"
-                                   FontSize="18"
-                                   IconBackground="Red"
-                                   IconForeground="{DynamicResource MaterialDesign.Brush.Foreground}"
-                                   IsHitTestVisible="False">
-                <materialDesign:Chip.Icon>
-                  <materialDesign:PackIcon Kind="Tag" />
-                </materialDesign:Chip.Icon>
-              </materialDesign:Chip>
+              <materialDesign:PackIcon Width="18" Height="18" VerticalAlignment="Center" Kind="ListBox" />
+              <TextBlock Margin="8,0,0,0" Text="List" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal">
+              <materialDesign:PackIcon Width="18" Height="18" VerticalAlignment="Center" Kind="FileTree" />
+              <TextBlock Margin="8,0,0,0" Text="Tree" />
             </StackPanel>
           </ListBoxItem>
         </ListBox>
       </smtx:XamlDisplay>
-    </StackPanel>
+      <smtx:XamlDisplay Margin="8,4" UniqueKey="toggle_buttons_45">
+        <ListBox materialDesign:ListBoxItemAssist.CornerRadius="12"
+                 AutomationProperties.Name="Billing period"
+                 SelectedIndex="0"
+                 Style="{StaticResource SegmentedListBox}">
+          <ListBoxItem Content="Monthly" />
+          <ListBoxItem Content="Yearly" />
+        </ListBox>
+      </smtx:XamlDisplay>
+    </WrapPanel>
 
-    <StackPanel Grid.Row="6"
-                Grid.Column="0"
+    <WrapPanel Grid.Row="6"
+                Grid.ColumnSpan="2"
                 Margin="0,24,0,0"
                 Orientation="Horizontal">
       <smtx:XamlDisplay Margin="5,0,0,0"
                         VerticalAlignment="Center"
                         UniqueKey="buttons_53">
-        <ToggleButton Style="{StaticResource MaterialDesignFlatToggleButton}" ToolTip="MaterialDesignFlatToggleButton">
+        <ToggleButton AutomationProperties.Name="Attachment" Style="{StaticResource MaterialDesignFlatToggleButton}" ToolTip="MaterialDesignFlatToggleButton">
           <materialDesign:PackIcon Width="21"
                                    Height="21"
                                    Kind="Paperclip" />
@@ -368,7 +394,7 @@
       <smtx:XamlDisplay Margin="8,0,0,0"
                         VerticalAlignment="Center"
                         UniqueKey="buttons_54">
-        <ToggleButton Content="{materialDesign:PackIcon Kind=Heart,
+        <ToggleButton AutomationProperties.Name="Favorite" Content="{materialDesign:PackIcon Kind=Heart,
                                                         Size=21}"
                       IsChecked="True"
                       Style="{StaticResource MaterialDesignFlatPrimaryToggleButton}"
@@ -378,57 +404,16 @@
       <smtx:XamlDisplay Margin="8,0,0,0"
                         VerticalAlignment="Center"
                         UniqueKey="buttons_55">
-        <ToggleButton Content="{materialDesign:PackIcon Kind=Heart,
+        <ToggleButton AutomationProperties.Name="Favorite" Content="{materialDesign:PackIcon Kind=Heart,
                                                         Size=21}"
                       IsEnabled="False"
                       Style="{StaticResource MaterialDesignFlatPrimaryToggleButton}"
                       ToolTip="MaterialDesignFlatPrimaryToggleButton" />
       </smtx:XamlDisplay>
-    </StackPanel>
-
-    <StackPanel Grid.Row="1"
-                Grid.Column="1"
-                Margin="25,24,0,0"
-                Orientation="Horizontal">
-      <smtx:XamlDisplay HorizontalAlignment="Left"
-                        VerticalAlignment="Top"
-                        UniqueKey="buttons_56">
-        <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
-        <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesignToolToggleListBox}">
-          <ListBox.ToolTip>
-            <StackPanel>
-              <TextBlock Text="MaterialDesignToolToggleListBox" />
-              <TextBlock Text="Exclusive selection" />
-              <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
-            </StackPanel>
-          </ListBox.ToolTip>
-          <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
-          <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
-          <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
-          <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
-        </ListBox>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay HorizontalAlignment="Left" UniqueKey="buttons_63">
-        <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
-        <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesignToolVerticalToggleListBox}" materialDesign:ListBoxAssist.CanUserToggleSelectedItem="True">
-          <ListBox.ToolTip>
-            <StackPanel>
-              <TextBlock Text="MaterialDesignToolToggleListBox" />
-              <TextBlock Text="Exclusive selection (allows un-toggling selected item)" />
-              <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
-            </StackPanel>
-          </ListBox.ToolTip>
-          <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
-          <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
-          <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
-          <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
-        </ListBox>
-      </smtx:XamlDisplay>
-    </StackPanel>
+    </WrapPanel>
 
     <smtx:XamlDisplay Grid.Row="4"
-                      Grid.Column="1"
+                      Grid.ColumnSpan="2"
                       Margin="0,24,0,0"
                       HorizontalAlignment="Left"
                       UniqueKey="buttons_57">
@@ -440,58 +425,48 @@
             <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
           </StackPanel>
         </ListBox.ToolTip>
-        <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatBold}" />
-        <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatItalic}" />
-        <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatUnderline}" />
+        <ListBoxItem AutomationProperties.Name="Bold" Content="{materialDesign:PackIcon Kind=FormatBold}" />
+        <ListBoxItem AutomationProperties.Name="Italic" Content="{materialDesign:PackIcon Kind=FormatItalic}" />
+        <ListBoxItem AutomationProperties.Name="Underline" Content="{materialDesign:PackIcon Kind=FormatUnderline}" />
       </ListBox>
     </smtx:XamlDisplay>
-
 
     <Border Grid.Row="6"
             Grid.Column="0"
             Grid.ColumnSpan="2"
             Margin="0,24,0,0"
-            BorderBrush="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}"
+            BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}"
             BorderThickness="0,1,0,0" />
 
     <TextBlock Grid.Row="7"
                Grid.Column="0"
                Margin="0,24"
-               Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+               Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
                Text="Checkboxes" />
 
-    <smtx:XamlDisplay Grid.Row="8"
-                      Grid.Column="0"
-                      HorizontalAlignment="Left"
-                      UniqueKey="checkboxes_1">
-      <StackPanel Margin="8,0">
-        <CheckBox Content="Checked" IsChecked="True" />
+    <WrapPanel Grid.Row="8" Grid.ColumnSpan="2">
+      <smtx:XamlDisplay HorizontalAlignment="Left" UniqueKey="checkboxes_1">
+        <StackPanel Margin="8,0">
+          <CheckBox Content="Checked" IsChecked="True" />
 
-        <CheckBox Content="Unchecked" IsChecked="False" />
+          <CheckBox Content="Unchecked" IsChecked="False" />
 
-        <CheckBox Content="Indeterminate" IsChecked="{x:Null}" />
+          <CheckBox Content="Indeterminate" IsChecked="{x:Null}" IsThreeState="True" />
 
-        <CheckBox Content="Disabled Checked"
-                  IsChecked="True"
-                  IsEnabled="False" />
-        <CheckBox Content="Disabled Checked"
-                  IsChecked="True"
-                  IsEnabled="False" />
+          <CheckBox Content="Disabled Checked"
+                    IsChecked="True"
+                    IsEnabled="False" />
 
-        <CheckBox Content="Disabled Unchecked"
-                  IsChecked="False"
-                  IsEnabled="False" />
+          <CheckBox Content="Disabled Unchecked"
+                    IsChecked="False"
+                    IsEnabled="False" />
 
-        <CheckBox Content="Disabled Indeterminate"
-                  IsChecked="{x:Null}"
-                  IsEnabled="False" />
-      </StackPanel>
-    </smtx:XamlDisplay>
+          <CheckBox Content="Disabled Indeterminate"
+                    IsChecked="{x:Null}"
+                    IsEnabled="False" />
+        </StackPanel>
+      </smtx:XamlDisplay>
 
-    <StackPanel Grid.Row="8"
-                Grid.Column="1"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top">
       <smtx:XamlDisplay UniqueKey="checkboxes_2">
         <StackPanel Margin="8,0">
           <CheckBox materialDesign:CheckBoxAssist.CheckBoxSize="30"
@@ -502,23 +477,25 @@
                   IsChecked="True" />
         </StackPanel>
       </smtx:XamlDisplay>
-      <sharedCbs:ContentPlacementExample />
-    </StackPanel>
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <sharedCbs:ContentPlacementExample MinWidth="650" />
+      </ScrollViewer>
+    </WrapPanel>
 
     <TextBlock Grid.Row="10"
                Grid.Column="0"
                Margin="0,24"
-               Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+               Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
                Text="Tabs" />
 
     <Border Grid.Row="9"
             Grid.Column="0"
             Grid.ColumnSpan="2"
             Margin="0,24,0,0"
-            BorderBrush="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}"
+            BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}"
             BorderThickness="0,1,0,0" />
 
-    <StackPanel Grid.Row="11">
+    <StackPanel Grid.Row="11" Grid.ColumnSpan="2">
       <WrapPanel Orientation="Horizontal">
         <StackPanel>
           <smtx:XamlDisplay HorizontalAlignment="Left" UniqueKey="buttons_60">
@@ -568,19 +545,19 @@
           <smtx:XamlDisplay HorizontalAlignment="Left" UniqueKey="buttons_71">
             <StackPanel Margin="4" Orientation="Horizontal">
               <RadioButton Margin="4"
-                           BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                           BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                            Content="FIRST"
                            IsChecked="True"
                            Style="{StaticResource MaterialDesignTabRadioButtonTop}" />
 
               <RadioButton Margin="4"
-                           BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                           BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                            Content="SECOND"
                            IsChecked="False"
                            Style="{StaticResource MaterialDesignTabRadioButtonTop}" />
 
               <RadioButton Margin="4"
-                           BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                           BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                            Content="THIRD"
                            IsChecked="False"
                            IsEnabled="False"
@@ -592,19 +569,19 @@
             <materialDesign:ColorZone Mode="SecondaryMid">
               <StackPanel Margin="2" Orientation="Horizontal">
                 <RadioButton Margin="4"
-                             BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                             BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                              Content="FIRST"
                              IsChecked="True"
                              Style="{StaticResource MaterialDesignTabRadioButtonTop}" />
 
                 <RadioButton Margin="4"
-                             BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                             BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                              Content="SECOND"
                              IsChecked="False"
                              Style="{StaticResource MaterialDesignTabRadioButtonTop}" />
 
                 <RadioButton Margin="4"
-                             BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                             BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                              Content="THIRD"
                              IsChecked="False"
                              IsEnabled="False"

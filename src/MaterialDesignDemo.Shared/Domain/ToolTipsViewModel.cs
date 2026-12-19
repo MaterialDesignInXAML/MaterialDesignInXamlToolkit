@@ -11,8 +11,17 @@ namespace MaterialDesignDemo.Shared.Domain;
 
 public partial class ToolTipsViewModel : ObservableObject
 {
-    public ToolTipsViewModel()
+    private readonly Elevation _defaultElevation;
+    private readonly int _defaultCornerRadius;
+    private readonly int _defaultVerticalOffset;
+
+    public ToolTipsViewModel() : this(Elevation.Dp6, 8, 0) { }
+
+    public ToolTipsViewModel(Elevation elevation, int cornerRadius, int verticalOffset)
     {
+        _defaultElevation = elevation;
+        _defaultCornerRadius = cornerRadius;
+        _defaultVerticalOffset = verticalOffset;
         ResetToDefaults();
     }
 
@@ -20,10 +29,10 @@ public partial class ToolTipsViewModel : ObservableObject
     private void ResetToDefaults()
     {
         IsPopupOpen = false;
-        SelectedElevation = Elevation.Dp6;
-        PopupUniformCornerRadius = 8;
+        SelectedElevation = _defaultElevation;
+        PopupUniformCornerRadius = _defaultCornerRadius;
         PopupHorizontalOffset = 0;
-        PopupVerticalOffset = 0;
+        PopupVerticalOffset = _defaultVerticalOffset;
         SelectedPopupBoxPlacementMode = PopupBoxPlacementMode.TopAndAlignCentres;
         SelectedPopupAnimation = PopupAnimation.Fade;
         SelectedPopupBoxPopupMode = PopupBoxPopupMode.Click;

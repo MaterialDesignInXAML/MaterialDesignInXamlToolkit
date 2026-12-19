@@ -8,29 +8,28 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
   <materialDesign:ColorZone HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            Mode="Dark">
+                            VerticalAlignment="Stretch">
     <Grid Margin="64">
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}" TextWrapping="Wrap">You can combine some transition effects too.  Did you see how this page slid in from the bottom and left?</TextBlock>
+      <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}" TextWrapping="Wrap">You can combine some transition effects too.  Did you see how this page slid in from the bottom and left?</TextBlock>
       <TextBlock Grid.Row="1"
-                 Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                 Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
                  TextWrapping="Wrap">
         Next we will look at some granular transitions on individual elements.
       </TextBlock>
       <StackPanel Grid.Row="2" Orientation="Horizontal">
-        <Button Margin="16"
+        <Button AutomationProperties.Name="Previous slide" Margin="16"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Center"
                 Command="{x:Static materialDesign:Transitioner.MovePreviousCommand}"
                 Style="{StaticResource MaterialDesignFloatingActionMiniButton}">
           <materialDesign:PackIcon Kind="StepBackward" />
         </Button>
-        <Button Margin="16"
+        <Button AutomationProperties.Name="Next slide" Margin="16"
                 VerticalAlignment="Top"
                 Command="{x:Static materialDesign:Transitioner.MoveNextCommand}"
                 Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}">
