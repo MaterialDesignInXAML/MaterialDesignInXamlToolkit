@@ -313,4 +313,47 @@ public class NumericUpDownTests : TestBase
             return ((BoundNumericUpDownViewModel)numericUpDown.DataContext).Value;
         }
     }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_OnIntegerType_IsIgnored()
+    {
+        var numericUpDown = await LoadXaml<NumericUpDown>("""
+        <materialDesign:NumericUpDown DecimalPlaces="2" Value="12" />
+        """);
+        var textBox = await numericUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await Assert.That(await textBox.GetText()).IsEqualTo("12");
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_OnLongUpDown_IsIgnored()
+    {
+        var longUpDown = await LoadXaml<LongUpDown>("""
+        <materialDesign:LongUpDown DecimalPlaces="2" Value="12" />
+        """);
+        var textBox = await longUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await Assert.That(await textBox.GetText()).IsEqualTo("12");
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_OnIntegerType_TypingOverPartOfTextChangesValue()
+    {
+        var numericUpDown = await LoadXaml<NumericUpDown>("""
+        <materialDesign:NumericUpDown DecimalPlaces="2" Value="12" />
+        """);
+        var textBox = await numericUpDown.GetElement<TextBox>("PART_TextBox");
+
+        // Select only the first two characters (the "12" in "12.00" before the fix) and type over them.
+        await textBox.MoveKeyboardFocus();
+        await textBox.SendKeyboardInput($"{Key.Home}{ModifierKeys.Shift}{Key.Right}{Key.Right}{ModifierKeys.None}34");
+
+        await Wait.For(async () =>
+        {
+            await Assert.That(await numericUpDown.GetValue()).IsEqualTo(34);
+        });
+    }
 }

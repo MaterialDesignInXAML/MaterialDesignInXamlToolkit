@@ -189,6 +189,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     /// Gets or sets the number of decimal places shown in the text area, padding with trailing zeros as needed.
     /// This only affects how the value is displayed; <see cref="Value"/> is never rounded.
     /// When <see langword="null"/> (the default), the value is shown without fixed formatting.
+    /// Ignored for integer types such as <see cref="NumericUpDown"/> and <see cref="LongUpDown"/>.
     /// </summary>
     public int? DecimalPlaces
     {
@@ -224,8 +225,13 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
         }
     }
 
+    // Integer types can't parse a fractional part back from the text ("12.00"), so DecimalPlaces only applies to
+    // types that can hold one.
+    private static readonly bool SupportsDecimalPlaces =
+        typeof(T) == typeof(decimal) || typeof(T) == typeof(double) || typeof(T) == typeof(float);
+
     private string? FormatValue(T value)
-        => DecimalPlaces is int decimalPlaces && value is IFormattable formattable
+        => SupportsDecimalPlaces && DecimalPlaces is int decimalPlaces && value is IFormattable formattable
             ? formattable.ToString($"F{decimalPlaces}", CultureInfo.CurrentCulture)
             : Convert.ToString(value, CultureInfo.CurrentCulture);
 
