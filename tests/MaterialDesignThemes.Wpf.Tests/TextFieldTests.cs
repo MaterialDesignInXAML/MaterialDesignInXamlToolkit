@@ -12,6 +12,34 @@ namespace MaterialDesignThemes.Wpf.Tests;
 public class TextFieldTests
 {
     [Test]
+    public async Task ReplacingLoadedRevealPasswordTemplatePreservesPassword()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var field = new PasswordBox { Style = (Style)styles["MaterialDesignOutlinedRevealPasswordBox"] };
+        var window = new Window { Content = field, ShowActivated = false, ShowInTaskbar = false, Opacity = 0 };
+        window.Resources.MergedDictionaries.Add(styles);
+        window.Resources.SetTheme(Theme.Create(BaseTheme.Light, Colors.Indigo, Colors.Lime));
+        try
+        {
+            window.Show();
+            field.Password = "sample";
+            PasswordBoxAssist.SetIsPasswordRevealed(field, true);
+            window.UpdateLayout();
+            var editor = (TextBox)field.Template.FindName("RevealPasswordTextBox", field);
+            await Assert.That(editor.IsVisible).IsTrue();
+
+            field.Style = (Style)styles["MaterialDesignOutlinedPasswordBox"];
+            window.UpdateLayout();
+            await Assert.That(editor.IsVisible).IsFalse();
+            await Assert.That(field.Password).IsEqualTo("sample");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [Test]
     public async Task FloatingLabelCutsOnlyTheTopStrokeAndRestoresItWhenCleared()
     {
         var label = new Grid
