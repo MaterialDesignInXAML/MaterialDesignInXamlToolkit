@@ -2,7 +2,7 @@
 
 [Draft #4149](https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/pull/4149) is a working reference for design review. **Please do not merge the prototype as a unit.** The immediate request is feedback on package boundaries, the theming API and resource keys. Individual changes can then be reviewed against `master`.
 
-This review compares upstream `8f56f89b` with prototype `ec016453`. The [demo and theme guide](MaterialDesign3.md) describes what runs today. The proposals below have not been approved.
+The original API and key inventories compare upstream `8f56f89b` with prototype `ec016453`. The runtime checks below cover `158049db`. The [demo and theme guide](MaterialDesign3.md) describes what runs today. The proposals below have not been approved.
 
 ## Decisions for maintainers
 
@@ -10,7 +10,7 @@ This review compares upstream `8f56f89b` with prototype `ec016453`. The [demo an
 | --- | --- | --- |
 | Should an MD2 application have to restore the color utility? | All consumers of MaterialDesignThemes get it. | Prefer an optional MD3 package if keeping the MD2 dependency graph stable is a requirement. Decide this before merging the theme API. |
 | Who owns scheme configuration? | Theme objects expose a mutable options object and three MaterialColorUtilities enum types. | Start with the smallest accepted seed, mode and contrast contract. Keep engine-specific types in the optional package if it is split out. |
-| How should MD3 be selected? | The defaults dictionary selects styles, but the common palette path computes both sets of colors. | Require an explicit MD3 provider or theme entry point for generation. Preserve local dictionaries, runtime theme changes and dialog overrides. |
+| How should MD3 be selected? | Defaults select styles. A theme created before its defaults can now generate roles on first lookup. | Require an explicit MD3 provider or theme entry point for generation. Preserve local dictionaries, runtime theme changes and dialog overrides. |
 | Which names are supported? | New files use `MaterialDesign3.*.xaml`. Keys include both versioned and shared names. | Use `MaterialDesign3.` for new MD3-only keys. Retain existing consumer keys as aliases where approved. Agree on implicit styles and alias policy before adding controls. |
 | Which types belong in the public API? | Seven additional exported types, including four in namespaces named Internal. | Keep implementation helpers internal wherever WPF permits. Request separate approval for a control, attached property or template part that applications would depend on. |
 
@@ -19,7 +19,8 @@ This review compares upstream `8f56f89b` with prototype `ec016453`. The [demo an
 The prototype adds a project reference from [MaterialDesignThemes.Wpf](../src/MaterialDesignThemes.Wpf/MaterialDesignThemes.Wpf.csproj) to the repository's MaterialColorUtilities project. The NuGet package ID is **MaterialDesignColorUtilities**. Inspection of the locally packed MaterialDesignThemes test version `5.9.123` found a dependency on `MaterialDesignColorUtilities 3.4.123` in each dependency group, including .NET Framework 4.6.2, .NET 8 Windows and .NET 10 Windows. These are local test versions. Nothing was published.
 
 - **Restore and deployment.** MD2 applications would receive an additional package and assembly. Existing private feeds and offline deployment pipelines would need to include it. Choosing MD2 XAML does not change NuGet restore.
-- **Runtime.** [ApplyPalette](../src/MaterialDesignThemes.Wpf/ResourceDictionaryExtensions.cs) resolves options and calls `ApplyMaterialDesign3Colors` even when `Theme.MaterialDesign3` is null. This allocates schemes and publishes keys for MD2 callers too. MD3 batching in [PaletteHelper](../src/MaterialDesignThemes.Wpf/PaletteHelper.cs) is conditional. Batching alone does not isolate generation.
+- **Runtime.** [ApplyScheme](../src/MaterialDesignThemes.Wpf/ResourceDictionaryExtensions.cs) generates colors for explicit MD3 options, recognized MD3 defaults or a previously activated palette. Otherwise a deferred dictionary registers keys so a later MD3 lookup can generate the current scheme. A key being present does not imply that its value has been generated. Looking up a deferred role, including through enumeration of values, can activate the generator.
+- **Switching themes.** [PaletteHelper](../src/MaterialDesignThemes.Wpf/PaletteHelper.cs) batches built-in palette updates. [#4151](https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/pull/4151) isolates the change against upstream without MD3 dependencies. Use the upstream implementation if it lands.
 - **Public contract.** `MaterialDesign3Options` exposes `Variant`, `SpecVersion` and `Platform` from the utility assembly. Hiding the dependency with `PrivateAssets` would leave public type references and executable code requiring the assembly.
 - **Build and release.** [BuildNugets.ps1](../build/BuildNugets.ps1) and [UpdateNugets.ps1](../build/UpdateNugets.ps1) change the package workflow. The prototype assigns versions per project and packs the utility alongside the existing packages. Review release ordering and dependency versions independently of control styling.
 
@@ -27,7 +28,22 @@ The prototype adds a project reference from [MaterialDesignThemes.Wpf](../src/Ma
 
 **Option B — optional MD3 integration** Keep toolkit-owned theme contracts in core, put the generator and utility-facing configuration in a companion package, and register it explicitly for MD3. Decide whether dictionaries remain in core or move with the integration. Moving them would change pack URIs and require a compatibility plan. Test designer loading and resource lookup across assemblies before choosing this route.
 
-Prefer B if the additional dependency is unacceptable. If A is preferred, measure startup and repeated theme switches in a minimal MD2 application before accepting the runtime cost. No packaging change is implied by this RFC.
+**First decision requested** — Should a plain MD2 restore keep its existing dependency graph? If yes, I recommend B. If the extra dependency is acceptable, A avoids introducing a second installation step.
+
+### Option B feasibility check
+
+A local experiment packaged a small adapter against unmodified upstream `MaterialDesignThemes` and the repository’s `MaterialDesignColorUtilities`. A consumer referenced only the adapter. Its local resource dictionary took an initialized theme dictionary, generated Primary and OnPrimary, subscribed to the existing theme manager and unsubscribed on disposal. It required no new core API.
+
+- On .NET Framework 4.6.2, .NET 8 and .NET 10, a button followed light, dark and seed changes. The roles stayed local and stopped updating after disposal. The existing MD2 defaults pack URI resolved. The upstream MD2-only consumer omitted the utility assembly.
+- For a first implementation, keep existing dictionaries and pack URIs in core. Put generator options, enum references and generation in the companion. Require explicit registration per MD3 scope. Document what an application should do if it loads MD3 styles without a provider. Move the prototype’s generator-facing members out of core before shipping this model.
+- The experiment used two roles and code-based registration. It did not validate a full MD3 dictionary set, XAML designer loading, scoped dialogs, subscription lifetime across resource replacement or notification ordering for other theme listeners. Those remain acceptance checks.
+- Publish the utility and compatible core before the companion. Validate version constraints in the pack and dependency-update scripts, then test both install paths using isolated offline feeds. No package has been published.
+
+### Prototype measurements
+
+Local Windows checks at `158049db` compared a .NET 10 Release MD2 app with upstream `8f56f89b`. Median time per switch fell from 6.03 ms to 0.93 ms. Calling-thread allocations fell from 1,824,819 to 64,231 bytes. Median initialization was about 552 ms for both. The test used an offscreen window with four controls, ten warm-up switches and 100 timed switches per process, alternating build order over ten measured pairs. It measured synchronous layout and excluded rendering completion. Results are specific to that window.
+
+Across all three targets, the MD2-only probe switched themes without loading the utility assembly or realizing the palette. Both mixed-theme directions passed using local packages. These runtime results leave the integrated package dependency unchanged.
 
 ## Public API inventory
 
@@ -58,7 +74,7 @@ Of 53 changed MD3 theme dictionaries, 45 are additions and eight modify existing
 
 For example, `MaterialDesign3.NavigationRailListBox` and `MaterialDesign3.SmallTopAppBar` are versioned. `MaterialDesignFilledButton` and `MaterialDesignAssistChip` are not. For each extraction, compare keys with both upstream defaults dictionaries. Preserve existing lookup paths, test implicit and explicit style resolution, and avoid silently renaming keys that applications already use.
 
-The MD2 defaults file is unchanged. The following shared paths still warrant MD2 regression testing.
+The MD2 defaults now use the local foreground for implicit TextBox, RichTextBox, PasswordBox, ComboBox, CheckBox and RadioButton styles inside an MD3 window. Local control values still take precedence. Standalone MD2 windows retain inherited foregrounds. Explicit keyed styles are outside this change. The following shared paths still warrant MD2 regression testing.
 
 | Shared area | Change and compatibility checks |
 | --- | --- |
