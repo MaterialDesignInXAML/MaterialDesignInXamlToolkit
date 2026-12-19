@@ -8,9 +8,30 @@ public sealed class MaterialDesign3Options
 {
     /// <summary>Defaults to the theme's unadjusted primary color.</summary>
     public Color? SeedColor { get; set; }
-    public Variant Variant { get; set; } = Variant.TonalSpot;
-    public SpecVersion SpecVersion { get; set; } = DynamicScheme.DEFAULT_SPEC_VERSION;
-    public Platform Platform { get; set; } = DynamicScheme.DEFAULT_PLATFORM;
+
+    // Keep generator value types off the layout of options referenced by MD2 themes.
+    // The CLR can then load the generator only when MD3 options are instantiated.
+    private sealed record SchemeSettings(Variant Variant, SpecVersion SpecVersion, Platform Platform);
+    private SchemeSettings _settings = new(Variant.TonalSpot, DynamicScheme.DEFAULT_SPEC_VERSION, DynamicScheme.DEFAULT_PLATFORM);
+
+    public Variant Variant
+    {
+        get => _settings.Variant;
+        set => _settings = _settings with { Variant = value };
+    }
+
+    public SpecVersion SpecVersion
+    {
+        get => _settings.SpecVersion;
+        set => _settings = _settings with { SpecVersion = value };
+    }
+
+    public Platform Platform
+    {
+        get => _settings.Platform;
+        set => _settings = _settings with { Platform = value };
+    }
+
     public Color? Primary { get; set; }
     public Color? Secondary { get; set; }
     public Color? Tertiary { get; set; }

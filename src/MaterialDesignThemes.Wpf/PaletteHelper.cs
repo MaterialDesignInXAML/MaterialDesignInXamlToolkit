@@ -16,8 +16,12 @@ public class PaletteHelper
             throw new InvalidOperationException($"Cannot set theme outside of a WPF application. Use {nameof(ResourceDictionaryExtensions)}.{nameof(ResourceDictionaryExtensions.SetTheme)} on the appropriate resource dictionary instead.");
 
         ResourceDictionary resources = GetResourceDictionary();
+        // Batch only built-in palettes by default. Preserve explicit overrides and
+        // avoid reinitializing application resources or custom dictionaries.
         bool batch = resources is IMaterialDesignThemeDictionary &&
-                     Application.Current.TryFindResource("MaterialDesign3.BatchThemeUpdates") is true;
+                     (Application.Current.TryFindResource("MaterialDesign3.BatchThemeUpdates") is bool configured
+                         ? configured
+                         : resources.GetType() == typeof(BundledTheme) || resources.GetType() == typeof(CustomColorTheme));
         resources.SetTheme(theme, batch);
         RecreateThemeDictionaries();
     }

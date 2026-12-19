@@ -76,11 +76,41 @@ public static partial class ResourceDictionaryExtensions
         SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark", secondaryDark);
         SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark.Foreground", theme.SecondaryDark.ForegroundColor ?? secondaryDark.ContrastingForegroundColor());
 
-        var options = (theme.MaterialDesign3 ?? new MaterialDesign3Options()).Resolve(theme.PrimaryMid.Color);
-        resourceDictionary["MaterialDesign3.Color.Seed"] = options.SeedColor!.Value;
-        resourceDictionary["MaterialDesign3.Options"] = options;
-        ApplyMaterialDesign3Colors(resourceDictionary, options, theme.GetBaseTheme());
+        ApplyScheme(resourceDictionary, theme);
         ApplyThemeColors(resourceDictionary, theme);
+    }
+
+    private static void ApplyScheme(ResourceDictionary resources, Theme theme)
+    {
+        // A theme can be constructed before its sibling defaults are loaded. Looking at
+        // Application.Current here would also miss MD3 islands inside an MD2 application.
+        var pending = resources.MergedDictionaries.OfType<DeferredPalette>().FirstOrDefault();
+        if (theme.MaterialDesign3 is null && pending?.IsRealized != true &&
+            !resources.Contains("MaterialDesign3.BatchThemeUpdates") &&
+            (pending != null || !resources.Contains("MaterialDesign3.Options")))
+        {
+            bool attach = pending is null;
+            pending ??= new DeferredPalette();
+            pending.Seed = theme.PrimaryMid.Color;
+            pending.Mode = theme.GetBaseTheme();
+            if (attach) resources.MergedDictionaries.Insert(0, pending);
+            return;
+        }
+
+        var options = (theme.MaterialDesign3 ?? new MaterialDesign3Options()).Resolve(theme.PrimaryMid.Color);
+        if (pending != null)
+        {
+            // Promote the palette once so WPF sends normal resource change notifications.
+            resources.MergedDictionaries.Remove(pending);
+        }
+        SetScheme(resources, options, theme.GetBaseTheme());
+    }
+
+    private static void SetScheme(ResourceDictionary resources, MaterialDesign3Options options, BaseTheme mode)
+    {
+        resources["MaterialDesign3.Color.Seed"] = options.SeedColor!.Value;
+        resources["MaterialDesign3.Options"] = options;
+        ApplyMaterialDesign3Colors(resources, options, mode);
     }
 
     private static partial void ApplyThemeColors(ResourceDictionary resourceDictionary, Theme theme);
