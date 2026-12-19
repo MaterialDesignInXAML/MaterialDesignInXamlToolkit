@@ -11,10 +11,41 @@ public static partial class ResourceDictionaryExtensions
     private const string ThemeManagerKey = nameof(MaterialDesignThemes) + "." + nameof(ThemeManagerKey);
 
     public static void SetTheme(this ResourceDictionary resourceDictionary, Theme theme)
+        => resourceDictionary.SetTheme(theme, batch: false);
+
+    // Only batch fully initialized toolkit dictionaries selected by PaletteHelper.
+    // Direct SetTheme calls can occur during XAML initialization.
+    internal static void SetApplicationTheme(this ResourceDictionary resources, Theme theme)
+        => resources.SetTheme(theme, resources.GetType() == typeof(BundledTheme) || resources.GetType() == typeof(CustomColorTheme));
+
+    private static void SetTheme(this ResourceDictionary resourceDictionary, Theme theme, bool batch)
     {
         if (resourceDictionary is null) throw new ArgumentNullException(nameof(resourceDictionary));
         if (theme is null) throw new ArgumentNullException(nameof(theme));
 
+        // Invalidate dynamic resources once after replacing all the brushes.
+        if (batch) resourceDictionary.BeginInit();
+        try
+        {
+            ApplyPalette(resourceDictionary, theme);
+        }
+        finally
+        {
+            if (batch) resourceDictionary.EndInit();
+        }
+
+        if (resourceDictionary.GetThemeManager() is not ThemeManager themeManager)
+        {
+            resourceDictionary[ThemeManagerKey] = themeManager = new ThemeManager(resourceDictionary);
+        }
+        Theme oldTheme = resourceDictionary.GetTheme();
+        resourceDictionary[CurrentThemeKey] = theme;
+
+        themeManager.OnThemeChange(oldTheme, theme);
+    }
+
+    private static void ApplyPalette(ResourceDictionary resourceDictionary, Theme theme)
+    {
         Color primaryLight = theme.PrimaryLight.Color;
         Color primaryMid = theme.PrimaryMid.Color;
         Color primaryDark = theme.PrimaryDark.Color;
@@ -50,16 +81,8 @@ public static partial class ResourceDictionaryExtensions
         SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark.Foreground", theme.SecondaryDark.ForegroundColor ?? secondaryDark.ContrastingForegroundColor());
 
         ApplyThemeColors(resourceDictionary, theme);
-
-        if (resourceDictionary.GetThemeManager() is not ThemeManager themeManager)
-        {
-            resourceDictionary[ThemeManagerKey] = themeManager = new ThemeManager(resourceDictionary);
-        }
-        Theme oldTheme = resourceDictionary.GetTheme();
-        resourceDictionary[CurrentThemeKey] = theme;
-
-        themeManager.OnThemeChange(oldTheme, theme);
     }
+
     private static partial void ApplyThemeColors(ResourceDictionary resourceDictionary, Theme theme);
 
     public static void SetObsoleteBrushes(this ResourceDictionary resourceDictionary, Theme theme)
