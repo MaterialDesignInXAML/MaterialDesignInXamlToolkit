@@ -240,7 +240,9 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     private static void OnIsHexadecimalChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var upDownBase = ToUpDownBase(d);
-        if (upDownBase._textBoxField is { } textBox)
+        if (SupportsHexadecimal
+            && (e.Property != HexDigitsProperty || upDownBase.UseHexadecimal)
+            && upDownBase._textBoxField is { } textBox)
         {
             textBox.Text = upDownBase.FormatValue(upDownBase.Value);
         }
