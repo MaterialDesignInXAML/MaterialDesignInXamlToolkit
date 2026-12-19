@@ -1,0 +1,143 @@
+using System.Windows.Data;
+using System.Windows.Media;
+using MaterialColorUtilities;
+
+namespace MaterialDesignThemes.Wpf.Tests;
+
+[TestExecutor<STAThreadExecutor>]
+public class TextFieldTests
+{
+    [Test]
+    public async Task FieldsFollowThemeAndValidationChanges()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var panel = new StackPanel();
+        panel.Resources.MergedDictionaries.Add(styles);
+        var filled = new TextBox { Style = (Style)styles["MaterialDesignFilledTextBox"] };
+        var outlined = new TextBox { Style = (Style)styles["MaterialDesignOutlinedTextBox"] };
+        panel.Children.Add(filled);
+        panel.Children.Add(outlined);
+        var binding = outlined.SetBinding(TextBox.TextProperty, new Binding(nameof(TextBox.Text)) { Source = filled });
+        var colors = new MaterialDynamicColors();
+        var seed = Hct.FromInt(ColorUtils.ArgbFromColor(Colors.Indigo));
+
+        foreach (var mode in new[] { BaseTheme.Light, BaseTheme.Dark })
+        {
+            panel.Resources.SetTheme(Theme.Create(mode, Colors.Indigo, Colors.Lime));
+            var scheme = new SchemeTonalSpot(seed, mode == BaseTheme.Dark, 0);
+            panel.Measure(new Size(500, 500));
+            panel.Arrange(new Rect(panel.DesiredSize));
+            await Assert.That(filled.ActualHeight).IsEqualTo(56d);
+            await Assert.That(((SolidColorBrush)filled.Background).Color).IsEqualTo(colors.SurfaceContainerHighest.GetColor(scheme));
+            await Assert.That(((SolidColorBrush)filled.Foreground).Color).IsEqualTo(colors.OnSurface.GetColor(scheme));
+            await Assert.That(((SolidColorBrush)filled.BorderBrush).Color).IsEqualTo(colors.OnSurfaceVariant.GetColor(scheme));
+            await Assert.That(((SolidColorBrush)outlined.CaretBrush).Color).IsEqualTo(colors.Primary.GetColor(scheme));
+            var border = (Border)outlined.Template.FindName("OuterBorder", outlined);
+            var helper = (TextBlock)outlined.Template.FindName("HelperTextTextBlock", outlined);
+            var hint = (SmartHint)outlined.Template.FindName("Hint", outlined);
+            Validation.MarkInvalid(binding, new ValidationError(new ExceptionValidationRule(), binding, "Required", null));
+            await Assert.That(((SolidColorBrush)border.BorderBrush).Color).IsEqualTo(colors.Error.GetColor(scheme));
+            await Assert.That(((SolidColorBrush)hint.Foreground).Color).IsEqualTo(colors.Error.GetColor(scheme));
+            await Assert.That(TextFieldAssist.GetHasTrailingIcon(outlined)).IsTrue();
+            await Assert.That(helper.Visibility).IsEqualTo(Visibility.Collapsed);
+            Validation.ClearInvalid(binding);
+            await Assert.That(helper.Visibility).IsEqualTo(Visibility.Visible);
+            await Assert.That(TextFieldAssist.GetHasTrailingIcon(outlined)).IsFalse();
+            await Assert.That(((SolidColorBrush)border.BorderBrush).Color).IsEqualTo(colors.Outline.GetColor(scheme));
+            outlined.IsEnabled = false;
+            var disabled = colors.OnSurface.GetColor(scheme);
+            disabled.A = 31;
+            await Assert.That(((SolidColorBrush)border.BorderBrush).Color).IsEqualTo(disabled);
+            outlined.IsEnabled = true;
+        }
+    }
+
+    [Test]
+    public async Task ComboBoxHintTracksTheVisibleSelectionOrEditor()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var combo = new ComboBox { Style = (Style)styles["MaterialDesignFilledComboBox"] };
+        combo.Resources.MergedDictionaries.Add(styles);
+        combo.Resources.SetTheme(Theme.Create(BaseTheme.Light, Colors.Indigo, Colors.Lime));
+        HintAssist.SetHint(combo, "Category");
+        combo.Items.Add(new TextBlock { Text = "Selected", Height = 32 });
+        combo.SelectedIndex = 0;
+
+        foreach (bool editable in new[] { false, true, false })
+        {
+            combo.IsEditable = editable;
+            combo.Measure(new Size(240, 100));
+            combo.Arrange(new Rect(combo.DesiredSize));
+            var hint = (SmartHint)combo.Template.FindName("Hint", combo);
+            var target = hint.FloatingTarget!;
+            await Assert.That(target.Visibility).IsEqualTo(Visibility.Visible);
+            await Assert.That(target.Name).IsEqualTo(editable ? "PART_EditableTextBox" : "contentPresenter");
+            await Assert.That(combo.ActualHeight).IsGreaterThanOrEqualTo(56d);
+        }
+    }
+
+    [Test]
+    public async Task NestedEditorsCenterValuesAndReserveSpaceForHints()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var numeric = new NumericUpDown { Style = (Style)styles["MaterialDesignFilledNumericUpDown"] };
+        var date = new DatePicker { Style = (Style)styles["MaterialDesignFilledDatePicker"] };
+        var time = new TimePicker { Style = (Style)styles["MaterialDesignFilledTimePicker"] };
+        await Assert.That(numeric.Padding.Top).IsEqualTo(numeric.Padding.Bottom);
+        foreach (Control field in new Control[] { numeric, date, time })
+        {
+            HintAssist.SetHint(field, "Value");
+            await Assert.That(TextFieldAssist.GetTextBoxViewVerticalAlignment(field)).IsEqualTo(VerticalAlignment.Center);
+            await Assert.That(field.Padding.Top).IsGreaterThan(field.Padding.Bottom);
+        }
+    }
+
+    [Test]
+    public async Task ValidationReplacesSupportingTextAndRestoresItWhenCleared()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var panel = new StackPanel();
+        panel.Resources.MergedDictionaries.Add(styles);
+        panel.Resources.SetTheme(Theme.Create(BaseTheme.Dark, Colors.Indigo, Colors.Lime));
+        foreach (var field in new Control[]
+        {
+            new ComboBox { Style = (Style)styles["MaterialDesignFilledComboBox"] },
+            new AutoSuggestBox { Style = (Style)styles["MaterialDesignOutlinedAutoSuggestBox"], MaxLength = 30 }
+        })
+        {
+            panel.Children.Add(field);
+            HintAssist.SetHelperText(field, "Choose a destination");
+            var binding = field.SetBinding(Control.TagProperty, new Binding(nameof(Panel.Width)) { Source = panel });
+            panel.Measure(new Size(300, 300));
+            panel.Arrange(new Rect(panel.DesiredSize));
+            var helper = (TextBlock)field.Template.FindName("HelperTextTextBlock", field);
+            var hint = (SmartHint)field.Template.FindName("Hint", field);
+            await Assert.That(helper.FontSize).IsEqualTo(12d);
+            await Assert.That(helper.LineHeight).IsEqualTo(16d);
+            await Assert.That(helper.LineStackingStrategy).IsEqualTo(LineStackingStrategy.BlockLineHeight);
+            await Assert.That(ValidationAssist.GetFontSize(field)).IsEqualTo(12d);
+            Validation.MarkInvalid(binding, new ValidationError(new ExceptionValidationRule(), binding, "Required", null));
+            await Assert.That(helper.Visibility).IsEqualTo(Visibility.Collapsed);
+            await Assert.That(((SolidColorBrush)hint.Foreground).Color).IsEqualTo(((SolidColorBrush)panel.FindResource("MaterialDesign3.Brush.Error")).Color);
+            Validation.ClearInvalid(binding);
+            await Assert.That(helper.Visibility).IsEqualTo(Visibility.Visible);
+        }
+    }
+
+    [Test]
+    public async Task MaterialDesign2KeepsItsFieldStyles()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign2.Defaults.xaml");
+        var filled = new TextBox { Style = (Style)styles["MaterialDesignFilledTextBox"] };
+        var outlined = new PasswordBox { Style = (Style)styles["MaterialDesignOutlinedPasswordBox"] };
+        await Assert.That(filled.Padding).IsEqualTo(Constants.FilledTextBoxDefaultPadding);
+        await Assert.That(outlined.Padding).IsEqualTo(Constants.OutlinedTextBoxDefaultPadding);
+        await Assert.That(ValidationAssist.GetFontSize(filled)).IsEqualTo(10d);
+        HintAssist.SetHelperText(filled, "Helper");
+        filled.Measure(new Size(300, 100));
+        var helper = (TextBlock)filled.Template.FindName("HelperTextTextBlock", filled);
+        await Assert.That(helper.LineStackingStrategy).IsEqualTo(LineStackingStrategy.MaxHeight);
+        ValidationAssist.SetHasError(filled, true);
+        await Assert.That(TextFieldAssist.GetHasTrailingIcon(filled)).IsFalse();
+    }
+}

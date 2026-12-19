@@ -6,7 +6,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              d:DesignHeight="300"
              d:DesignWidth="300"
-             Background="{DynamicResource MaterialDesign.Brush.Background}"
+             Background="{DynamicResource MaterialDesign3.Brush.Surface}"
              mc:Ignorable="d">
 
   <Grid Width="418" HorizontalAlignment="Center">
@@ -23,7 +23,7 @@
           <materialDesign:PackIcon Width="32"
                                    Height="32"
                                    Kind="Account" />
-          <TextBlock Margin="16,0,0,0" Style="{StaticResource MaterialDesignHeadline5TextBlock}">Contacts</TextBlock>
+          <TextBlock Margin="16,0,0,0" Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}">Contacts</TextBlock>
         </StackPanel>
       </materialDesign:ColorZone>
     </materialDesign:TransitioningContent>
@@ -131,14 +131,14 @@
     <StackPanel Grid.Row="2"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal">
-      <Button Margin="16"
+      <Button AutomationProperties.Name="Previous slide" Margin="16"
               HorizontalAlignment="Left"
               VerticalAlignment="Center"
               Command="{x:Static materialDesign:Transitioner.MovePreviousCommand}"
               Style="{StaticResource MaterialDesignFloatingActionMiniButton}">
         <materialDesign:PackIcon Kind="StepBackward" />
       </Button>
-      <Button Margin="16"
+      <Button AutomationProperties.Name="Next slide" Margin="16"
               VerticalAlignment="Top"
               Command="{x:Static materialDesign:Transitioner.MoveNextCommand}"
               Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}">

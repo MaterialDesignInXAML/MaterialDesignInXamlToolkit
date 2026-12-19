@@ -1,0 +1,58 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <Style x:Key="MaterialDesignThumb" TargetType="Thumb">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Thumb">
+          <Border x:Name="PART_Border" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+            <Border Width="32" Height="4" CornerRadius="2" Background="{TemplateBinding Foreground}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+      </Trigger>
+      <Trigger Property="IsDragging" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.38" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignGridColumnHeaderGripper" TargetType="Thumb" BasedOn="{StaticResource MaterialDesignThumb}">
+    <Setter Property="Cursor" Value="SizeWE" />
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Thumb">
+          <Border x:Name="PART_Border" Background="{TemplateBinding Background}">
+            <Border x:Name="Line" Width="1" Height="24" CornerRadius="1" Background="{TemplateBinding Foreground}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsDragging" Value="True">
+              <Setter TargetName="Line" Property="Width" Value="3" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MaterialDesignGridViewColumnHeaderGripper" TargetType="Thumb" BasedOn="{StaticResource MaterialDesignGridColumnHeaderGripper}" />
+  <Style x:Key="MaterialDesignGridRowHeaderGripper" TargetType="Thumb" BasedOn="{StaticResource MaterialDesignGridColumnHeaderGripper}">
+    <Setter Property="Cursor" Value="SizeNS" />
+    <Setter Property="LayoutTransform">
+      <Setter.Value>
+        <RotateTransform Angle="90" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

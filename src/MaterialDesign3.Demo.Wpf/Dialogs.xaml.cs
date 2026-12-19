@@ -13,6 +13,29 @@ public partial class Dialogs
         InitializeComponent();
     }
 
+    private bool _muted;
+
+    private void ConfirmationHost_OnDialogClosed(object sender, DialogClosedEventArgs args)
+    {
+        if (args.Parameter is not "Confirm") return;
+        _muted = !_muted;
+        ConfirmationResult.Text = _muted ? "Notifications muted" : "Notifications on";
+        ConfirmationTitle.Text = _muted ? "Unmute notifications?" : "Mute notifications?";
+        ConfirmButton.Content = _muted ? "Unmute" : "Mute";
+    }
+
+    private void RenameHost_OnDialogOpened(object sender, DialogOpenedEventArgs args)
+    {
+        FolderNameInput.Text = FolderName.Text;
+        FolderNameInput.SelectAll();
+    }
+
+    private void RenameHost_OnDialogClosed(object sender, DialogClosedEventArgs args)
+    {
+        if (args.Parameter is "Save" && !string.IsNullOrWhiteSpace(FolderNameInput.Text))
+            FolderName.Text = FolderNameInput.Text.Trim();
+    }
+
     private void Sample1_DialogHost_OnDialogClosing(object sender, DialogClosingEventArgs eventArgs)
     {
         Debug.WriteLine($"SAMPLE 1: Closing dialog with parameter: {eventArgs.Parameter ?? string.Empty}");

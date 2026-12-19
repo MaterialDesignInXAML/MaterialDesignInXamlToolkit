@@ -81,6 +81,8 @@ public partial class Theme
         return theme;
     }
 
+    public MaterialDesign3Options? MaterialDesign3 { get; set; }
+
     public ColorAdjustment? ColorAdjustment { get; set; }
 
     public ColorPair SecondaryLight { get; set; }

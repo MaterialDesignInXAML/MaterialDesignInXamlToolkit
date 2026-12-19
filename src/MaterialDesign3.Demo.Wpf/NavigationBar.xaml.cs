@@ -46,12 +46,6 @@ public partial class NavigationBar : UserControl
                 SelectedIcon = PackIconKind.Folder,
                 UnselectedIcon = PackIconKind.FolderOutline,
             },
-            new SampleItem
-            {
-                Title = "Library",
-                SelectedIcon = PackIconKind.Bookshelf,
-                UnselectedIcon = PackIconKind.Bookshelf,
-            },
         };
     }
 }

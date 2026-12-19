@@ -12,367 +12,79 @@
   <UserControl.Resources>
     <Style x:Key="ChipsHeadline"
            TargetType="TextBlock"
-           BasedOn="{StaticResource MaterialDesignHeadline5TextBlock}">
-      <Setter Property="Margin" Value="0,16,0,16" />
+           BasedOn="{StaticResource MaterialDesignTitleLargeTextBlock}">
+      <Setter Property="Margin" Value="0,20,0,4" />
     </Style>
   </UserControl.Resources>
 
-  <Grid VerticalAlignment="Top">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-    </Grid.RowDefinitions>
-
-    <TextBlock Margin="0,0,0,16"
-               Style="{StaticResource ChipsHeadline}"
-               Text="Action Chips" />
-
-    <StackPanel Grid.Row="1">
-      <WrapPanel smtx:XamlDisplay.Ignore="This" Orientation="Horizontal">
-        <smtx:XamlDisplay Margin="0,0,6,4" UniqueKey="chips_1">
-          <materialDesign:Chip Content="James Willock">
-            <materialDesign:Chip.Icon>
-              <Image Source="Resources/ProfilePic.jpg" />
-            </materialDesign:Chip.Icon>
-          </materialDesign:Chip>
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_2">
-          <materialDesign:Chip Content="Example Chip" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_3">
-          <materialDesign:Chip Content="ANZ Bank" Icon="A" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_4">
-          <materialDesign:Chip Content="ZNA Inc" Icon="Z" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_5">
-          <materialDesign:Chip Content="Twitter"
-                               IconBackground="{DynamicResource MaterialDesign.Brush.Primary.Dark}"
-                               IconForeground="{DynamicResource MaterialDesign.Brush.Primary.Dark.Foreground}">
-            <materialDesign:Chip.Icon>
-              <materialDesign:PackIcon Kind="Twitter" />
-            </materialDesign:Chip.Icon>
-          </materialDesign:Chip>
-        </smtx:XamlDisplay>
-      </WrapPanel>
-
-      <WrapPanel smtx:XamlDisplay.Ignore="This" Orientation="Horizontal">
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_6">
-          <materialDesign:Chip Click="ButtonsDemoChip_OnClick"
-                               Content="James Willock"
-                               DeleteClick="ButtonsDemoChip_OnDeleteClick"
-                               DeleteToolTip="Your friendly neighbor delete button"
-                               IsDeletable="True"
-                               ToolTip="Just a tool tip">
-            <materialDesign:Chip.Icon>
-              <Image Source="Resources/ProfilePic.jpg" />
-            </materialDesign:Chip.Icon>
-          </materialDesign:Chip>
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_7">
-          <materialDesign:Chip Content="Example Chip"
-                               IsDeletable="True"
-                               ToolTip="This is an example chip" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_8">
-          <materialDesign:Chip Content="ANZ Bank"
-                               Icon="A"
-                               IsDeletable="True" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_9">
-          <materialDesign:Chip Content="ZNA Inc"
-                               Icon="Z"
-                               IconBackground="{DynamicResource MaterialDesign.Brush.Primary.Light}"
-                               IconForeground="{DynamicResource MaterialDesign.Brush.Primary.Light.Foreground}"
-                               IsDeletable="True" />
-        </smtx:XamlDisplay>
-      </WrapPanel>
-
-      <WrapPanel smtx:XamlDisplay.Ignore="This" Orientation="Horizontal">
-        <smtx:XamlDisplay Margin="0,0,6,4" UniqueKey="chips_34">
-          <materialDesign:Chip Content="James Willock" Style="{StaticResource MaterialDesignOutlineChip}">
-            <materialDesign:Chip.Icon>
-              <Image Source="Resources/ProfilePic.jpg" />
-            </materialDesign:Chip.Icon>
-          </materialDesign:Chip>
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_35">
-          <materialDesign:Chip Content="Example Chip" Style="{StaticResource MaterialDesignOutlineChip}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_36">
-          <materialDesign:Chip Content="ANZ Bank"
-                               Icon="A"
-                               Style="{StaticResource MaterialDesignOutlineChip}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_37">
-          <materialDesign:Chip Content="ZNA Inc"
-                               Icon="Z"
-                               Style="{StaticResource MaterialDesignOutlineChip}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_38">
-          <materialDesign:Chip Content="Twitter"
-                               IconBackground="{DynamicResource MaterialDesign.Brush.Primary.Dark}"
-                               IconForeground="{DynamicResource MaterialDesign.Brush.Primary.Dark.Foreground}"
-                               Style="{StaticResource MaterialDesignOutlineChip}">
-            <materialDesign:Chip.Icon>
-              <materialDesign:PackIcon Kind="Twitter" />
-            </materialDesign:Chip.Icon>
-          </materialDesign:Chip>
-        </smtx:XamlDisplay>
-      </WrapPanel>
-    </StackPanel>
-
-    <StackPanel Grid.Row="2">
-      <Rectangle Height="1"
-                 Margin="0,24,0,0"
-                 Fill="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}" />
-      <TextBlock Style="{StaticResource ChipsHeadline}" Text="Filter Chips" />
-    </StackPanel>
-
-    <StackPanel Grid.Row="3">
-      <WrapPanel smtx:XamlDisplay.Ignore="This" Orientation="Horizontal">
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_10">
-          <CheckBox Content="CheckBox"
-                    IsChecked="True"
-                    Style="{StaticResource MaterialDesignFilterChipCheckBox}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_11">
-          <CheckBox Content="Primary"
-                    IsChecked="True"
-                    Style="{StaticResource MaterialDesignFilterChipPrimaryCheckBox}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_12">
-          <CheckBox IsChecked="True" Style="{StaticResource MaterialDesignFilterChipSecondaryCheckBox}">Secondary</CheckBox>
-        </smtx:XamlDisplay>
-      </WrapPanel>
-
-      <WrapPanel smtx:XamlDisplay.Ignore="This" Orientation="Horizontal">
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_13">
-          <CheckBox Content="Outline"
-                    IsChecked="True"
-                    Style="{StaticResource MaterialDesignFilterChipOutlineCheckBox}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_14">
-          <CheckBox Content="Primary Outline"
-                    IsChecked="True"
-                    Style="{StaticResource MaterialDesignFilterChipPrimaryOutlineCheckBox}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_15">
-          <CheckBox Content="Secondary Outline"
-                    IsChecked="True"
-                    Style="{StaticResource MaterialDesignFilterChipSecondaryOutlineCheckBox}" />
-        </smtx:XamlDisplay>
-      </WrapPanel>
-
+  <StackPanel>
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Chips" />
+    <TextBlock Style="{StaticResource ChipsHeadline}" Text="Assist chips" />
+    <smtx:XamlDisplay UniqueKey="chips_md3_Assist">
       <WrapPanel>
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="4" UniqueKey="chips_16">
-            <ListBox Style="{StaticResource MaterialDesignFilterChipListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="4" UniqueKey="chips_17">
-            <ListBox Style="{StaticResource MaterialDesignFilterChipPrimaryListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="4" UniqueKey="chips_18">
-            <ListBox Style="{StaticResource MaterialDesignFilterChipSecondaryListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
+        <materialDesign:Chip Content="Add to calendar" Icon="{materialDesign:PackIcon Kind=CalendarPlus}"
+            Click="Assist_OnClick" Style="{StaticResource MaterialDesignAssistChip}" />
+        <materialDesign:Chip Content="Get directions" Icon="{materialDesign:PackIcon Kind=MapMarkerOutline}"
+            Click="Assist_OnClick" Style="{StaticResource MaterialDesignElevatedAssistChip}" />
+        <materialDesign:Chip Content="Share" Icon="{materialDesign:PackIcon Kind=ShareVariantOutline}" IsEnabled="False"
+            Style="{StaticResource MaterialDesignAssistChip}" />
       </WrapPanel>
+    </smtx:XamlDisplay>
+    <TextBlock x:Name="ActionResult" Margin="4,4,0,0" Text="Choose an action to preview it." />
 
+    <TextBlock Style="{StaticResource ChipsHeadline}" Text="Filter chips" />
+    <smtx:XamlDisplay UniqueKey="chips_md3_Filter">
       <WrapPanel>
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="4" UniqueKey="chips_19">
-            <ListBox Style="{StaticResource MaterialDesignFilterChipOutlineListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="4" UniqueKey="chips_20">
-            <ListBox Style="{StaticResource MaterialDesignFilterChipPrimaryOutlineListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="4" UniqueKey="chips_21">
-            <ListBox Style="{StaticResource MaterialDesignFilterChipSecondaryOutlineListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
+        <CheckBox Content="Open now" IsChecked="True"
+            Style="{StaticResource MaterialDesignFilterChip}" />
+        <CheckBox Content="Outdoor seating"
+            Style="{StaticResource MaterialDesignFilterChip}" />
+        <CheckBox Content="Takeout"
+            Style="{StaticResource MaterialDesignElevatedFilterChip}" />
+        <CheckBox Content="Delivery" IsEnabled="False"
+            Style="{StaticResource MaterialDesignFilterChip}" />
+        <CheckBox Content="Nearby" IsChecked="True" IsEnabled="False"
+            Style="{StaticResource MaterialDesignFilterChip}" />
       </WrapPanel>
-    </StackPanel>
+    </smtx:XamlDisplay>
+    <TextBlock Margin="4,8,0,0" Text="Single selection" />
+    <smtx:XamlDisplay UniqueKey="chips_md3_choices">
+      <ListBox Style="{StaticResource MaterialDesignChoiceChipListBox}" SelectedIndex="0">
+        <ListBoxItem Content="Any time" />
+        <ListBoxItem Content="Today" />
+        <ListBoxItem Content="Tomorrow" />
+      </ListBox>
+    </smtx:XamlDisplay>
 
-    <StackPanel Grid.Row="4">
-      <Rectangle Height="1"
-                 Margin="0,24,0,0"
-                 Fill="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}" />
-      <TextBlock Style="{StaticResource ChipsHeadline}" Text="Choice Chips" />
-    </StackPanel>
-
-    <StackPanel Grid.Row="5">
-      <WrapPanel smtx:XamlDisplay.Ignore="This" Orientation="Horizontal">
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_22">
-          <RadioButton Content="RadioButton"
-                       GroupName="GroupChoiceChip"
-                       Style="{StaticResource MaterialDesignChoiceChipRadioButton}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_23">
-          <RadioButton Content="Primary"
-                       GroupName="GroupChoiceChip"
-                       IsChecked="True"
-                       Style="{StaticResource MaterialDesignChoiceChipPrimaryRadioButton}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_24">
-          <RadioButton Content="Secondary"
-                       GroupName="GroupChoiceChip"
-                       Style="{StaticResource MaterialDesignChoiceChipSecondaryRadioButton}" />
-        </smtx:XamlDisplay>
+    <TextBlock Style="{StaticResource ChipsHeadline}" Text="Input chips" />
+    <smtx:XamlDisplay UniqueKey="chips_md3_Input">
+      <WrapPanel x:Name="Recipients">
+        <materialDesign:Chip Content="Alex" materialDesign:ChipAssist.IsAvatar="True" Icon="A"
+            Click="Input_OnClick" DeleteClick="Input_OnDeleteClick" DeleteToolTip="Remove Alex" Style="{StaticResource MaterialDesignInputChip}" />
+        <materialDesign:Chip Content="Jordan" materialDesign:ChipAssist.IsSelected="True"
+            Click="Input_OnClick" DeleteClick="Input_OnDeleteClick" DeleteToolTip="Remove Jordan" Style="{StaticResource MaterialDesignInputChip}" />
+        <materialDesign:Chip Content="Design team" Icon="{materialDesign:PackIcon Kind=AccountGroup}"
+            Click="Input_OnClick" DeleteClick="Input_OnDeleteClick" DeleteToolTip="Remove Design team" Style="{StaticResource MaterialDesignInputChip}" />
+        <materialDesign:Chip Content="Organizer" IsEnabled="False"
+            Style="{StaticResource MaterialDesignInputChip}" />
       </WrapPanel>
+    </smtx:XamlDisplay>
+    <Button x:Name="RestoreButton" HorizontalAlignment="Left" Click="Restore_OnClick" Content="Restore recipients"
+            IsEnabled="False" Style="{StaticResource MaterialDesignTextButton}" />
 
-      <WrapPanel smtx:XamlDisplay.Ignore="This" Orientation="Horizontal">
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_25">
-          <RadioButton Content="Outline"
-                       GroupName="GroupChoiceChipOutline"
-                       Style="{StaticResource MaterialDesignChoiceChipOutlineRadioButton}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_26">
-          <RadioButton Content="Primary Outline"
-                       GroupName="GroupChoiceChipOutline"
-                       IsChecked="True"
-                       Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" />
-        </smtx:XamlDisplay>
-
-        <smtx:XamlDisplay Margin="0,0,4,4" UniqueKey="chips_27">
-          <RadioButton Content="Secondary Outline"
-                       GroupName="GroupChoiceChipOutline"
-                       Style="{StaticResource MaterialDesignChoiceChipSecondaryOutlineRadioButton}" />
-        </smtx:XamlDisplay>
-      </WrapPanel>
-
+    <TextBlock Style="{StaticResource ChipsHeadline}" Text="Suggestion chips" />
+    <smtx:XamlDisplay UniqueKey="chips_md3_Suggestion">
       <WrapPanel>
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="0,0,6,4" UniqueKey="chips_28">
-            <ListBox x:Name="RadioButtonGroupChoiceChip" Style="{StaticResource MaterialDesignChoiceChipListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="0,0,6,4" UniqueKey="chips_29">
-            <ListBox x:Name="RadioButtonGroupChoiceChipPrimary" Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="0,0,6,4" UniqueKey="chips_30">
-            <ListBox x:Name="RadioButtonGroupChoiceChipSecondary" Style="{StaticResource MaterialDesignChoiceChipSecondaryListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
+        <materialDesign:Chip Content="Sounds good!"
+            Click="Suggestion_OnClick" Style="{StaticResource MaterialDesignSuggestionChip}" />
+        <materialDesign:Chip Content="What time?"
+            Click="Suggestion_OnClick" Style="{StaticResource MaterialDesignSuggestionChip}" />
+        <materialDesign:Chip Content="See you there"
+            Click="Suggestion_OnClick" Style="{StaticResource MaterialDesignElevatedSuggestionChip}" />
+        <materialDesign:Chip Content="On my way" IsEnabled="False"
+            Style="{StaticResource MaterialDesignSuggestionChip}" />
       </WrapPanel>
-
-      <WrapPanel>
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="0,0,6,4" UniqueKey="chips_31">
-            <ListBox x:Name="RadioButtonGroupChoiceChipOutline" Style="{StaticResource MaterialDesignChoiceChipOutlineListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="0,0,6,4" UniqueKey="chips_32">
-            <ListBox x:Name="RadioButtonGroupChoiceChipPrimaryOutline" Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-
-        <materialDesign:Card Margin="4">
-          <smtx:XamlDisplay Margin="0,0,6,4" UniqueKey="chips_33">
-            <ListBox x:Name="RadioButtonGroupChoiceChipSecondaryOutline" Style="{StaticResource MaterialDesignChoiceChipSecondaryOutlineListBox}">
-              <ListBoxItem Content="Mercury" />
-              <ListBoxItem Content="Venus" IsSelected="True" />
-              <ListBoxItem Content="Earth" />
-              <ListBoxItem Content="Pluto" IsEnabled="False" />
-            </ListBox>
-          </smtx:XamlDisplay>
-        </materialDesign:Card>
-      </WrapPanel>
-    </StackPanel>
-  </Grid>
+    </smtx:XamlDisplay>
+    <TextBox x:Name="Reply" Width="360" Margin="4,8,0,0" HorizontalAlignment="Left" materialDesign:HintAssist.Hint="Reply" />
+  </StackPanel>
 </UserControl>

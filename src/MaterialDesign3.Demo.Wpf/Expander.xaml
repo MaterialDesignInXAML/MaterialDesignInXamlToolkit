@@ -11,8 +11,8 @@
 
   <UserControl.Resources>
     <Style x:Key="HorizontalExpanderContentTextBlock" TargetType="{x:Type TextBlock}">
-      <Setter Property="Opacity" Value=".68" />
-      <Setter Property="Text" Value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Text" Value="Select the header or press Space while it has focus to show or hide the content." />
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
@@ -23,7 +23,7 @@
     </Style>
 
     <Style x:Key="HorizontalDividerBorder" TargetType="{x:Type Border}">
-      <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}" />
+      <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
       <Setter Property="Height" Value="1" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="UseLayoutRounding" Value="True" />
@@ -46,36 +46,33 @@
       </Grid.RowDefinitions>
 
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="800" />
+        <ColumnDefinition Width="480" />
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <smtx:XamlDisplay UniqueKey="explander_1">
         <StackPanel>
-          <Expander HorizontalAlignment="Stretch" Header="Expander Example 1a">
-            <StackPanel Margin="24,8,24,16"
+          <Expander HorizontalAlignment="Stretch" Header="Expand down" IsExpanded="True">
+            <StackPanel Margin="0"
                         Orientation="Vertical"
-                        TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-              <TextBlock Text="Your Content" />
+                        TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
               <TextBlock Style="{StaticResource HorizontalExpanderContentTextBlock}" />
             </StackPanel>
           </Expander>
 
           <Expander HorizontalAlignment="Stretch"
                     ExpandDirection="Up"
-                    Header="Expander Example 1b">
-            <StackPanel Margin="24,8,24,16"
+                    Header="Expand up">
+            <StackPanel Margin="0"
                         Orientation="Vertical"
-                        TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-              <TextBlock Text="Your Content" />
+                        TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
               <TextBlock Style="{StaticResource HorizontalExpanderContentTextBlock}" />
             </StackPanel>
           </Expander>
 
-          <Expander HorizontalAlignment="Stretch" Header="Expander Example 1c">
-            <StackPanel Margin="24,8,24,16"
+          <Expander HorizontalAlignment="Stretch" Header="Disabled" IsEnabled="False">
+            <StackPanel Margin="0"
                         Orientation="Vertical"
-                        TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-              <TextBlock Text="Your Content" />
+                        TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
               <TextBlock Style="{StaticResource HorizontalExpanderContentTextBlock}" />
             </StackPanel>
           </Expander>
@@ -83,10 +80,9 @@
           <Expander HorizontalAlignment="Stretch"
                     materialDesign:ExpanderAssist.HorizontalHeaderPadding="35,2,24,2"
                     Header="Custom Header Padding">
-            <StackPanel Margin="24,8,24,16"
+            <StackPanel Margin="0"
                         Orientation="Vertical"
-                        TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-              <TextBlock Text="Your Content" />
+                        TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
               <TextBlock Style="{StaticResource HorizontalExpanderContentTextBlock}" />
             </StackPanel>
           </Expander>
@@ -99,33 +95,30 @@
                         UniqueKey="expander_2">
         <materialDesign:Card>
           <StackPanel>
-            <Expander HorizontalAlignment="Stretch" Header="Expander Example 2a">
-              <StackPanel Margin="24,8,24,16"
+            <Expander HorizontalAlignment="Stretch" Header="Overview">
+              <StackPanel Margin="0"
                           Orientation="Vertical"
-                          TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-                <TextBlock Text="Your Content" />
+                          TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
                 <TextBlock Style="{StaticResource HorizontalExpanderContentTextBlock}" />
               </StackPanel>
             </Expander>
 
             <Border Style="{StaticResource HorizontalDividerBorder}" />
 
-            <Expander HorizontalAlignment="Stretch" Header="Expander Example 2b">
-              <StackPanel Margin="24,8,24,16"
+            <Expander HorizontalAlignment="Stretch" Header="Details">
+              <StackPanel Margin="0"
                           Orientation="Vertical"
-                          TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-                <TextBlock Text="Your Content" />
+                          TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
                 <TextBlock Style="{StaticResource HorizontalExpanderContentTextBlock}" />
               </StackPanel>
             </Expander>
 
             <Border Style="{StaticResource HorizontalDividerBorder}" />
 
-            <Expander HorizontalAlignment="Stretch" Header="Expander Example 2c">
-              <StackPanel Margin="24,8,24,16"
+            <Expander HorizontalAlignment="Stretch" Header="Advanced settings">
+              <StackPanel Margin="0"
                           Orientation="Vertical"
-                          TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-                <TextBlock Text="Your Content" />
+                          TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
                 <TextBlock Style="{StaticResource HorizontalExpanderContentTextBlock}" />
               </StackPanel>
             </Expander>
@@ -144,7 +137,7 @@
         <StackPanel Orientation="Horizontal">
           <Expander ExpandDirection="Left">
             <Expander.Header>
-              <TextBlock RenderTransformOrigin=".5,.5" Text="Expander Example 3a">
+              <TextBlock RenderTransformOrigin=".5,.5" Text="Expand left">
                 <TextBlock.LayoutTransform>
                   <RotateTransform Angle="90" />
                 </TextBlock.LayoutTransform>
@@ -153,8 +146,7 @@
 
             <StackPanel Margin="8,24,16,24"
                         Orientation="Vertical"
-                        TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-              <TextBlock Text="Your Content" />
+                        TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
               <TextBlock Style="{StaticResource VerticalExpanderContentTextBlock}" />
             </StackPanel>
           </Expander>
@@ -163,7 +155,7 @@
 
           <Expander ExpandDirection="Right">
             <Expander.Header>
-              <TextBlock RenderTransformOrigin=".5,.5" Text="Expander Example 3b">
+              <TextBlock RenderTransformOrigin=".5,.5" Text="Expand right">
                 <TextBlock.LayoutTransform>
                   <RotateTransform Angle="90" />
                 </TextBlock.LayoutTransform>
@@ -172,8 +164,7 @@
 
             <StackPanel Margin="8,24,16,24"
                         Orientation="Vertical"
-                        TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-              <TextBlock Text="Your Content" />
+                        TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
               <TextBlock Style="{StaticResource VerticalExpanderContentTextBlock}" />
             </StackPanel>
           </Expander>
@@ -182,7 +173,7 @@
 
           <Expander ExpandDirection="Right">
             <Expander.Header>
-              <TextBlock RenderTransformOrigin=".5,.5" Text="Expander Example 3c">
+              <TextBlock RenderTransformOrigin=".5,.5" Text="Expand right">
                 <TextBlock.LayoutTransform>
                   <RotateTransform Angle="90" />
                 </TextBlock.LayoutTransform>
@@ -191,8 +182,7 @@
 
             <StackPanel Margin="8,24,16,24"
                         Orientation="Vertical"
-                        TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-              <TextBlock Text="Your Content" />
+                        TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
               <TextBlock Style="{StaticResource VerticalExpanderContentTextBlock}" />
             </StackPanel>
           </Expander>
@@ -210,8 +200,7 @@
 
             <StackPanel Margin="8,24,16,24"
                         Orientation="Vertical"
-                        TextBlock.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}">
-              <TextBlock Text="Your Content" />
+                        TextBlock.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
               <TextBlock Style="{StaticResource VerticalExpanderContentTextBlock}" />
             </StackPanel>
           </Expander>

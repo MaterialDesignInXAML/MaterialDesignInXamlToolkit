@@ -1,0 +1,82 @@
+<UserControl x:Class="MaterialDesign3Demo.AccessibilityChecks"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
+  <UserControl.Resources>
+    <DataTemplate x:Key="ContrastRow">
+      <Border Background="{Binding Background}" TextElement.Foreground="{Binding Foreground}"
+              Padding="12,10" Margin="0,0,0,4" CornerRadius="8">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding Ratio}" Style="{StaticResource MaterialDesignLabelLargeTextBlock}" />
+          <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+        </DockPanel>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+  <StackPanel>
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Accessibility" />
+    <WrapPanel Margin="0,0,0,16">
+      <CheckBox x:Name="Touch" IsChecked="True" Margin="0,0,24,0" Content="48 DIP touch targets" />
+      <CheckBox x:Name="Reduce" Content="Reduce motion" />
+    </WrapPanel>
+    <StackPanel md:ButtonAssist.UseTouchTarget="{Binding IsChecked, ElementName=Touch}">
+      <StackPanel.Style>
+        <Style TargetType="StackPanel">
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding IsChecked, ElementName=Reduce}" Value="True">
+              <Setter Property="md:TransitionAssist.DisableTransitions" Value="True" />
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </StackPanel.Style>
+      <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Keyboard and pointer" />
+      <TextBlock TextWrapping="Wrap" Text="Tab through the controls. Use Space to select a filter and the arrow keys to move the slider. Click a focused control to hide its keyboard ring." />
+      <WrapPanel Margin="0,12,0,4" VerticalAlignment="Center">
+        <Button x:Name="ActionButton" Margin="4,4,12,4" Content="Toggle details" Click="ToggleDetails" />
+        <ToggleButton x:Name="Filter" Margin="4,4,12,4" VerticalAlignment="Center"
+                      Style="{StaticResource MaterialDesignFilterChip}" Content="Favorites" />
+        <Button Margin="4" Content="Unavailable" IsEnabled="False" />
+      </WrapPanel>
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="{Binding ActualHeight, ElementName=ActionButton, StringFormat='Button height  {0:0} DIP'}" />
+        <TextBlock Margin="24,0,0,0" Text="{Binding ActualHeight, ElementName=Filter, StringFormat='Chip height  {0:0} DIP'}" />
+      </StackPanel>
+      <WrapPanel Margin="0,12,0,8">
+        <ToggleButton AutomationProperties.Name="Notifications" VerticalAlignment="Center" />
+        <TextBlock Text="Notifications" VerticalAlignment="Center" Margin="12,0,24,0" />
+        <TextBlock Text="Volume" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <Slider Width="224" Value="6" AutomationProperties.Name="Volume" />
+      </WrapPanel>
+      <WrapPanel Margin="0,8,0,16">
+        <ProgressBar Width="144" Margin="0,0,20,0" VerticalAlignment="Center" IsIndeterminate="True"
+                     AutomationProperties.Name="Loading items" Style="{StaticResource MaterialDesignLinearProgressBar}" />
+        <ProgressBar Margin="0,0,20,0" IsIndeterminate="True" AutomationProperties.Name="Loading preview"
+                     Style="{StaticResource MaterialDesignCircularProgressBar}" />
+        <Button Content="Syncing" Style="{StaticResource MaterialDesignTextButton}"
+                md:ButtonProgressAssist.IsIndicatorVisible="True" md:ButtonProgressAssist.IsIndeterminate="True" />
+      </WrapPanel>
+      <Expander x:Name="Details" Header="Motion details">
+        <TextBlock TextWrapping="Wrap" Text="Reduce motion skips the expanding animation, switch movement and ripple growth, and pauses progress indicators. Selection and focus remain visible." />
+      </Expander>
+    </StackPanel>
+    <TextBlock Margin="0,20,0,8" Style="{StaticResource PageSectionTitleTextBlock}" Text="Text contrast" />
+    <TextBlock TextWrapping="Wrap" Text="Compare text and background colors against the 4.5 to 1 target for normal text. The seed changes only these previews." />
+    <ComboBox x:Name="Seed" Width="192" HorizontalAlignment="Left" Margin="0,12"
+              AutomationProperties.Name="Preview seed" SelectionChanged="ChangeSeed">
+      <ComboBoxItem Content="Indigo" Tag="{x:Static Colors.Indigo}" />
+      <ComboBoxItem Content="Teal" Tag="{x:Static Colors.Teal}" />
+      <ComboBoxItem Content="Gold" Tag="{x:Static Colors.Gold}" />
+      <ComboBoxItem Content="Crimson" Tag="{x:Static Colors.Crimson}" />
+    </ComboBox>
+    <UniformGrid Columns="2">
+      <StackPanel Margin="0,0,8,0">
+        <TextBlock Style="{StaticResource MaterialDesignTitleMediumTextBlock}" Text="Light" Margin="0,0,0,8" />
+        <ItemsControl x:Name="Light" ItemTemplate="{StaticResource ContrastRow}" />
+      </StackPanel>
+      <StackPanel Margin="8,0,0,0">
+        <TextBlock Style="{StaticResource MaterialDesignTitleMediumTextBlock}" Text="Dark" Margin="0,0,0,8" />
+        <ItemsControl x:Name="Dark" ItemTemplate="{StaticResource ContrastRow}" />
+      </StackPanel>
+    </UniformGrid>
+  </StackPanel>
+</UserControl>

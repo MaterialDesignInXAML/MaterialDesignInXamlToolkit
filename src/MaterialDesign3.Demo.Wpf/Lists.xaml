@@ -13,182 +13,332 @@
 
   <UserControl.Resources>
     <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBlock.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ToggleButton.xaml" />
-      </ResourceDictionary.MergedDictionaries>
+      <CollectionViewSource x:Key="SortableItems" Source="{Binding Items1}" />
     </ResourceDictionary>
   </UserControl.Resources>
 
-  <Grid Margin="8">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-    </Grid.RowDefinitions>
-
-    <TextBlock Style="{StaticResource MaterialDesignHeadline6TextBlock}" Text="ListBox" />
-
-    <Grid Grid.Row="1">
-      <Grid.RowDefinitions>
-        <RowDefinition />
-        <RowDefinition Height="Auto" />
-      </Grid.RowDefinitions>
-
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="1*" />
-        <ColumnDefinition Width="1*" />
-        <ColumnDefinition Width="1*" />
-        <ColumnDefinition Width="1*" />
-      </Grid.ColumnDefinitions>
-      <smtx:XamlDisplay Grid.Column="0" UniqueKey="list_1">
-        <ListBox IsEnabled="{Binding IsChecked, ElementName=EnableListBox}">
-          <TextBlock Text="Plain" />
-          <TextBlock Text="Old" />
-          <TextBlock Text="ListBox" />
-          <TextBlock Text="Full of junk" />
-        </ListBox>
-      </smtx:XamlDisplay>
-
-      <CheckBox Name="EnableListBox"
-                Grid.Row="1"
-                Grid.Column="0"
-                Content="Enabled"
-                IsChecked="True" />
-
-      <smtx:XamlDisplay Grid.Column="1" UniqueKey="list_4">
-        <Grid>
-          <ListBox materialDesign:ListBoxItemAssist.ShowSelection="False">
-            <!--
-                        Alternatively you can specify ListBoxItemAssist.ShowSelection on individual items
-                        <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
-                                <Setter Property="materialDesign:ListBoxItemAssist.ShowSelection" Value="False"/>
-                            </Style>
-                        </ListBox.ItemContainerStyle>
-            -->
-            <TextBlock Text="Listbox" />
-            <TextBlock Text="Without" />
-            <TextBlock Text="Selection" />
-            <TextBlock Text="Highlights" />
-          </ListBox>
-        </Grid>
-
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="0"
-                        Grid.Column="2"
-                        UniqueKey="list_2">
-        <!-- piece together your own items control to create some nice stuff that will make everyone think you are cool. and rightly so, because you are cool.  you might even be a hipster for all I know -->
-        <ItemsControl Margin="12,0,12,0"
-                      Grid.IsSharedSizeScope="True"
-                      ItemsSource="{Binding Items1}">
-          <ItemsControl.ItemTemplate>
-            <DataTemplate DataType="{x:Type domain:SelectableViewModel}">
-              <Border x:Name="Border" Padding="8">
-                <Grid>
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition SharedSizeGroup="Checkerz" />
-                    <ColumnDefinition />
-                  </Grid.ColumnDefinitions>
-                  <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsSelected}" />
-
-                  <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                    <TextBlock FontWeight="Bold" Text="{Binding Name}" />
-                    <TextBlock Text="{Binding Description}" />
-                  </StackPanel>
-                </Grid>
-              </Border>
-
-              <DataTemplate.Triggers>
-                <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                  <Setter TargetName="Border" Property="Background" Value="{DynamicResource MaterialDesignSelection}" />
-                </DataTrigger>
-              </DataTemplate.Triggers>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="0"
-                        Grid.Column="3"
-                        UniqueKey="list_3">
-        <!-- and here's another -->
-        <ItemsControl Grid.IsSharedSizeScope="True" ItemsSource="{Binding Items2}">
-          <ItemsControl.ItemTemplate>
-            <DataTemplate DataType="{x:Type domain:SelectableViewModel}">
-              <Border x:Name="Border"
-                      Padding="8"
-                      BorderBrush="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}"
-                      BorderThickness="0,0,0,1">
-                <Grid>
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition SharedSizeGroup="Checkerz" />
-                    <ColumnDefinition />
-                  </Grid.ColumnDefinitions>
-
-                  <ToggleButton VerticalAlignment="Center"
-                                Content="{Binding Code}"
-                                IsChecked="{Binding IsSelected}"
-                                Style="{StaticResource MaterialDesignActionLightToggleButton}" />
-                  <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                    <TextBlock FontWeight="Bold" Text="{Binding Name}" />
-                    <TextBlock Text="{Binding Description}" />
-                  </StackPanel>
-                </Grid>
-              </Border>
-
-              <DataTemplate.Triggers>
-                <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                  <Setter TargetName="Border" Property="Background" Value="{DynamicResource MaterialDesignSelection}" />
-                </DataTrigger>
-              </DataTemplate.Triggers>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </smtx:XamlDisplay>
-    </Grid>
-    <TextBlock Grid.Row="2"
-               Margin="0,32,0,0"
-               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
-               Text="ListView" />
-
-    <smtx:XamlDisplay Grid.Row="3" UniqueKey="lists_4">
-      <ListView>
-        <ListViewItem Content="Hello" />
-        <ListViewItem Content="World" />
-        <ListViewItem Content=":)" />
-      </ListView>
-    </smtx:XamlDisplay>
-    <TextBlock Grid.Row="4"
-               Margin="0,32,0,0"
-               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
-               Text="ListView.GridView" />
-
-    <smtx:XamlDisplay Grid.Row="5" UniqueKey="lists_5">
-      <ListView ItemsSource="{Binding Items1}">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Lists, badges and dividers" />
+      <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Sortable columns" />
+      <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="Select a heading to sort. Drag a column divider to resize it, or drag the handle below to adjust the list height." />
+      <ListView x:Name="SortableList" Height="222" ItemsSource="{Binding Source={StaticResource SortableItems}}"
+                AutomationProperties.Name="Sortable items">
         <ListView.View>
-          <GridView>
-            <GridViewColumn DisplayMemberBinding="{Binding Code}" Header="Code" />
-            <GridViewColumn DisplayMemberBinding="{Binding Name}" Header="Name" />
-            <GridViewColumn DisplayMemberBinding="{Binding Description}" Header="Description" />
-            <GridViewColumn Header="Options">
-              <GridViewColumn.CellTemplate>
-                <DataTemplate>
-                  <ComboBox Width="100">
-                    <ComboBoxItem Content="Test" />
-                    <ComboBoxItem Content="Test2" />
-                    <ComboBoxItem Content="Test3" />
-                  </ComboBox>
-                </DataTemplate>
-              </GridViewColumn.CellTemplate>
+          <GridView ColumnHeaderContainerStyle="{StaticResource MaterialDesignGridViewColumnHeader}">
+            <GridViewColumn Width="134" DisplayMemberBinding="{Binding Code}">
+              <GridViewColumn.Header>
+                <GridViewColumnHeader Click="SortColumn" Tag="Code" AutomationProperties.Name="Code">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Code" />
+                    <materialDesign:ListSortDirectionIndicator Margin="8,0,0,0" />
+                  </StackPanel>
+                </GridViewColumnHeader>
+              </GridViewColumn.Header>
+            </GridViewColumn>
+            <GridViewColumn Width="194" DisplayMemberBinding="{Binding Name}">
+              <GridViewColumn.Header>
+                <GridViewColumnHeader Click="SortColumn" Tag="Name" AutomationProperties.Name="Name">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Name" />
+                    <materialDesign:ListSortDirectionIndicator Margin="8,0,0,0" />
+                  </StackPanel>
+                </GridViewColumnHeader>
+              </GridViewColumn.Header>
+            </GridViewColumn>
+            <GridViewColumn Width="320" DisplayMemberBinding="{Binding Description}">
+              <GridViewColumn.Header>
+                <GridViewColumnHeader Click="SortColumn" Tag="Description" AutomationProperties.Name="Description">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Description" />
+                    <materialDesign:ListSortDirectionIndicator Margin="8,0,0,0" />
+                  </StackPanel>
+                </GridViewColumnHeader>
+              </GridViewColumn.Header>
             </GridViewColumn>
           </GridView>
         </ListView.View>
       </ListView>
-    </smtx:XamlDisplay>
-  </Grid>
+      <Thumb HorizontalAlignment="Center" Cursor="SizeNS" DragDelta="ResizeList" AutomationProperties.Name="Resize list" />
+      <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="One, two and three lines" />
+      <smtx:XamlDisplay Margin="0,0,0,20" UniqueKey="lists_lines">
+        <ListBox SelectedIndex="0" AutomationProperties.Name="Mail folders">
+          <ListBoxItem>
+            <DockPanel>
+              <materialDesign:PackIcon Width="24" Height="24" Margin="0,0,16,0" Kind="InboxOutline" />
+              <TextBlock VerticalAlignment="Center" Text="Inbox" />
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Style="{StaticResource MaterialDesignTwoLineListBoxItem}">
+            <DockPanel>
+              <materialDesign:PackIcon Width="24" Height="24" Margin="0,0,16,0" VerticalAlignment="Center" Kind="StarOutline" />
+              <StackPanel>
+                <TextBlock Text="Starred" />
+                <TextBlock Style="{StaticResource MaterialDesignListSupportingText}" Text="Messages marked for follow-up" />
+              </StackPanel>
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Style="{StaticResource MaterialDesignThreeLineListBoxItem}">
+            <DockPanel>
+              <materialDesign:PackIcon Width="24" Height="24" Margin="0,0,16,0" VerticalAlignment="Top" Kind="ClockOutline" />
+              <StackPanel>
+                <TextBlock Text="Snoozed" />
+                <TextBlock Style="{StaticResource MaterialDesignListSupportingText}" Text="Messages return to your inbox later.&#10;Next reminder tomorrow at 9 AM" />
+              </StackPanel>
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Content="Shared folders unavailable" IsEnabled="False" />
+        </ListBox>
+      </smtx:XamlDisplay>
+
+      <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Rounded lists" />
+      <WrapPanel>
+        <StackPanel Margin="0,0,16,20">
+          <TextBlock Margin="0,0,0,8" Text="Continuous" />
+          <smtx:XamlDisplay UniqueKey="lists_rounded">
+            <ListBox Width="210" SelectedIndex="0" AutomationProperties.Name="Continuous list"
+                     Style="{StaticResource MaterialDesignRoundedListBox}">
+              <ListBoxItem Content="Inbox" />
+              <ListBoxItem Content="Starred" />
+              <ListBoxItem Content="Sent" />
+            </ListBox>
+          </smtx:XamlDisplay>
+        </StackPanel>
+        <StackPanel Margin="0,0,16,20">
+          <TextBlock Margin="0,0,0,8" Text="Segmented" />
+          <smtx:XamlDisplay UniqueKey="lists_segmented">
+            <ListBox Width="210" SelectedIndex="1" AutomationProperties.Name="Segmented list"
+                     Style="{StaticResource MaterialDesignSegmentedListBox}">
+              <ListBoxItem Content="Work" />
+              <ListBoxItem Content="Personal" />
+              <ListBoxItem Content="Travel" />
+            </ListBox>
+          </smtx:XamlDisplay>
+        </StackPanel>
+        <StackPanel Margin="0,0,16,20">
+          <TextBlock Margin="0,0,0,8" Text="Navigation" />
+          <smtx:XamlDisplay UniqueKey="lists_navigationprimary">
+            <ListBox Width="210" SelectedIndex="2" AutomationProperties.Name="Navigation list"
+                     Style="{StaticResource MaterialDesignNavigationPrimaryListBox}">
+              <ListBoxItem Content="Home" />
+              <ListBoxItem Content="Library" />
+              <ListBoxItem Content="Settings" />
+            </ListBox>
+          </smtx:XamlDisplay>
+        </StackPanel>
+      </WrapPanel>
+
+      <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Badges" />
+      <WrapPanel>
+        <StackPanel Margin="8,8,40,12">
+          <smtx:XamlDisplay Margin="0,0,0,8" UniqueKey="lists_badge_dot">
+            <materialDesign:Badged Badge="True" Style="{StaticResource MaterialDesignMiniBadge}">
+              <materialDesign:PackIcon Width="24" Height="24" Kind="BellOutline" Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+            </materialDesign:Badged>
+          </smtx:XamlDisplay>
+          <TextBlock Text="Dot" />
+        </StackPanel>
+        <StackPanel Margin="8,8,40,12">
+          <smtx:XamlDisplay Margin="0,0,0,8" UniqueKey="lists_badge_count">
+            <materialDesign:Badged Badge="3" Style="{StaticResource MaterialDesignBadge}">
+              <materialDesign:PackIcon Width="24" Height="24" Kind="EmailOutline" Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+            </materialDesign:Badged>
+          </smtx:XamlDisplay>
+          <TextBlock Text="Count" />
+        </StackPanel>
+        <StackPanel Margin="8,8,40,12">
+          <smtx:XamlDisplay Margin="0,0,0,8" UniqueKey="lists_badge_overflow">
+            <materialDesign:Badged Badge="999+" Style="{StaticResource MaterialDesignBadge}">
+              <materialDesign:PackIcon Width="24" Height="24" Kind="MessageOutline" Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+            </materialDesign:Badged>
+          </smtx:XamlDisplay>
+          <TextBlock Text="Large count" />
+        </StackPanel>
+      </WrapPanel>
+
+      <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Dividers" />
+      <smtx:XamlDisplay Margin="0,0,0,16" UniqueKey="lists_dividers">
+        <Border Background="{DynamicResource MaterialDesign3.Brush.Surface}" Padding="0,16">
+          <StackPanel>
+            <TextBlock Margin="16,0,16,12" Text="Full width" />
+            <Separator />
+            <TextBlock Margin="16,12" Text="Inset" />
+            <Separator Style="{StaticResource MaterialDesignInsetSeparator}" />
+            <StackPanel Margin="16,12,16,0" Orientation="Horizontal">
+              <TextBlock VerticalAlignment="Center" Text="Vertical" />
+              <Separator Height="24" Margin="16,0" Style="{StaticResource MaterialDesignVerticalSeparator}" />
+              <TextBlock VerticalAlignment="Center" Text="Related actions" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </smtx:XamlDisplay>
+    </StackPanel>
+    <Grid Margin="8">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <TextBlock Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Text="ListBox" />
+
+      <Grid Grid.Row="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1*" />
+          <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+        <smtx:XamlDisplay Grid.Column="0" UniqueKey="list_1">
+          <ListBox IsEnabled="{Binding IsChecked, ElementName=EnableListBox}">
+            <TextBlock Text="Inbox" />
+            <TextBlock Text="Sent" />
+            <TextBlock Text="Drafts" />
+            <TextBlock Text="Archive" />
+          </ListBox>
+        </smtx:XamlDisplay>
+
+        <CheckBox Name="EnableListBox"
+                  Grid.Row="1"
+                  Grid.Column="0"
+                  Content="Enabled"
+                  IsChecked="True" />
+
+        <smtx:XamlDisplay Grid.Column="1" UniqueKey="list_4">
+          <Grid>
+            <ListBox materialDesign:ListBoxItemAssist.ShowSelection="False">
+              <!--
+                          Alternatively you can specify ListBoxItemAssist.ShowSelection on individual items
+                          <ListBox.ItemContainerStyle>
+                              <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+                                  <Setter Property="materialDesign:ListBoxItemAssist.ShowSelection" Value="False"/>
+                              </Style>
+                          </ListBox.ItemContainerStyle>
+              -->
+              <TextBlock Text="Today" />
+              <TextBlock Text="Yesterday" />
+              <TextBlock Text="Last week" />
+              <TextBlock Text="Last month" />
+            </ListBox>
+          </Grid>
+
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="2" Grid.Column="0" Margin="0,16,0,0"
+                          UniqueKey="list_2">
+          <ItemsControl Margin="12,0,12,0"
+                        Grid.IsSharedSizeScope="True"
+                        ItemsSource="{Binding Items1}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="{x:Type domain:SelectableViewModel}">
+                <Border x:Name="Border" Padding="8">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition SharedSizeGroup="Checkerz" />
+                      <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsSelected}" />
+
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                      <TextBlock FontSize="16" Text="{Binding Name}" TextWrapping="Wrap" />
+                      <TextBlock Style="{StaticResource MaterialDesignListSupportingText}" Text="{Binding Description}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+
+                <DataTemplate.Triggers>
+                  <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter TargetName="Border" Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+                  </DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="2" Grid.Column="1" Margin="0,16,0,0"
+                          UniqueKey="list_3">
+          <!-- and here's another -->
+          <ItemsControl Grid.IsSharedSizeScope="True" ItemsSource="{Binding Items2}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="{x:Type domain:SelectableViewModel}">
+                <Border x:Name="Border"
+                        Padding="8"
+                        BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}"
+                        BorderThickness="0,0,0,1">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition SharedSizeGroup="Checkerz" />
+                      <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+
+                    <ToggleButton VerticalAlignment="Center"
+                                  Content="{Binding Code}"
+                                  IsChecked="{Binding IsSelected}"
+                                  Style="{StaticResource MaterialDesignActionLightToggleButton}" />
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                      <TextBlock FontSize="16" Text="{Binding Name}" TextWrapping="Wrap" />
+                      <TextBlock Style="{StaticResource MaterialDesignListSupportingText}" Text="{Binding Description}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+
+                <DataTemplate.Triggers>
+                  <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter TargetName="Border" Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+                  </DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </smtx:XamlDisplay>
+      </Grid>
+      <TextBlock Grid.Row="2"
+                 Margin="0,32,0,0"
+                 Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
+                 Text="ListView" />
+
+      <smtx:XamlDisplay Grid.Row="3" UniqueKey="lists_4">
+        <ListView>
+          <ListViewItem Content="Documents" />
+          <ListViewItem Content="Pictures" />
+          <ListViewItem Content="Downloads" />
+        </ListView>
+      </smtx:XamlDisplay>
+      <TextBlock Grid.Row="4"
+                 Margin="0,32,0,0"
+                 Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
+                 Text="ListView.GridView" />
+
+      <smtx:XamlDisplay Grid.Row="5" UniqueKey="lists_5">
+        <ListView ItemsSource="{Binding Items1}">
+          <ListView.View>
+            <GridView>
+              <GridViewColumn DisplayMemberBinding="{Binding Code}" Header="Code" />
+              <GridViewColumn DisplayMemberBinding="{Binding Name}" Header="Name" />
+              <GridViewColumn DisplayMemberBinding="{Binding Description}" Header="Description" />
+              <GridViewColumn Header="Options">
+                <GridViewColumn.CellTemplate>
+                  <DataTemplate>
+                    <ComboBox Width="100">
+                      <ComboBoxItem Content="Test" />
+                      <ComboBoxItem Content="Test2" />
+                      <ComboBoxItem Content="Test3" />
+                    </ComboBox>
+                  </DataTemplate>
+                </GridViewColumn.CellTemplate>
+              </GridViewColumn>
+            </GridView>
+          </ListView.View>
+        </ListView>
+      </smtx:XamlDisplay>
+    </Grid>
+  </DockPanel>
 </UserControl>

@@ -1,0 +1,187 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:motion3="clr-namespace:MaterialDesignThemes.Wpf.Transitions"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:keyboard="clr-namespace:MaterialDesignThemes.Wpf.Behaviors.Internal"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Tokens.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <Style x:Key="SegmentedListBoxItem" TargetType="ListBoxItem">
+    <Setter Property="keyboard:KeyboardFocusAssist.Track" Value="True" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+    <Setter Property="BorderThickness" Value="1,0,0,0" />
+    <Setter Property="Cursor" Value="{Binding Path=(wpf:ListBoxItemAssist.Cursor), RelativeSource={RelativeSource AncestorType=ListBox}}" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="MinWidth" Value="{StaticResource MaterialDesign3.Size.TouchTarget}" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="wpf:ListBoxItemAssist.SelectedFocusedBackground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+    <Setter Property="wpf:ListBoxItemAssist.SelectedUnfocusedBackground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Grid>
+            <Border x:Name="Fill" Background="{TemplateBinding Background}" />
+            <Border x:Name="StateLayer" Background="{TemplateBinding Foreground}" Opacity="0" />
+            <wpf:Ripple x:Name="Ripple"
+                        Padding="{TemplateBinding Padding}"
+                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                        ClipToBounds="True"
+                        Feedback="{TemplateBinding Foreground}"
+                        Focusable="False">
+              <Grid>
+                <wpf:PackIcon x:Name="Check"
+                              Width="18"
+                              Height="18"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Center"
+                              Kind="Check"
+                              Visibility="Collapsed" />
+                <!-- Reserve the same 18-unit icon and 8-unit gap in both states. -->
+                <ContentPresenter x:Name="Label"
+                                  Margin="13,0"
+                                  VerticalAlignment="Center"
+                                  Content="{TemplateBinding Content}"
+                                  ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                                  RecognizesAccessKey="True" />
+              </Grid>
+            </wpf:Ripple>
+            <Border x:Name="Divider"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    IsHitTestVisible="False" />
+            <Border x:Name="Focus"
+                    Margin="0,0,0,3"
+                    Width="24"
+                    Height="3"
+                    VerticalAlignment="Bottom"
+                    Background="{DynamicResource MaterialDesign3.Brush.Secondary}"
+                    CornerRadius="1.5"
+                    IsHitTestVisible="False"
+                    Visibility="Collapsed" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Check" Property="Visibility" Value="Visible" />
+              <Setter TargetName="Label" Property="Margin" Value="26,0,0,0" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="StateLayer" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Hover}" />
+            </Trigger>
+            <Trigger Property="keyboard:KeyboardFocusAssist.IsVisible" Value="True">
+              <Setter TargetName="Focus" Property="Visibility" Value="Visible" />
+              <Setter TargetName="StateLayer" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Focus}" />
+            </Trigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsMouseCaptured, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True" />
+                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <Setter TargetName="StateLayer" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Pressed}" />
+            </MultiDataTrigger>
+            <Trigger SourceName="Ripple" Property="motion3:MaterialDesign3StateManager.IsRippling" Value="True">
+              <Setter TargetName="StateLayer" Property="Opacity" Value="0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Divider" Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+              <Setter TargetName="Divider" Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContainer}" />
+              <Setter TargetName="Fill" Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContainer}" />
+              <Setter TargetName="Ripple" Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContent}" />
+              <Setter TargetName="StateLayer" Property="Opacity" Value="0" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+        <Setter Property="BorderThickness" Value="0" />
+      </Trigger>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Background" Value="{Binding Path=(wpf:ListBoxItemAssist.SelectedUnfocusedBackground), RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="Selector.IsSelectionActive" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{Binding Path=(wpf:ListBoxItemAssist.SelectedFocusedBackground), RelativeSource={RelativeSource Self}}" />
+      </MultiTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsEnabled" Value="False" />
+          <Condition Property="IsSelected" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="SegmentedListBox" TargetType="ListBox">
+    <!-- Only the first segment omits its leading divider. -->
+    <Setter Property="AlternationCount" Value="{x:Static system:Int32.MaxValue}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Outline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource SegmentedListBoxItem}" />
+    <Setter Property="ItemsPanel">
+      <Setter.Value>
+        <ItemsPanelTemplate>
+          <UniformGrid Rows="1" />
+        </ItemsPanelTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="wpf:ListBoxItemAssist.CornerRadius" Value="20" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBox">
+          <Grid>
+            <Border x:Name="Container"
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{TemplateBinding wpf:ListBoxItemAssist.CornerRadius}">
+              <ItemsPresenter />
+            </Border>
+            <Border x:Name="Outline"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding wpf:ListBoxItemAssist.CornerRadius}"
+                    IsHitTestVisible="False" />
+            <Grid.Clip>
+              <MultiBinding Converter="{x:Static converters:BorderClipConverter.Instance}">
+                <Binding ElementName="Container" Path="ActualWidth" />
+                <Binding ElementName="Container" Path="ActualHeight" />
+                <Binding ElementName="Container" Path="CornerRadius" />
+              </MultiBinding>
+            </Grid.Clip>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Outline" Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+              <Setter TargetName="Outline" Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContainer}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

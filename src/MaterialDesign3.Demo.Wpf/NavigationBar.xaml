@@ -14,53 +14,46 @@
     <StackPanel>
 
       <StackPanel>
-        <TextBlock Text="Normal" />
+        <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Navigation bar" />
         <smtx:XamlDisplay UniqueKey="navbar_1">
           <StackPanel>
-            <Button Width="56"
-                    Height="56"
+            <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}"
                     Margin="16"
                     HorizontalAlignment="Right"
-                    VerticalAlignment="Bottom"
-                    materialDesign:ButtonAssist.CornerRadius="16"
-                    Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                    BorderThickness="0"
-                    Foreground="{DynamicResource SecondaryHueMidBrushForeground}">
-              <materialDesign:PackIcon Width="24"
-                                       Height="24"
-                                       Kind="PencilOutline" />
+                    VerticalAlignment="Bottom">
+              <materialDesign:PackIcon Kind="PencilOutline" />
             </Button>
 
-            <Grid Height="80" Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
-              <ListBox Height="80"
+            <Grid Height="64" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}">
+              <ListBox Height="64"
                        SelectedIndex="0"
-                       Style="{StaticResource MaterialDesign3.NavigationBarPrimaryListBox}">
+                       Style="{StaticResource MaterialDesign3.NavigationBarListBox}">
                 <ListBoxItem>
                   <ListBoxItem.Style>
-                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarPrimaryListBoxItem}">
-                      <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="Circle" />
-                      <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="CircleOutline" />
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarListBoxItem}">
+                      <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="Home" />
+                      <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="HomeOutline" />
                     </Style>
                   </ListBoxItem.Style>
-                  <TextBlock Text="text 1" />
+                  <TextBlock Text="Home" />
                 </ListBoxItem>
                 <ListBoxItem>
                   <ListBoxItem.Style>
-                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarPrimaryListBoxItem}">
-                      <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="Triangle" />
-                      <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="TriangleOutline" />
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarListBoxItem}">
+                      <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="Book" />
+                      <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="BookOutline" />
                     </Style>
                   </ListBoxItem.Style>
-                  <TextBlock Text="text 2" />
+                  <TextBlock Text="Library" />
                 </ListBoxItem>
                 <ListBoxItem>
                   <ListBoxItem.Style>
-                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarPrimaryListBoxItem}">
-                      <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="Receipt" />
-                      <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="ReceiptOutline" />
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarListBoxItem}">
+                      <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="Account" />
+                      <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="AccountOutline" />
                     </Style>
                   </ListBoxItem.Style>
-                  <TextBlock Text="text 3" />
+                  <TextBlock Text="Profile" />
                 </ListBoxItem>
               </ListBox>
             </Grid>
@@ -69,9 +62,9 @@
       </StackPanel>
 
       <StackPanel Margin="0,20,0,0">
-        <TextBlock Text="MVVM" />
+        <TextBlock Margin="0,16,0,8" Text="Data-bound destinations" />
         <smtx:XamlDisplay UniqueKey="navbar_2">
-          <Grid Height="80" Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
+          <Grid Height="80" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}">
             <ListBox Height="80"
                      ItemsSource="{Binding SampleList}"
                      SelectedIndex="0"
@@ -94,9 +87,9 @@
       </StackPanel>
 
       <StackPanel Margin="0,20,0,0">
-        <TextBlock Text="Without Text" />
+        <TextBlock Margin="0,16,0,8" Text="Icons only" />
         <smtx:XamlDisplay UniqueKey="navbar_3">
-          <Grid Height="80" Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
+          <Grid Height="80" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}">
             <ListBox Height="80"
                      ItemsSource="{Binding SampleList}"
                      SelectedIndex="0"
@@ -120,33 +113,26 @@
 
 
       <StackPanel Margin="0,20,0,0">
-        <TextBlock Text="Custom Color" />
+        <TextBlock Margin="0,16,0,8" Text="Tertiary container" />
         <smtx:XamlDisplay UniqueKey="navbar_4">
           <StackPanel>
-            <Button Width="56"
-                    Height="56"
+            <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionTertiaryButton}"
                     Margin="16"
                     HorizontalAlignment="Right"
-                    VerticalAlignment="Bottom"
-                    materialDesign:ButtonAssist.CornerRadius="16"
-                    Background="#633B48"
-                    BorderThickness="0"
-                    Foreground="#FFD8E4">
-              <materialDesign:PackIcon Width="24"
-                                       Height="24"
-                                       Kind="PencilOutline" />
+                    VerticalAlignment="Bottom">
+              <materialDesign:PackIcon Kind="PencilOutline" />
             </Button>
 
-            <Grid Height="80" Background="#25232A">
+            <Grid Height="80" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}">
               <ListBox Height="80"
-                       Foreground="#E8DEF8"
+                       Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}"
                        ItemsSource="{Binding SampleList}"
                        SelectedIndex="0"
                        Style="{StaticResource MaterialDesign3.NavigationBarPrimaryListBox}">
                 <ListBox.ItemContainerStyle>
                   <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarPrimaryListBoxItem}">
-                    <Setter Property="Background" Value="#4A4458" />
-                    <Setter Property="Foreground" Value="#E8DEF8" />
+                    <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Tertiary.Container}" />
+                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
                     <Setter Property="materialDesign:NavigationBarAssist.IsTextVisible" Value="True" />
                     <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
                     <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
@@ -165,33 +151,28 @@
 
       <StackPanel Margin="0,20,0,0">
 
-        <TextBlock Text="Custom Size" />
+        <TextBlock Margin="0,16,0,8" Text="Custom size" />
         <smtx:XamlDisplay UniqueKey="navbar_5">
           <StackPanel>
-            <Button Width="96"
-                    Height="96"
+            <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionLargeButton}"
                     Margin="16"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
-                    materialDesign:ButtonAssist.CornerRadius="28"
-                    Background="#633B48"
-                    BorderThickness="0"
-                    Foreground="#FFD8E4">
-              <materialDesign:PackIcon Width="36"
-                                       Height="36"
-                                       Kind="PencilOutline" />
+                    Background="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
+                    Foreground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}">
+              <materialDesign:PackIcon Kind="PencilOutline" />
             </Button>
 
-            <Grid Height="160" Background="#25232A">
-              <ListBox Foreground="#E8DEF8"
+            <Grid Height="160" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}">
+              <ListBox Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}"
                        ItemsSource="{Binding SampleList}"
                        SelectedIndex="0"
                        Style="{StaticResource MaterialDesign3.NavigationBarPrimaryListBox}">
                 <ListBox.ItemContainerStyle>
                   <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationBarPrimaryListBoxItem}">
-                    <Setter Property="Background" Value="#4A4458" />
+                    <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Tertiary.Container}" />
                     <Setter Property="FontSize" Value="24" />
-                    <Setter Property="Foreground" Value="#E8DEF8" />
+                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
                     <Setter Property="materialDesign:NavigationBarAssist.IconSize" Value="48" />
                     <Setter Property="materialDesign:NavigationBarAssist.IsTextVisible" Value="True" />
                     <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="{Binding SelectedIcon}" />

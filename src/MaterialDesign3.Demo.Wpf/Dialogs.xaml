@@ -12,29 +12,88 @@
              d:DesignHeight="300"
              d:DesignWidth="300"
              mc:Ignorable="d">
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.DialogHost.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-  </UserControl.Resources>
-
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
 
-    <TextBlock MaxWidth="700"
-               HorizontalAlignment="Left"
-               Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
-               Text="Dialogs are supported via the DialogHost control which was designed to work with MVVM/binding, code-behind, routed commands, and a pure code-based API."
-               TextWrapping="Wrap" />
+    <StackPanel Margin="16,12,0,0">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock VerticalAlignment="Center" FontSize="20" FontWeight="Medium" Text="Dialogs" />
+        <ComboBox x:Name="DialogMode" Width="168" Margin="24,0,0,0" SelectedIndex="0" SelectedValuePath="Tag"
+                  materialDesign:HintAssist.Hint="Dialog theme" Style="{StaticResource MaterialDesignOutlinedComboBox}">
+          <ComboBoxItem Content="App theme" Tag="{x:Static materialDesign:BaseTheme.Inherit}" />
+          <ComboBoxItem Content="Light" Tag="{x:Static materialDesign:BaseTheme.Light}" />
+          <ComboBoxItem Content="Dark" Tag="{x:Static materialDesign:BaseTheme.Dark}" />
+        </ComboBox>
+      </StackPanel>
+      <WrapPanel Margin="0,12,0,20">
+        <materialDesign:DialogHost x:Name="ConfirmationHost" Width="364" Height="300" Margin="0,0,16,12"
+                                   DialogTheme="{Binding SelectedValue, ElementName=DialogMode}"
+                                   CornerRadius="20" DialogClosed="ConfirmationHost_OnDialogClosed">
+          <materialDesign:DialogHost.DialogContent>
+            <StackPanel Width="264">
+              <materialDesign:PackIcon Kind="BellOutline" Style="{StaticResource MaterialDesignDialogIcon}" />
+              <TextBlock x:Name="ConfirmationTitle" Text="Mute notifications?" TextAlignment="Center" Style="{StaticResource MaterialDesignDialogHeadline}" />
+              <TextBlock Text="You can still read new messages in your inbox." Style="{StaticResource MaterialDesignDialogSupportingText}" />
+              <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
+                <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Cancel"
+                        IsCancel="True" Style="{StaticResource MaterialDesignTextButton}" />
+                <Button Margin="8,0,0,0" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                        x:Name="ConfirmButton" CommandParameter="Confirm" Content="Mute" IsDefault="True" Style="{StaticResource MaterialDesignTextButton}" />
+              </StackPanel>
+            </StackPanel>
+          </materialDesign:DialogHost.DialogContent>
+          <Border Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}" CornerRadius="20">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+              <TextBlock HorizontalAlignment="Center" Margin="0,0,0,16" Text="Popup confirmation"
+                         Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+              <Button Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}" Content="Open confirmation" />
+              <TextBlock x:Name="ConfirmationResult" Margin="0,12,0,0" HorizontalAlignment="Center"
+                         Style="{StaticResource MaterialDesignDialogSupportingText}" Text="Notifications on" />
+            </StackPanel>
+          </Border>
+        </materialDesign:DialogHost>
+
+        <materialDesign:DialogHost x:Name="RenameHost" Width="364" Height="300" Margin="0,0,0,12"
+                                   DialogTheme="{Binding SelectedValue, ElementName=DialogMode}"
+                                   CornerRadius="20" DialogOpened="RenameHost_OnDialogOpened" DialogClosed="RenameHost_OnDialogClosed"
+                                   Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
+          <materialDesign:DialogHost.DialogContent>
+            <StackPanel Width="264">
+              <TextBlock Text="Rename folder" Style="{StaticResource MaterialDesignDialogHeadline}" />
+              <TextBox x:Name="FolderNameInput" MaxLength="40" Margin="0,0,0,12" materialDesign:HintAssist.Hint="Folder name"
+                       Style="{StaticResource DialogTextBox}" />
+              <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
+                <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Cancel"
+                        IsCancel="True" Style="{StaticResource MaterialDesignTextButton}" />
+                <Button Margin="8,0,0,0" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                        CommandParameter="Save" Content="Save" IsDefault="True" Style="{StaticResource MaterialDesignTextButton}" />
+              </StackPanel>
+            </StackPanel>
+          </materialDesign:DialogHost.DialogContent>
+          <Border Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}" CornerRadius="20">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+              <TextBlock HorizontalAlignment="Center" Margin="0,0,0,16" Text="Embedded form"
+                         Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+              <Button Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}" Content="Rename folder" />
+              <TextBlock x:Name="FolderName" Margin="0,12,0,0" HorizontalAlignment="Center" MaxWidth="300"
+                         Style="{StaticResource MaterialDesignDialogSupportingText}" Text="Travel photos" />
+            </StackPanel>
+          </Border>
+        </materialDesign:DialogHost>
+      </WrapPanel>
+
+      <TextBlock MaxWidth="700"
+                 HorizontalAlignment="Left"
+                 Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
+                 Text="More DialogHost examples show how to open dialogs with bindings, routed commands and code."
+                 TextWrapping="Wrap" />
+    </StackPanel>
 
     <Grid Grid.Row="1"
-          Margin="0,24,0,0"
+          Margin="16,24,0,0"
           VerticalAlignment="Top">
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
@@ -64,31 +123,20 @@
                         UniqueKey="dialogs_sample1">
         <materialDesign:DialogHost DialogClosing="Sample1_DialogHost_OnDialogClosing" DialogTheme="Inherit">
           <materialDesign:DialogHost.DialogContent>
-            <StackPanel Margin="16">
-              <TextBlock Text="Add a new fruit." />
-
-              <TextBox x:Name="FruitTextBox"
-                       Margin="0,8,0,0"
-                       HorizontalAlignment="Stretch" />
-
-              <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                <Button Margin="0,8,8,0"
-                        Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
-                        Content="ACCEPT"
-                        IsDefault="True"
-                        Style="{StaticResource MaterialDesignFlatButton}">
-                  <Button.CommandParameter>
-                    <system:Boolean>True</system:Boolean>
-                  </Button.CommandParameter>
-                </Button>
-
-                <Button Margin="0,8,8,0"
-                        Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
-                        Content="CANCEL"
-                        IsCancel="True"
-                        Style="{StaticResource MaterialDesignFlatButton}">
+            <StackPanel>
+              <TextBlock Text="Add a fruit" Style="{StaticResource MaterialDesignDialogHeadline}" />
+              <TextBox x:Name="FruitTextBox" materialDesign:HintAssist.Hint="Fruit" Style="{StaticResource DialogTextBox}" />
+              <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
+                <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Cancel"
+                        IsCancel="True" Style="{StaticResource MaterialDesignTextButton}">
                   <Button.CommandParameter>
                     <system:Boolean>False</system:Boolean>
+                  </Button.CommandParameter>
+                </Button>
+                <Button Margin="8,0,0,0" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Add"
+                        IsDefault="True" Style="{StaticResource MaterialDesignTextButton}">
+                  <Button.CommandParameter>
+                    <system:Boolean>True</system:Boolean>
                   </Button.CommandParameter>
                 </Button>
               </StackPanel>
@@ -96,7 +144,7 @@
           </materialDesign:DialogHost.DialogContent>
 
           <Border MinHeight="256"
-                  BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                  BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                   BorderThickness="1"
                   ClipToBounds="True">
             <Grid>
@@ -122,6 +170,7 @@
                       HorizontalAlignment="Right"
                       VerticalAlignment="Bottom"
                       Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                      AutomationProperties.Name="Add a fruit"
                       Content="{materialDesign:PackIcon Kind=Plus,
                                                         Size=22}"
                       Style="{StaticResource MaterialDesignFloatingActionMiniSecondaryButton}" />
@@ -146,12 +195,12 @@
             the request to open the dialog will bubble up to the top-most DialogHost,
             but we can used the attached property based event to handle the response
           -->
-          <Button Width="128"
+          <Button MinWidth="128" HorizontalAlignment="Center"
                   materialDesign:DialogHost.DialogClosingAttached="Sample2_DialogHost_OnDialogClosing"
                   Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
                   Content="PASS VIEW">
             <Button.CommandParameter>
-              <StackPanel Margin="16">
+              <StackPanel>
                 <ProgressBar Margin="16"
                              HorizontalAlignment="Center"
                              IsIndeterminate="True"
@@ -160,14 +209,14 @@
                 <Button HorizontalAlignment="Center"
                         Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
                         CommandParameter="Sample2Cancel"
-                        Content="CANCEL"
+                        Content="Cancel"
                         IsCancel="True"
-                        Style="{StaticResource MaterialDesignFlatButton}" />
+                        Style="{StaticResource MaterialDesignTextButton}" />
               </StackPanel>
             </Button.CommandParameter>
           </Button>
 
-          <Button Width="128"
+          <Button MinWidth="128" HorizontalAlignment="Center"
                   Margin="0,32,0,0"
                   Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
                   Content="PASS MODEL">
@@ -198,11 +247,11 @@
                         UniqueKey="dialogs_sample3">
 
         <StackPanel VerticalAlignment="Center">
-          <Button Width="128"
+          <Button MinWidth="128" HorizontalAlignment="Center"
                   Command="{Binding RunDialogCommand}"
                   Content="RUN CODE" />
 
-          <Button Width="128"
+          <Button MinWidth="128" HorizontalAlignment="Center"
                   Margin="0,32,0,0"
                   Command="{Binding RunExtendedDialogCommand}"
                   Content="EXTENDED" />
@@ -228,11 +277,11 @@
                                    DialogContent="{Binding Sample4Content}"
                                    DialogTheme="Inherit"
                                    IsOpen="{Binding IsSample4DialogOpen}"
-                                   OverlayBackground="{DynamicResource MaterialDesign.Brush.Primary.Dark}">
+                                   OverlayBackground="{DynamicResource MaterialDesign3.Brush.Scrim}">
 
           <Border MinWidth="256"
                   MinHeight="256"
-                  BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                  BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                   BorderThickness="1"
                   ClipToBounds="True">
             <Button HorizontalAlignment="Center"
@@ -261,31 +310,20 @@
                                    DialogMargin="8"
                                    Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
           <materialDesign:DialogHost.DialogContent>
-            <StackPanel Margin="16">
-              <TextBlock Text="Add a new animal." />
-
-              <TextBox x:Name="AnimalTextBox"
-                       Margin="0,8,0,0"
-                       HorizontalAlignment="Stretch" />
-
-              <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                <Button Margin="0,8,8,0"
-                        Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
-                        Content="ACCEPT"
-                        IsDefault="True"
-                        Style="{StaticResource MaterialDesignFlatButton}">
-                  <Button.CommandParameter>
-                    <system:Boolean>True</system:Boolean>
-                  </Button.CommandParameter>
-                </Button>
-
-                <Button Margin="0,8,8,0"
-                        Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
-                        Content="CANCEL"
-                        IsCancel="True"
-                        Style="{StaticResource MaterialDesignFlatButton}">
+            <StackPanel>
+              <TextBlock Text="Add an animal" Style="{StaticResource MaterialDesignDialogHeadline}" />
+              <TextBox x:Name="AnimalTextBox" materialDesign:HintAssist.Hint="Animal" Style="{StaticResource DialogTextBox}" />
+              <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
+                <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Cancel"
+                        IsCancel="True" Style="{StaticResource MaterialDesignTextButton}">
                   <Button.CommandParameter>
                     <system:Boolean>False</system:Boolean>
+                  </Button.CommandParameter>
+                </Button>
+                <Button Margin="8,0,0,0" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Add"
+                        IsDefault="True" Style="{StaticResource MaterialDesignTextButton}">
+                  <Button.CommandParameter>
+                    <system:Boolean>True</system:Boolean>
                   </Button.CommandParameter>
                 </Button>
               </StackPanel>
@@ -293,7 +331,7 @@
           </materialDesign:DialogHost.DialogContent>
 
           <Border HorizontalAlignment="Stretch"
-                  BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+                  BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
                   BorderThickness="1"
                   ClipToBounds="True">
             <Grid>
@@ -319,6 +357,7 @@
                       HorizontalAlignment="Right"
                       VerticalAlignment="Bottom"
                       Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                      AutomationProperties.Name="Add an animal"
                       Content="{materialDesign:PackIcon Kind=Plus,
                                                         Size=22}"
                       Style="{StaticResource MaterialDesignFloatingActionMiniSecondaryButton}" />

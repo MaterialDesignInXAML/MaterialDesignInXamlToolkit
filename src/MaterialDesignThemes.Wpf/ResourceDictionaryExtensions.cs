@@ -1,5 +1,6 @@
 ﻿using System.Windows.Media;
 using System.Windows.Media.Animation;
+using MaterialColorUtilities;
 using MaterialDesignColors;
 using MaterialDesignColors.ColorManipulation;
 
@@ -11,10 +12,36 @@ public static partial class ResourceDictionaryExtensions
     private const string ThemeManagerKey = nameof(MaterialDesignThemes) + "." + nameof(ThemeManagerKey);
 
     public static void SetTheme(this ResourceDictionary resourceDictionary, Theme theme)
+        => resourceDictionary.SetTheme(theme, batch: false);
+
+    internal static void SetTheme(this ResourceDictionary resourceDictionary, Theme theme, bool batch)
     {
         if (resourceDictionary is null) throw new ArgumentNullException(nameof(resourceDictionary));
         if (theme is null) throw new ArgumentNullException(nameof(theme));
 
+        // WPF otherwise walks the entire visual tree for each individual brush replacement.
+        if (batch) resourceDictionary.BeginInit();
+        try
+        {
+            ApplyPalette(resourceDictionary, theme);
+        }
+        finally
+        {
+            if (batch) resourceDictionary.EndInit();
+        }
+
+        if (resourceDictionary.GetThemeManager() is not ThemeManager themeManager)
+        {
+            resourceDictionary[ThemeManagerKey] = themeManager = new ThemeManager(resourceDictionary);
+        }
+        Theme oldTheme = resourceDictionary.GetTheme();
+        resourceDictionary[CurrentThemeKey] = theme;
+
+        themeManager.OnThemeChange(oldTheme, theme);
+    }
+
+    private static void ApplyPalette(ResourceDictionary resourceDictionary, Theme theme)
+    {
         Color primaryLight = theme.PrimaryLight.Color;
         Color primaryMid = theme.PrimaryMid.Color;
         Color primaryDark = theme.PrimaryDark.Color;
@@ -49,18 +76,146 @@ public static partial class ResourceDictionaryExtensions
         SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark", secondaryDark);
         SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark.Foreground", theme.SecondaryDark.ForegroundColor ?? secondaryDark.ContrastingForegroundColor());
 
+        var options = (theme.MaterialDesign3 ?? new MaterialDesign3Options()).Resolve(theme.PrimaryMid.Color);
+        resourceDictionary["MaterialDesign3.Color.Seed"] = options.SeedColor!.Value;
+        resourceDictionary["MaterialDesign3.Options"] = options;
+        ApplyMaterialDesign3Colors(resourceDictionary, options, theme.GetBaseTheme());
         ApplyThemeColors(resourceDictionary, theme);
-
-        if (resourceDictionary.GetThemeManager() is not ThemeManager themeManager)
-        {
-            resourceDictionary[ThemeManagerKey] = themeManager = new ThemeManager(resourceDictionary);
-        }
-        Theme oldTheme = resourceDictionary.GetTheme();
-        resourceDictionary[CurrentThemeKey] = theme;
-
-        themeManager.OnThemeChange(oldTheme, theme);
     }
+
     private static partial void ApplyThemeColors(ResourceDictionary resourceDictionary, Theme theme);
+
+    internal static void ApplyMaterialDesign3Colors(ResourceDictionary resources, MaterialDesign3Options options, BaseTheme mode)
+    {
+        // Seed both modes from the same color, before contrast adjustments to the legacy brushes.
+        var scheme = options.CreateScheme(mode == BaseTheme.Dark);
+        var colors = new MaterialDynamicColors();
+
+        // The shared field template uses scoped brushes. Publish their colors under MD3-only keys.
+        resources["MaterialDesign3.Color.Primary"] = colors.Primary.GetColor(scheme);
+        resources["MaterialDesign3.Color.Error"] = colors.Error.GetColor(scheme);
+        resources["MaterialDesign3.Color.OnSurface"] = colors.OnSurface.GetColor(scheme);
+        resources["MaterialDesign3.Color.SurfaceContainer"] = colors.SurfaceContainer.GetColor(scheme);
+        var shadow = colors.Shadow.GetColor(scheme);
+        resources["MaterialDesign3.Color.Shadow"] = shadow;
+        Internal.ElevationShadow.SetResources(resources, shadow);
+
+        // Explicit Light and Dark zones retain their requested brightness when the surrounding theme switches.
+        var opposite = options.CreateScheme(mode != BaseTheme.Dark);
+        var light = mode == BaseTheme.Light ? scheme : opposite;
+        var dark = mode == BaseTheme.Dark ? scheme : opposite;
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.LightSurface", colors.Surface.GetColor(light));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnLightSurface", colors.OnSurface.GetColor(light));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.DarkSurface", colors.Surface.GetColor(dark));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnDarkSurface", colors.OnSurface.GetColor(dark));
+        var scrim = colors.Scrim.GetColor(scheme);
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Scrim", scrim);
+        // DrawerHost animates its overlay to 56%. Compose with that opacity for a 32% modal scrim.
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.DrawerScrim", Color.FromArgb((byte)(255 * .32 / .56 + .5), scrim.R, scrim.G, scrim.B));
+
+        // Keep generated roles separate from the swatch brushes used by MD2.
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Primary", colors.Primary.GetColor(scheme));
+        // The legacy light and dark variants flank the standard Tonal Spot primary (40 / 80).
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Primary.Light", ColorUtils.ColorFromArgb(scheme.PrimaryPalette.Tone(scheme.IsDark ? 90 : 50)));
+        // Light text variants must also work on the darkest of the light surface containers.
+        var highest = colors.SurfaceContainerHighest.GetColor(scheme);
+        int lightTextTone = scheme.IsDark ? 90 : (int)MaterialColorUtilities.Contrast.Darker(Hct.FromInt(ColorUtils.ArgbFromColor(highest)).Tone, 4.5);
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Primary.LightText", ColorUtils.ColorFromArgb(scheme.PrimaryPalette.Tone(lightTextTone)));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Primary.Dark", ColorUtils.ColorFromArgb(scheme.PrimaryPalette.Tone(scheme.IsDark ? 70 : 30)));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnPrimary", colors.OnPrimary.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Secondary", colors.Secondary.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Secondary.Light", ColorUtils.ColorFromArgb(scheme.SecondaryPalette.Tone(lightTextTone)));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Secondary.Dark", ColorUtils.ColorFromArgb(scheme.SecondaryPalette.Tone(scheme.IsDark ? 70 : 30)));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnSecondary", colors.OnSecondary.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Surface", colors.Surface.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.InverseSurface", colors.InverseSurface.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.InversePrimary", colors.InversePrimary.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.InverseOnSurface", colors.InverseOnSurface.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnSurface", colors.OnSurface.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.SurfaceContainer", colors.SurfaceContainer.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.SurfaceContainerHighest", highest);
+        // Composite the 8% on-surface state layer behind the field content.
+        var onSurface = colors.OnSurface.GetColor(scheme);
+        var primaryColor = colors.Primary.GetColor(scheme);
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.PrimaryHover", Color.FromArgb(20, primaryColor.R, primaryColor.G, primaryColor.B));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnSurfaceDisabled", Color.FromArgb(97, onSurface.R, onSurface.G, onSurface.B));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.TextField.DisabledFill", Color.FromArgb(10, onSurface.R, onSurface.G, onSurface.B));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.TextField.DisabledBorder", Color.FromArgb(31, onSurface.R, onSurface.G, onSurface.B));
+        static byte Hover(byte background, byte foreground) => (byte)Math.Round(background * 0.92 + foreground * 0.08);
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.TextField.Hover", Color.FromRgb(
+            Hover(highest.R, onSurface.R), Hover(highest.G, onSurface.G), Hover(highest.B, onSurface.B)));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnSurfaceVariant", colors.OnSurfaceVariant.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Error", colors.Error.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnError", colors.OnError.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.Outline", colors.Outline.GetColor(scheme));
+        var outlineVariant = colors.OutlineVariant.GetColor(scheme);
+        resources["MaterialDesign3.Color.OutlineVariant"] = outlineVariant;
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OutlineVariant", outlineVariant);
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.PrimaryFixed", colors.PrimaryFixed.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnPrimaryFixed", colors.OnPrimaryFixed.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.PrimaryFixedDim", colors.PrimaryFixedDim.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnPrimaryFixedVariant", colors.OnPrimaryFixedVariant.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.SecondaryFixed", colors.SecondaryFixed.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnSecondaryFixed", colors.OnSecondaryFixed.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.SecondaryFixedDim", colors.SecondaryFixedDim.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnSecondaryFixedVariant", colors.OnSecondaryFixedVariant.GetColor(scheme));
+
+        resources.SetSolidColorBrush("MaterialDesign.Brush.Primary.Container", colors.PrimaryContainer.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign.Brush.Primary.Container.Foreground", colors.OnPrimaryContainer.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign.Brush.Secondary.Container", colors.SecondaryContainer.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign.Brush.Secondary.Container.Foreground", colors.OnSecondaryContainer.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign.Brush.Tertiary.Container", colors.TertiaryContainer.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign.Brush.Tertiary.Container.Foreground", colors.OnTertiaryContainer.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign.Brush.Surface.ContainerLow", colors.SurfaceContainerLow.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign.Brush.Surface.ContainerHigh", colors.SurfaceContainerHigh.GetColor(scheme));
+
+        // Alerts use stable success and warning hues with the same contrast and tone rules as the app.
+        void SetAlertColors(string severity, Color source)
+        {
+            var alertScheme = new SchemeTonalSpot(Hct.FromInt(ColorUtils.ArgbFromColor(source)), mode == BaseTheme.Dark, options.ContrastLevel);
+            resources.SetSolidColorBrush($"MaterialDesign3.Brush.{severity}Container", colors.PrimaryContainer.GetColor(alertScheme));
+            resources.SetSolidColorBrush($"MaterialDesign3.Brush.On{severity}Container", colors.OnPrimaryContainer.GetColor(alertScheme));
+        }
+
+        SetAlertColors("Success", Colors.SeaGreen);
+        SetAlertColors("Warning", Colors.Orange);
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.ErrorContainer", colors.ErrorContainer.GetColor(scheme));
+        resources.SetSolidColorBrush("MaterialDesign3.Brush.OnErrorContainer", colors.OnErrorContainer.GetColor(scheme));
+
+        resources["MaterialDesign3.Editor.Brushes"] = new ResourceDictionary
+        {
+            ["MaterialDesign.Brush.Primary"] = resources["MaterialDesign3.Brush.Primary"],
+            ["MaterialDesign.Brush.Error"] = resources["MaterialDesign3.Brush.Error"],
+            ["MaterialDesign.Brush.TextBox.HoverBackground"] = new SolidColorBrush(onSurface) { Opacity = 0.08 },
+            ["MaterialDesign.Brush.TextBox.HoverBorder"] = resources["MaterialDesign3.Brush.OnSurface"],
+            ["MaterialDesign.Brush.TextBox.OutlineInactiveBorder"] = resources["MaterialDesign3.Brush.TextField.DisabledBorder"],
+            ["MaterialDesignBody"] = resources["MaterialDesign3.Brush.OnSurface"]
+        };
+        resources["MaterialDesign3.ScrollViewer.Brushes"] = new ResourceDictionary
+        {
+            ["MaterialDesign.Brush.ScrollBar.Foreground"] = resources["MaterialDesign3.Brush.SurfaceContainer"],
+            ["MaterialDesign.Brush.Separator.Background"] = resources["MaterialDesign3.Brush.OutlineVariant"]
+        };
+        resources["MaterialDesign3.ScrollBar.Brushes"] = new ResourceDictionary
+        {
+            ["MaterialDesign.Brush.ScrollBar.RepeatButtonBackground"] = Brushes.Transparent,
+            ["MaterialDesign.Brush.ScrollBar.ActiveBackground"] = new SolidColorBrush(onSurface) { Opacity = 0.10 },
+            ["MaterialDesign.Brush.Foreground"] = resources["MaterialDesign3.Brush.OnSurfaceVariant"]
+        };
+
+        // Resolve the shared grid templates against this scheme without replacing MD2 resources.
+        resources["MaterialDesign3.DataGrid.Brushes"] = new ResourceDictionary
+        {
+            ["MaterialDesign.Brush.DataGrid.Selected"] = resources["MaterialDesign.Brush.Secondary.Container"],
+            ["MaterialDesign.Brush.DataGrid.RowHoverBackground"] = new SolidColorBrush(onSurface) { Opacity = 0.08 },
+            ["MaterialDesign.Brush.DataGrid.ButtonPressed"] = new SolidColorBrush(onSurface) { Opacity = 0.10 },
+            ["MaterialDesign.Brush.DataGrid.PopupBorder"] = resources["MaterialDesign3.Brush.OutlineVariant"],
+            ["MaterialDesign.Brush.Primary"] = resources["MaterialDesign3.Brush.Primary"],
+            ["MaterialDesign.Brush.Error"] = resources["MaterialDesign3.Brush.Error"],
+            ["MaterialDesign.Brush.Foreground"] = resources["MaterialDesign3.Brush.OnSurface"],
+            ["MaterialDesign.Brush.Background"] = resources["MaterialDesign3.Brush.SurfaceContainer"]
+        };
+    }
 
     public static void SetObsoleteBrushes(this ResourceDictionary resourceDictionary, Theme theme)
     {

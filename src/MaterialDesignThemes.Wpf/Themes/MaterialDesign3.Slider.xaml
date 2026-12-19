@@ -1,11 +1,12 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:keyboard="clr-namespace:MaterialDesignThemes.Wpf.Behaviors.Internal"
+                    xmlns:internal="clr-namespace:MaterialDesignThemes.Wpf.Internal"
+                    xmlns:colors="clr-namespace:MaterialDesignColors;assembly=MaterialDesignColors"
                     xmlns:convertersInternal="clr-namespace:MaterialDesignThemes.Wpf.Converters.Internal"
                     xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
-
   <ResourceDictionary.MergedDictionaries>
-    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Shadows.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Tokens.xaml" />
   </ResourceDictionary.MergedDictionaries>
 
   <Style x:Key="MaterialDesign3.MaterialDesignRepeatButton" TargetType="{x:Type RepeatButton}">
@@ -15,1028 +16,173 @@
     <Setter Property="OverridesDefaultStyle" Value="True" />
     <Setter Property="Template">
       <Setter.Value>
-        <ControlTemplate TargetType="{x:Type RepeatButton}">
+        <ControlTemplate TargetType="RepeatButton">
           <Rectangle Fill="Transparent" />
         </ControlTemplate>
       </Setter.Value>
     </Setter>
   </Style>
 
-  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignSliderThumb" TargetType="{x:Type Thumb}">
-    <ControlTemplate.Resources>
-      <Storyboard x:Key="MaterialDesign3.ShowFocusVisualStoryboard">
-        <DoubleAnimation Storyboard.TargetName="focusedHalo"
-                         Storyboard.TargetProperty="Opacity"
-                         To="0.15"
-                         Duration="0" />
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-      </Storyboard>
-      <Storyboard x:Key="MaterialDesign3.HideFocusVisualStoryboard">
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="Opacity">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0.15" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo"
-                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                       Duration="0">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0" />
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo"
-                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                       Duration="0">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0" />
-        </DoubleAnimationUsingKeyFrames>
-      </Storyboard>
-    </ControlTemplate.Resources>
-    <Grid x:Name="thumbGrid"
-          Width="18"
-          Height="20">
-      <Ellipse x:Name="halo"
-               Width="48"
-               Height="48"
-               Margin="-24"
-               Fill="{TemplateBinding Foreground}"
-               Opacity="0" />
-      <Ellipse x:Name="focusedHalo"
-               Width="48"
-               Height="48"
-               Margin="-24"
-               Fill="{TemplateBinding Foreground}"
-               Opacity="0.15"
-               RenderTransformOrigin="0.5,0.5">
-        <Ellipse.RenderTransform>
-          <ScaleTransform ScaleX="0" ScaleY="0" />
-        </Ellipse.RenderTransform>
-      </Ellipse>
-      <AdornerDecorator CacheMode="{Binding RelativeSource={RelativeSource Self}, Path=(wpf:ShadowAssist.CacheMode)}">
-        <Ellipse x:Name="grip"
-                 Margin="-1,0"
-                 Effect="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=RangeBase}, Path=(wpf:ElevationAssist.Elevation), Converter={x:Static converters:ShadowConverter.Instance}}"
-                 Fill="{TemplateBinding Foreground}" />
-      </AdornerDecorator>
+  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignSliderThumb" TargetType="Thumb">
+    <Grid Background="Transparent">
+      <Border x:Name="Handle" Width="4" Height="44" Background="{TemplateBinding Foreground}" CornerRadius="2" />
+      <Border x:Name="Indicator" MinWidth="48" Height="44" Margin="-120,-60"
+              HorizontalAlignment="Center" VerticalAlignment="Center" Padding="12,0"
+              Background="{DynamicResource MaterialDesign3.Brush.InverseSurface}"
+              CornerRadius="22" IsHitTestVisible="False" Visibility="Collapsed">
+        <Border.RenderTransform>
+          <TranslateTransform Y="-56" />
+        </Border.RenderTransform>
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="Medium"
+                   Foreground="{DynamicResource MaterialDesign3.Brush.InverseOnSurface}">
+          <TextBlock.Text>
+            <MultiBinding Converter="{x:Static convertersInternal:SliderToolTipConverter.Instance}">
+              <Binding Path="Value" RelativeSource="{RelativeSource AncestorType=Slider}" />
+              <Binding Path="(wpf:SliderAssist.ToolTipFormat)" RelativeSource="{RelativeSource AncestorType=Slider}" />
+            </MultiBinding>
+          </TextBlock.Text>
+        </TextBlock>
+      </Border>
     </Grid>
     <ControlTemplate.Triggers>
-      <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource FindAncestor, AncestorType=RangeBase}}" Value="{x:Static Orientation.Vertical}">
-        <Setter TargetName="grip" Property="Margin" Value="0,-1" />
-        <Setter TargetName="thumbGrid" Property="Height" Value="18" />
-        <Setter TargetName="thumbGrid" Property="Width" Value="20" />
+      <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Slider}}" Value="Vertical">
+        <Setter TargetName="Handle" Property="LayoutTransform">
+          <Setter.Value>
+            <RotateTransform Angle="90" />
+          </Setter.Value>
+        </Setter>
+        <Setter TargetName="Indicator" Property="RenderTransform">
+          <Setter.Value>
+            <TranslateTransform X="-60" />
+          </Setter.Value>
+        </Setter>
       </DataTrigger>
-      <Trigger Property="IsMouseOver" Value="true">
-        <Trigger.EnterActions>
-          <BeginStoryboard>
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="halo"
-                               Storyboard.TargetProperty="Opacity"
-                               To="0.15"
-                               Duration="0:0:0.2" />
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.EnterActions>
-        <Trigger.ExitActions>
-          <BeginStoryboard>
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="halo"
-                               Storyboard.TargetProperty="Opacity"
-                               To="0"
-                               Duration="0:0:0.2" />
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.ExitActions>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding (keyboard:KeyboardFocusAssist.IsVisible), RelativeSource={RelativeSource AncestorType=Slider}}" Value="True" />
+          <Condition Binding="{Binding (wpf:SliderAssist.OnlyShowFocusVisualWhileDragging), RelativeSource={RelativeSource AncestorType=Slider}}" Value="False" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="Handle" Property="Width" Value="2" />
+        <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+      </MultiDataTrigger>
+      <Trigger Property="IsDragging" Value="True">
+        <Setter TargetName="Handle" Property="Width" Value="2" />
+        <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
       </Trigger>
-      <DataTrigger Value="True">
-        <DataTrigger.Binding>
-          <MultiBinding Converter="{x:Static converters:BooleanAllConverter.Instance}">
-            <Binding Path="IsFocused" RelativeSource="{RelativeSource FindAncestor, AncestorType=RangeBase}" />
-            <Binding Converter="{x:Static converters:InvertBooleanConverter.Instance}"
-                     Path="(wpf:SliderAssist.OnlyShowFocusVisualWhileDragging)"
-                     RelativeSource="{RelativeSource FindAncestor,
-                                                     AncestorType=RangeBase}" />
-          </MultiBinding>
-        </DataTrigger.Binding>
-        <DataTrigger.EnterActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.ShowFocusVisualStoryboard}" />
-        </DataTrigger.EnterActions>
-        <DataTrigger.ExitActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.HideFocusVisualStoryboard}" />
-        </DataTrigger.ExitActions>
+      <DataTrigger Binding="{Binding AutoToolTipPlacement, RelativeSource={RelativeSource AncestorType=Slider}}" Value="TopLeft">
+        <Setter TargetName="Indicator" Property="Visibility" Value="Collapsed" />
       </DataTrigger>
-      <DataTrigger Value="True">
-        <DataTrigger.Binding>
-          <MultiBinding Converter="{x:Static converters:BooleanAllConverter.Instance}">
-            <Binding Path="IsDragging" RelativeSource="{RelativeSource Self}" />
-            <Binding Path="(wpf:SliderAssist.OnlyShowFocusVisualWhileDragging)" RelativeSource="{RelativeSource FindAncestor, AncestorType=RangeBase}" />
-          </MultiBinding>
-        </DataTrigger.Binding>
-        <DataTrigger.EnterActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.ShowFocusVisualStoryboard}" />
-        </DataTrigger.EnterActions>
-        <DataTrigger.ExitActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.HideFocusVisualStoryboard}" />
-        </DataTrigger.ExitActions>
+      <DataTrigger Binding="{Binding AutoToolTipPlacement, RelativeSource={RelativeSource AncestorType=Slider}}" Value="BottomRight">
+        <Setter TargetName="Indicator" Property="Visibility" Value="Collapsed" />
       </DataTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Handle" Property="Background" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+        <Setter TargetName="Handle" Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContent}" />
+      </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
 
-  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignDiscreteSliderThumb" TargetType="{x:Type Thumb}">
-    <ControlTemplate.Resources>
-      <Storyboard x:Key="MaterialDesign3.ShowFocusVisualStoryboard">
-        <DoubleAnimation Storyboard.TargetName="focusedHalo"
-                         Storyboard.TargetProperty="Opacity"
-                         To="0.15"
-                         Duration="0" />
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="label"
-                                       Storyboard.TargetProperty="Visibility"
-                                       Duration="0">
-          <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}" />
-        </ObjectAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="label" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="label" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-      </Storyboard>
-      <Storyboard x:Key="MaterialDesign3.HideFocusVisualStoryboard">
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="Opacity">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0.15" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo"
-                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                       Duration="0">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0" />
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo"
-                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                       Duration="0">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0" />
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="label" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="label" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="label"
-                                       Storyboard.TargetProperty="Visibility"
-                                       Duration="0">
-          <DiscreteObjectKeyFrame KeyTime="0:0:0.1" Value="{x:Static Visibility.Collapsed}" />
-        </ObjectAnimationUsingKeyFrames>
-      </Storyboard>
-    </ControlTemplate.Resources>
-    <Grid Width="18" Height="20">
-      <Ellipse x:Name="halo"
-               Width="48"
-               Height="48"
-               Margin="-24"
-               Fill="{TemplateBinding Foreground}"
-               Opacity="0" />
-      <Ellipse x:Name="focusedHalo"
-               Width="48"
-               Height="48"
-               Margin="-24"
-               Fill="{TemplateBinding Foreground}"
-               Opacity="0.15"
-               RenderTransformOrigin="0.5,0.5">
-        <Ellipse.RenderTransform>
-          <ScaleTransform ScaleX="0" ScaleY="0" />
-        </Ellipse.RenderTransform>
-      </Ellipse>
-      <Canvas>
-        <Grid x:Name="label"
-              Height="36"
-              IsHitTestVisible="False"
-              RenderTransformOrigin="0.5,1"
-              Visibility="Collapsed">
-          <Grid.RenderTransform>
-            <TransformGroup>
-              <ScaleTransform ScaleX="0" ScaleY="0" />
-              <TranslateTransform X="{Binding ActualWidth, ElementName=label, Converter={x:Static convertersInternal:SliderValueLabelPositionConverter.Instance}, ConverterParameter={x:Static Orientation.Horizontal}}" Y="-40" />
-            </TransformGroup>
-          </Grid.RenderTransform>
-          <AdornerDecorator CacheMode="{Binding RelativeSource={RelativeSource Self}, Path=(wpf:ShadowAssist.CacheMode)}">
-            <Grid Effect="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=RangeBase}, Path=(wpf:ElevationAssist.Elevation), Converter={x:Static converters:ShadowConverter.Instance}}">
-              <Rectangle Margin="0,0,0,5"
-                         Fill="{DynamicResource MaterialDesign.Brush.ToolTip.Background}"
-                         RadiusX="2"
-                         RadiusY="2" />
-              <Polygon HorizontalAlignment="Center"
-                       VerticalAlignment="Bottom"
-                       Fill="{DynamicResource MaterialDesign.Brush.ToolTip.Background}"
-                       Points="0,0 4.5,5 9,0" />
-            </Grid>
-          </AdornerDecorator>
-          <TextBlock Margin="12,0,12,5"
-                     VerticalAlignment="Center"
-                     Foreground="{DynamicResource MaterialDesign.Brush.Background}"
-                     TextAlignment="Center">
-            <TextBlock.Text>
-              <MultiBinding Converter="{x:Static convertersInternal:SliderToolTipConverter.Instance}"
-                            NotifyOnValidationError="True"
-                            TargetNullValue=""
-                            ValidatesOnDataErrors="True">
-                <Binding Path="Value"
-                         RelativeSource="{RelativeSource FindAncestor,
-                                                         AncestorType=RangeBase}"
-                         TargetNullValue="" />
-                <Binding Path="(wpf:SliderAssist.ToolTipFormat)" RelativeSource="{RelativeSource FindAncestor, AncestorType=RangeBase}" />
-              </MultiBinding>
-            </TextBlock.Text>
-          </TextBlock>
-        </Grid>
-      </Canvas>
-      <AdornerDecorator CacheMode="{Binding RelativeSource={RelativeSource Self}, Path=(wpf:ShadowAssist.CacheMode)}">
-        <Ellipse x:Name="grip"
-                 Margin="-1,0"
-                 Effect="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=RangeBase}, Path=(wpf:ElevationAssist.Elevation), Converter={x:Static converters:ShadowConverter.Instance}}"
-                 Fill="{TemplateBinding Foreground}" />
-      </AdornerDecorator>
-    </Grid>
-    <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="true">
-        <Trigger.EnterActions>
-          <BeginStoryboard>
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="halo"
-                               Storyboard.TargetProperty="Opacity"
-                               To="0.15"
-                               Duration="0:0:0.2" />
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.EnterActions>
-        <Trigger.ExitActions>
-          <BeginStoryboard>
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="halo"
-                               Storyboard.TargetProperty="Opacity"
-                               To="0"
-                               Duration="0:0:0.2" />
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.ExitActions>
-      </Trigger>
-      <DataTrigger Value="True">
-        <DataTrigger.Binding>
-          <MultiBinding Converter="{x:Static converters:BooleanAllConverter.Instance}">
-            <Binding Path="IsFocused" RelativeSource="{RelativeSource FindAncestor, AncestorType=RangeBase}" />
-            <Binding Converter="{x:Static converters:InvertBooleanConverter.Instance}"
-                     Path="(wpf:SliderAssist.OnlyShowFocusVisualWhileDragging)"
-                     RelativeSource="{RelativeSource FindAncestor,
-                                                     AncestorType=RangeBase}" />
-          </MultiBinding>
-        </DataTrigger.Binding>
-        <DataTrigger.EnterActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.ShowFocusVisualStoryboard}" />
-        </DataTrigger.EnterActions>
-        <DataTrigger.ExitActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.HideFocusVisualStoryboard}" />
-        </DataTrigger.ExitActions>
-      </DataTrigger>
-      <DataTrigger Value="True">
-        <DataTrigger.Binding>
-          <MultiBinding Converter="{x:Static converters:BooleanAllConverter.Instance}">
-            <Binding Path="IsDragging" RelativeSource="{RelativeSource Self}" />
-            <Binding Path="(wpf:SliderAssist.OnlyShowFocusVisualWhileDragging)" RelativeSource="{RelativeSource FindAncestor, AncestorType=RangeBase}" />
-          </MultiBinding>
-        </DataTrigger.Binding>
-        <DataTrigger.EnterActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.ShowFocusVisualStoryboard}" />
-        </DataTrigger.EnterActions>
-        <DataTrigger.ExitActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.HideFocusVisualStoryboard}" />
-        </DataTrigger.ExitActions>
-      </DataTrigger>
-    </ControlTemplate.Triggers>
-  </ControlTemplate>
-
-  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignLeftDiscreteSliderThumb" TargetType="{x:Type Thumb}">
-    <ControlTemplate.Resources>
-      <Storyboard x:Key="MaterialDesign3.ShowFocusVisualStoryboard">
-        <DoubleAnimation Storyboard.TargetName="focusedHalo"
-                         Storyboard.TargetProperty="Opacity"
-                         To="0.15"
-                         Duration="0" />
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="label"
-                                       Storyboard.TargetProperty="Visibility"
-                                       Duration="0">
-          <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}" />
-        </ObjectAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="label" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="label" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="1">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-      </Storyboard>
-      <Storyboard x:Key="MaterialDesign3.HideFocusVisualStoryboard">
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo" Storyboard.TargetProperty="Opacity">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0.15" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo"
-                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                       Duration="0">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0" />
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="focusedHalo"
-                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                       Duration="0">
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0" />
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="label" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="label" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
-          <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-          <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="0">
-            <EasingDoubleKeyFrame.EasingFunction>
-              <SineEase EasingMode="EaseInOut" />
-            </EasingDoubleKeyFrame.EasingFunction>
-          </EasingDoubleKeyFrame>
-        </DoubleAnimationUsingKeyFrames>
-        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="label"
-                                       Storyboard.TargetProperty="Visibility"
-                                       Duration="0">
-          <DiscreteObjectKeyFrame KeyTime="0:0:0.1" Value="{x:Static Visibility.Collapsed}" />
-        </ObjectAnimationUsingKeyFrames>
-      </Storyboard>
-    </ControlTemplate.Resources>
-    <Grid Width="20" Height="18">
-      <Ellipse x:Name="halo"
-               Width="48"
-               Height="48"
-               Margin="-24"
-               Fill="{TemplateBinding Foreground}"
-               Opacity="0" />
-      <Ellipse x:Name="focusedHalo"
-               Width="48"
-               Height="48"
-               Margin="-24"
-               Fill="{TemplateBinding Foreground}"
-               Opacity="0.15"
-               RenderTransformOrigin="0.5,0.5">
-        <Ellipse.RenderTransform>
-          <ScaleTransform ScaleX="0" ScaleY="0" />
-        </Ellipse.RenderTransform>
-      </Ellipse>
-      <Canvas>
-        <Grid x:Name="label"
-              Height="31"
-              IsHitTestVisible="False"
-              RenderTransformOrigin="1,0.5"
-              Visibility="Collapsed">
-          <Grid.RenderTransform>
-            <TransformGroup>
-              <ScaleTransform ScaleX="0" ScaleY="0" />
-              <TranslateTransform X="{Binding ActualWidth, ElementName=label, Converter={x:Static convertersInternal:SliderValueLabelPositionConverter.Instance}, ConverterParameter={x:Static Orientation.Vertical}}" Y="-7" />
-            </TransformGroup>
-          </Grid.RenderTransform>
-          <AdornerDecorator CacheMode="{Binding RelativeSource={RelativeSource Self}, Path=(wpf:ShadowAssist.CacheMode)}">
-            <Grid Effect="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=RangeBase}, Path=(wpf:ElevationAssist.Elevation), Converter={x:Static converters:ShadowConverter.Instance}}">
-              <Rectangle Margin="0,0,5,0"
-                         Fill="{DynamicResource MaterialDesign.Brush.ToolTip.Background}"
-                         RadiusX="2"
-                         RadiusY="2" />
-              <Polygon HorizontalAlignment="Right"
-                       VerticalAlignment="Center"
-                       Fill="{DynamicResource MaterialDesign.Brush.ToolTip.Background}"
-                       Points="0,0 6,5 0,10" />
-            </Grid>
-          </AdornerDecorator>
-          <TextBlock Margin="12,0,17,0"
-                     VerticalAlignment="Center"
-                     Foreground="{DynamicResource MaterialDesign.Brush.Background}"
-                     TextAlignment="Center">
-            <TextBlock.Text>
-              <MultiBinding Converter="{x:Static convertersInternal:SliderToolTipConverter.Instance}"
-                            NotifyOnValidationError="True"
-                            TargetNullValue=""
-                            ValidatesOnDataErrors="True">
-                <Binding Path="Value"
-                         RelativeSource="{RelativeSource FindAncestor,
-                                                         AncestorType=RangeBase}"
-                         TargetNullValue="" />
-                <Binding Path="(wpf:SliderAssist.ToolTipFormat)" RelativeSource="{RelativeSource FindAncestor, AncestorType=RangeBase}" />
-              </MultiBinding>
-            </TextBlock.Text>
-          </TextBlock>
-        </Grid>
-      </Canvas>
-      <AdornerDecorator CacheMode="{Binding RelativeSource={RelativeSource Self}, Path=(wpf:ShadowAssist.CacheMode)}">
-        <Ellipse x:Name="grip"
-                 Margin="0,-1"
-                 Effect="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=RangeBase}, Path=(wpf:ElevationAssist.Elevation), Converter={x:Static converters:ShadowConverter.Instance}}"
-                 Fill="{TemplateBinding Foreground}" />
-      </AdornerDecorator>
-    </Grid>
-    <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="true">
-        <Trigger.EnterActions>
-          <BeginStoryboard>
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="halo"
-                               Storyboard.TargetProperty="Opacity"
-                               To="0.15"
-                               Duration="0:0:0.2" />
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.EnterActions>
-        <Trigger.ExitActions>
-          <BeginStoryboard>
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="halo"
-                               Storyboard.TargetProperty="Opacity"
-                               To="0"
-                               Duration="0:0:0.2" />
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.ExitActions>
-      </Trigger>
-      <DataTrigger Value="True">
-        <DataTrigger.Binding>
-          <MultiBinding Converter="{x:Static converters:BooleanAllConverter.Instance}">
-            <Binding Path="IsFocused" RelativeSource="{RelativeSource FindAncestor, AncestorType=RangeBase}" />
-            <Binding Converter="{x:Static converters:InvertBooleanConverter.Instance}"
-                     Path="(wpf:SliderAssist.OnlyShowFocusVisualWhileDragging)"
-                     RelativeSource="{RelativeSource FindAncestor,
-                                                     AncestorType=RangeBase}" />
-          </MultiBinding>
-        </DataTrigger.Binding>
-        <DataTrigger.EnterActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.ShowFocusVisualStoryboard}" />
-        </DataTrigger.EnterActions>
-        <DataTrigger.ExitActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.HideFocusVisualStoryboard}" />
-        </DataTrigger.ExitActions>
-      </DataTrigger>
-      <DataTrigger Value="True">
-        <DataTrigger.Binding>
-          <MultiBinding Converter="{x:Static converters:BooleanAllConverter.Instance}">
-            <Binding Path="IsDragging" RelativeSource="{RelativeSource Self}" />
-            <Binding Path="(wpf:SliderAssist.OnlyShowFocusVisualWhileDragging)" RelativeSource="{RelativeSource FindAncestor, AncestorType=RangeBase}" />
-          </MultiBinding>
-        </DataTrigger.Binding>
-        <DataTrigger.EnterActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.ShowFocusVisualStoryboard}" />
-        </DataTrigger.EnterActions>
-        <DataTrigger.ExitActions>
-          <BeginStoryboard Storyboard="{StaticResource MaterialDesign3.HideFocusVisualStoryboard}" />
-        </DataTrigger.ExitActions>
-      </DataTrigger>
-    </ControlTemplate.Triggers>
-  </ControlTemplate>
-
-  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignSliderHorizontal" TargetType="{x:Type Slider}">
-    <Border Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            SnapsToDevicePixels="True"
-            UseLayoutRounding="True">
-      <Grid SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" MinHeight="{TemplateBinding MinHeight}" />
-          <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <TickBar x:Name="TopTick"
-                 Grid.Row="0"
-                 Height="4"
-                 Margin="0,0,0,2"
-                 Fill="{TemplateBinding Foreground}"
-                 Placement="Top"
-                 Visibility="Collapsed" />
-        <TickBar x:Name="BottomTick"
-                 Grid.Row="2"
-                 Height="4"
-                 Margin="0,2,0,0"
-                 Fill="{TemplateBinding Foreground}"
-                 Placement="Bottom"
-                 Visibility="Collapsed" />
-        <Rectangle Grid.Row="1"
-                   Height="4"
-                   VerticalAlignment="Center"
-                   Fill="{TemplateBinding Foreground}"
-                   Opacity="0.38"
-                   RadiusX="2"
-                   RadiusY="2" />
-        <Border x:Name="activeTrack"
-                Grid.Row="1"
-                Width="{Binding DecreaseRepeatButton.ActualWidth, ElementName=PART_Track}"
-                Height="4"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Background="{TemplateBinding Foreground}"
-                CornerRadius="3,0,0,3" />
-        <!-- Selection range must be wrapped in a Canvas for the position to be updated correctly -->
-        <Canvas Grid.Row="1"
-                Height="6"
-                VerticalAlignment="Center">
-          <Rectangle x:Name="PART_SelectionRange"
-                     Height="6"
-                     Fill="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
-                     RadiusX="2"
-                     RadiusY="2"
-                     Visibility="Collapsed" />
-        </Canvas>
-        <Track x:Name="PART_Track"
-               Grid.Row="1"
-               Height="20">
+  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignSliderHorizontal" TargetType="Slider">
+    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+      <Grid x:Name="Layout" Height="48" MinWidth="48">
+        <internal:SliderTrack x:Name="Rail" IsHitTestVisible="False" ReservedSpace="24" Placement="Bottom"
+                              Fill="{TemplateBinding Foreground}"
+                              InactiveFill="{DynamicResource MaterialDesign.Brush.Secondary.Container}"
+                              ActiveStop="{DynamicResource MaterialDesign3.Brush.OnPrimary}"
+                              InactiveStop="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}"
+                              Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                              Value="{TemplateBinding Value}" IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                              Ticks="{TemplateBinding Ticks}" TickFrequency="{TemplateBinding TickFrequency}"
+                              HideActiveTrack="{TemplateBinding wpf:SliderAssist.HideActiveTrack}"
+                              IsSelectionRangeEnabled="{TemplateBinding IsSelectionRangeEnabled}"
+                              SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" />
+        <Track x:Name="PART_Track">
           <Track.DecreaseRepeatButton>
             <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
           </Track.DecreaseRepeatButton>
           <Track.IncreaseRepeatButton>
             <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
           </Track.IncreaseRepeatButton>
-          <!-- It's important that the Thumb gets added last in the XAML to make sure it is drawn on top of both repeat buttons -->
           <Track.Thumb>
-            <Thumb Foreground="{TemplateBinding Foreground}"
-                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+            <Thumb x:Name="HandleTarget" Width="24" Focusable="False" Foreground="{TemplateBinding Foreground}"
                    Template="{StaticResource MaterialDesign3.MaterialDesignSliderThumb}" />
           </Track.Thumb>
         </Track>
+        <Border x:Name="FocusRing" Visibility="Collapsed" CornerRadius="12" BorderThickness="2"
+                BorderBrush="{DynamicResource MaterialDesign3.Brush.Secondary}" IsHitTestVisible="False" />
       </Grid>
     </Border>
     <ControlTemplate.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="keyboard:KeyboardFocusAssist.IsVisible" Value="True" />
+          <Condition Property="wpf:SliderAssist.OnlyShowFocusVisualWhileDragging" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="Orientation" Value="Vertical">
+        <Setter TargetName="Layout" Property="Height" Value="Auto" />
+        <Setter TargetName="Layout" Property="MinHeight" Value="{StaticResource MaterialDesign3.Size.TouchTarget}" />
+        <Setter TargetName="Layout" Property="Width" Value="48" />
+        <Setter TargetName="HandleTarget" Property="Width" Value="Auto" />
+        <Setter TargetName="HandleTarget" Property="Height" Value="24" />
+        <Setter TargetName="Rail" Property="Placement" Value="Left" />
+      </Trigger>
+      <Trigger Property="IsSnapToTickEnabled" Value="True">
+        <Setter TargetName="Rail" Property="ShowTicks" Value="True" />
+      </Trigger>
       <Trigger Property="TickPlacement" Value="TopLeft">
-        <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Rail" Property="ShowTicks" Value="True" />
       </Trigger>
       <Trigger Property="TickPlacement" Value="BottomRight">
-        <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Rail" Property="ShowTicks" Value="True" />
       </Trigger>
       <Trigger Property="TickPlacement" Value="Both">
-        <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
-        <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Rail" Property="ShowTicks" Value="True" />
       </Trigger>
-      <Trigger Property="IsSelectionRangeEnabled" Value="true">
-        <Setter TargetName="PART_SelectionRange" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="IsDirectionReversed" Value="True">
-        <Setter TargetName="activeTrack" Property="CornerRadius" Value="0,3,3,0" />
-        <Setter TargetName="activeTrack" Property="HorizontalAlignment" Value="Right" />
-      </Trigger>
-      <Trigger Property="wpf:SliderAssist.HideActiveTrack" Value="True">
-        <Setter TargetName="activeTrack" Property="Visibility" Value="Hidden" />
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Rail" Property="Fill" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+        <Setter TargetName="Rail" Property="InactiveFill" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+        <Setter TargetName="Rail" Property="ActiveStop" Value="{DynamicResource MaterialDesign3.Brush.InverseOnSurface}" />
+        <Setter TargetName="Rail" Property="InactiveStop" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
 
-  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignSliderVertical" TargetType="{x:Type Slider}">
-    <Border Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            SnapsToDevicePixels="True"
-            UseLayoutRounding="True">
-      <Grid SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" MinWidth="{TemplateBinding MinWidth}" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <TickBar x:Name="TopTick"
-                 Grid.Column="0"
-                 Width="4"
-                 Margin="0,0,2,0"
-                 Fill="{TemplateBinding Foreground}"
-                 Placement="Left"
-                 Visibility="Collapsed" />
-        <TickBar x:Name="BottomTick"
-                 Grid.Column="2"
-                 Width="4"
-                 Margin="2,0,0,0"
-                 Fill="{TemplateBinding Foreground}"
-                 Placement="Right"
-                 Visibility="Collapsed" />
-        <Rectangle Grid.Column="1"
-                   Width="4"
-                   HorizontalAlignment="Center"
-                   Fill="{TemplateBinding Foreground}"
-                   Opacity="0.38"
-                   RadiusX="2"
-                   RadiusY="2" />
-        <Border x:Name="activeTrack"
-                Grid.Column="1"
-                Width="4"
-                Height="{Binding DecreaseRepeatButton.ActualHeight, ElementName=PART_Track}"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                Background="{TemplateBinding Foreground}"
-                CornerRadius="0,0,3,3" />
-        <!-- Selection range must be wrapped in a Canvas for the position to be updated correctly -->
-        <Canvas Grid.Column="1"
-                Width="6"
-                HorizontalAlignment="Center">
-          <Rectangle x:Name="PART_SelectionRange"
-                     Width="6"
-                     Fill="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
-                     RadiusX="2"
-                     RadiusY="2"
-                     Visibility="Collapsed" />
-        </Canvas>
-        <Track x:Name="PART_Track"
-               Grid.Column="1"
-               Width="20">
-          <Track.DecreaseRepeatButton>
-            <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
-          </Track.DecreaseRepeatButton>
-          <Track.IncreaseRepeatButton>
-            <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
-          </Track.IncreaseRepeatButton>
-          <!-- It's important that the Thumb gets added last in the XAML to make sure it is drawn on top of both repeat buttons -->
-          <Track.Thumb>
-            <Thumb Foreground="{TemplateBinding Foreground}"
-                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                   Template="{StaticResource MaterialDesign3.MaterialDesignSliderThumb}" />
-          </Track.Thumb>
-        </Track>
-      </Grid>
-    </Border>
-    <ControlTemplate.Triggers>
-      <Trigger Property="TickPlacement" Value="TopLeft">
-        <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="TickPlacement" Value="BottomRight">
-        <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="TickPlacement" Value="Both">
-        <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
-        <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="IsSelectionRangeEnabled" Value="true">
-        <Setter TargetName="PART_SelectionRange" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="IsDirectionReversed" Value="True">
-        <Setter TargetName="activeTrack" Property="CornerRadius" Value="3,3,0,0" />
-        <Setter TargetName="activeTrack" Property="VerticalAlignment" Value="Top" />
-      </Trigger>
-      <Trigger Property="wpf:SliderAssist.HideActiveTrack" Value="True">
-        <Setter TargetName="activeTrack" Property="Visibility" Value="Hidden" />
-      </Trigger>
-    </ControlTemplate.Triggers>
-  </ControlTemplate>
+  <!-- Retain the existing template keys for consumers of the standalone dictionary. -->
+  <colors:StaticResource x:Key="MaterialDesign3.MaterialDesignDiscreteSliderThumb" ResourceKey="MaterialDesign3.MaterialDesignSliderThumb" />
+  <colors:StaticResource x:Key="MaterialDesign3.MaterialDesignLeftDiscreteSliderThumb" ResourceKey="MaterialDesign3.MaterialDesignSliderThumb" />
+  <colors:StaticResource x:Key="MaterialDesign3.MaterialDesignSliderVertical" ResourceKey="MaterialDesign3.MaterialDesignSliderHorizontal" />
+  <colors:StaticResource x:Key="MaterialDesign3.MaterialDesignDiscreteSliderHorizontal" ResourceKey="MaterialDesign3.MaterialDesignSliderHorizontal" />
+  <colors:StaticResource x:Key="MaterialDesign3.MaterialDesignDiscreteSliderVertical" ResourceKey="MaterialDesign3.MaterialDesignSliderHorizontal" />
 
-  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignDiscreteSliderHorizontal" TargetType="{x:Type Slider}">
-    <Border Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            SnapsToDevicePixels="True"
-            UseLayoutRounding="True">
-      <Grid SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" MinHeight="{TemplateBinding MinHeight}" />
-          <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <TickBar x:Name="TopTick"
-                 Grid.Row="0"
-                 Height="4"
-                 Margin="0,0,0,2"
-                 Fill="{TemplateBinding Foreground}"
-                 Placement="Top"
-                 Visibility="Collapsed" />
-        <TickBar x:Name="BottomTick"
-                 Grid.Row="2"
-                 Height="4"
-                 Margin="0,2,0,0"
-                 Fill="{TemplateBinding Foreground}"
-                 Placement="Bottom"
-                 Visibility="Collapsed" />
-        <Rectangle Grid.Row="1"
-                   Height="4"
-                   VerticalAlignment="Center"
-                   Fill="{TemplateBinding Foreground}"
-                   Opacity="0.38"
-                   RadiusX="2"
-                   RadiusY="2" />
-        <Border x:Name="activeTrack"
-                Grid.Row="1"
-                Width="{Binding DecreaseRepeatButton.ActualWidth, ElementName=PART_Track}"
-                Height="4"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Background="{TemplateBinding Foreground}"
-                CornerRadius="3,0,0,3" />
-        <!-- Selection range must be wrapped in a Canvas for the position to be updated correctly -->
-        <Canvas Grid.Row="1"
-                Height="6"
-                VerticalAlignment="Center">
-          <Rectangle x:Name="PART_SelectionRange"
-                     Height="6"
-                     Fill="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
-                     RadiusX="2"
-                     RadiusY="2"
-                     Visibility="Collapsed" />
-        </Canvas>
-        <Track x:Name="PART_Track"
-               Grid.Row="1"
-               Height="20">
-          <Track.DecreaseRepeatButton>
-            <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
-          </Track.DecreaseRepeatButton>
-          <Track.IncreaseRepeatButton>
-            <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
-          </Track.IncreaseRepeatButton>
-          <!-- It's important that the Thumb gets added last in the XAML to make sure it is drawn on top of both repeat buttons -->
-          <Track.Thumb>
-            <Thumb Foreground="{TemplateBinding Foreground}"
-                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                   Template="{StaticResource MaterialDesign3.MaterialDesignDiscreteSliderThumb}" />
-          </Track.Thumb>
-        </Track>
-      </Grid>
-    </Border>
-    <ControlTemplate.Triggers>
-      <Trigger Property="TickPlacement" Value="TopLeft">
-        <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="TickPlacement" Value="BottomRight">
-        <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="TickPlacement" Value="Both">
-        <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
-        <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="IsSelectionRangeEnabled" Value="true">
-        <Setter TargetName="PART_SelectionRange" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="IsDirectionReversed" Value="True">
-        <Setter TargetName="activeTrack" Property="CornerRadius" Value="0,3,3,0" />
-        <Setter TargetName="activeTrack" Property="HorizontalAlignment" Value="Right" />
-      </Trigger>
-      <Trigger Property="wpf:SliderAssist.HideActiveTrack" Value="True">
-        <Setter TargetName="activeTrack" Property="Visibility" Value="Hidden" />
-      </Trigger>
-    </ControlTemplate.Triggers>
-  </ControlTemplate>
-
-  <ControlTemplate x:Key="MaterialDesign3.MaterialDesignDiscreteSliderVertical" TargetType="{x:Type Slider}">
-    <Border Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            SnapsToDevicePixels="True"
-            UseLayoutRounding="True">
-      <Grid SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" MinWidth="{TemplateBinding MinWidth}" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <TickBar x:Name="TopTick"
-                 Grid.Column="0"
-                 Width="4"
-                 Margin="0,0,2,0"
-                 Fill="{TemplateBinding Foreground}"
-                 Placement="Left"
-                 Visibility="Collapsed" />
-        <TickBar x:Name="BottomTick"
-                 Grid.Column="2"
-                 Width="4"
-                 Margin="2,0,0,0"
-                 Fill="{TemplateBinding Foreground}"
-                 Placement="Right"
-                 Visibility="Collapsed" />
-        <Rectangle Grid.Column="1"
-                   Width="4"
-                   HorizontalAlignment="Center"
-                   Fill="{TemplateBinding Foreground}"
-                   Opacity="0.38"
-                   RadiusX="2"
-                   RadiusY="2" />
-        <Border x:Name="activeTrack"
-                Grid.Column="1"
-                Width="4"
-                Height="{Binding DecreaseRepeatButton.ActualHeight, ElementName=PART_Track}"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                Background="{TemplateBinding Foreground}"
-                CornerRadius="0,0,3,3" />
-        <!-- Selection range must be wrapped in a Canvas for the position to be updated correctly -->
-        <Canvas Grid.Column="1"
-                Width="6"
-                HorizontalAlignment="Center">
-          <Rectangle x:Name="PART_SelectionRange"
-                     Width="6"
-                     Fill="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
-                     RadiusX="2"
-                     RadiusY="2"
-                     Visibility="Collapsed" />
-        </Canvas>
-        <Track x:Name="PART_Track"
-               Grid.Column="1"
-               Width="20">
-          <Track.DecreaseRepeatButton>
-            <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
-          </Track.DecreaseRepeatButton>
-          <Track.IncreaseRepeatButton>
-            <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
-          </Track.IncreaseRepeatButton>
-          <!-- It's important that the Thumb gets added last in the XAML to make sure it is drawn on top of both repeat buttons -->
-          <Track.Thumb>
-            <Thumb Foreground="{TemplateBinding Foreground}"
-                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                   Template="{StaticResource MaterialDesign3.MaterialDesignLeftDiscreteSliderThumb}" />
-          </Track.Thumb>
-        </Track>
-      </Grid>
-    </Border>
-    <ControlTemplate.Triggers>
-      <Trigger Property="TickPlacement" Value="TopLeft">
-        <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="TickPlacement" Value="BottomRight">
-        <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="TickPlacement" Value="Both">
-        <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
-        <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="IsSelectionRangeEnabled" Value="true">
-        <Setter TargetName="PART_SelectionRange" Property="Visibility" Value="Visible" />
-      </Trigger>
-      <Trigger Property="IsDirectionReversed" Value="True">
-        <Setter TargetName="activeTrack" Property="CornerRadius" Value="3,3,0,0" />
-        <Setter TargetName="activeTrack" Property="VerticalAlignment" Value="Top" />
-      </Trigger>
-      <Trigger Property="wpf:SliderAssist.HideActiveTrack" Value="True">
-        <Setter TargetName="activeTrack" Property="Visibility" Value="Hidden" />
-      </Trigger>
-    </ControlTemplate.Triggers>
-  </ControlTemplate>
-
-  <Style x:Key="MaterialDesign3.MaterialDesignSlider" TargetType="{x:Type Slider}">
-    <Setter Property="Background" Value="{x:Null}" />
-    <Setter Property="BorderBrush" Value="Transparent" />
+  <Style x:Key="MaterialDesign3.MaterialDesignSlider" TargetType="Slider">
+    <Setter Property="keyboard:KeyboardFocusAssist.Track" Value="True" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
     <Setter Property="IsMoveToPointEnabled" Value="True" />
-    <Setter Property="SnapsToDevicePixels" Value="False" />
-    <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
+    <Setter Property="Stylus.IsPressAndHoldEnabled" Value="False" />
+    <Setter Property="wpf:SliderAssist.FocusSliderOnClick" Value="True" />
+    <Setter Property="wpf:SliderAssist.ToolTipFormat" Value="{}{0:0.##}" />
     <Setter Property="Template" Value="{StaticResource MaterialDesign3.MaterialDesignSliderHorizontal}" />
-    <Setter Property="UseLayoutRounding" Value="False" />
-    <Setter Property="wpf:ElevationAssist.Elevation" Value="Dp1" />
     <Style.Triggers>
-      <Trigger Property="Orientation" Value="Vertical">
-        <Setter Property="Template" Value="{StaticResource MaterialDesign3.MaterialDesignSliderVertical}" />
-      </Trigger>
-      <Trigger Property="IsEnabled" Value="False">
-        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.CheckBox.Disabled}" />
+      <Trigger Property="IsKeyboardFocusWithin" Value="True">
+        <Setter Property="Panel.ZIndex" Value="1" />
       </Trigger>
     </Style.Triggers>
   </Style>
 
-  <Style x:Key="MaterialDesign3.MaterialDesignDiscreteHorizontalSlider" TargetType="{x:Type Slider}">
-    <Setter Property="Background" Value="{x:Null}" />
-    <Setter Property="BorderBrush" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
-    <Setter Property="IsMoveToPointEnabled" Value="True" />
+  <Style x:Key="MaterialDesign3.MaterialDesignDiscreteSlider" TargetType="Slider" BasedOn="{StaticResource MaterialDesign3.MaterialDesignSlider}">
     <Setter Property="IsSnapToTickEnabled" Value="True" />
+  </Style>
+
+  <Style x:Key="MaterialDesign3.MaterialDesignDiscreteHorizontalSlider" TargetType="Slider" BasedOn="{StaticResource MaterialDesign3.MaterialDesignDiscreteSlider}">
     <Setter Property="Orientation" Value="Horizontal" />
-    <Setter Property="SnapsToDevicePixels" Value="False" />
-    <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
-    <Setter Property="Template" Value="{StaticResource MaterialDesign3.MaterialDesignDiscreteSliderHorizontal}" />
-    <Setter Property="UseLayoutRounding" Value="False" />
-    <Setter Property="wpf:ElevationAssist.Elevation" Value="Dp1" />
-    <Style.Triggers>
-      <Trigger Property="IsEnabled" Value="False">
-        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.CheckBox.Disabled}" />
-      </Trigger>
-      <Trigger Property="wpf:SliderAssist.OnlyShowFocusVisualWhileDragging" Value="False">
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-      </Trigger>
-    </Style.Triggers>
   </Style>
 
-  <Style x:Key="MaterialDesign3.MaterialDesignDiscreteVerticalSlider" TargetType="{x:Type Slider}">
-    <Setter Property="Background" Value="{x:Null}" />
-    <Setter Property="BorderBrush" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
-    <Setter Property="IsMoveToPointEnabled" Value="True" />
-    <Setter Property="IsSnapToTickEnabled" Value="True" />
+  <Style x:Key="MaterialDesign3.MaterialDesignDiscreteVerticalSlider" TargetType="Slider" BasedOn="{StaticResource MaterialDesign3.MaterialDesignDiscreteSlider}">
     <Setter Property="Orientation" Value="Vertical" />
-    <Setter Property="SnapsToDevicePixels" Value="False" />
-    <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
-    <Setter Property="Template" Value="{StaticResource MaterialDesign3.MaterialDesignDiscreteSliderVertical}" />
-    <Setter Property="UseLayoutRounding" Value="False" />
-    <Setter Property="wpf:ElevationAssist.Elevation" Value="Dp1" />
-    <Style.Triggers>
-      <Trigger Property="IsEnabled" Value="False">
-        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.CheckBox.Disabled}" />
-      </Trigger>
-      <Trigger Property="wpf:SliderAssist.OnlyShowFocusVisualWhileDragging" Value="False">
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-      </Trigger>
-    </Style.Triggers>
-  </Style>
-
-  <Style x:Key="MaterialDesign3.MaterialDesignDiscreteSlider"
-         TargetType="{x:Type Slider}"
-         BasedOn="{StaticResource MaterialDesign3.MaterialDesignDiscreteHorizontalSlider}">
-    <Style.Triggers>
-      <Trigger Property="IsEnabled" Value="False">
-        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.CheckBox.Disabled}" />
-      </Trigger>
-      <Trigger Property="Orientation" Value="Horizontal">
-        <Setter Property="Template" Value="{StaticResource MaterialDesign3.MaterialDesignDiscreteSliderHorizontal}" />
-      </Trigger>
-      <Trigger Property="Orientation" Value="Vertical">
-        <Setter Property="Template" Value="{StaticResource MaterialDesign3.MaterialDesignDiscreteSliderVertical}" />
-      </Trigger>
-      <Trigger Property="wpf:SliderAssist.OnlyShowFocusVisualWhileDragging" Value="False">
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-      </Trigger>
-    </Style.Triggers>
   </Style>
 </ResourceDictionary>

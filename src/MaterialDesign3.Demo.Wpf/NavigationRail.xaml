@@ -15,36 +15,29 @@
     <Style x:Key="CustomColorMaterialDesign3NavigationListBoxItem"
            TargetType="ListBoxItem"
            BasedOn="{StaticResource MaterialDesign3.NavigationRailListBoxItem}">
-      <Setter Property="Background" Value="#4A4458" />
-      <Setter Property="Foreground" Value="#E8DEF8" />
+      <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Tertiary.Container}" />
+      <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
     </Style>
   </UserControl.Resources>
 
 
 
-  <StackPanel Orientation="Horizontal">
-    <StackPanel Margin="20,0">
-      <TextBlock HorizontalAlignment="Center" Text="Custom Icon Size" />
+  <WrapPanel Orientation="Horizontal">
+    <StackPanel Margin="8,0">
+      <TextBlock Margin="0,0,0,8" HorizontalAlignment="Center" Text="Custom Icon Size" />
       <smtx:XamlDisplay VerticalAlignment="Top" UniqueKey="navrail_1">
-        <Grid Width="80" Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
+        <Grid Width="80" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
           <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="*" />
           </Grid.RowDefinitions>
 
-          <Button Width="56"
-                  Height="56"
-                  Margin="0,40,0,80"
-                  materialDesign:ButtonAssist.CornerRadius="16"
-                  Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                  BorderThickness="0"
-                  Foreground="{DynamicResource SecondaryHueMidBrushForeground}">
-            <materialDesign:PackIcon Width="24"
-                                     Height="24"
-                                     Kind="PencilOutline" />
+          <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}"
+                  Margin="0,16,0,24">
+            <materialDesign:PackIcon Kind="PencilOutline" />
           </Button>
 
-          <ListBox Grid.Row="1"
+          <ListBox Style="{StaticResource MaterialDesign3.NavigationRailListBox}" Grid.Row="1"
                    VerticalAlignment="Top"
                    SelectedIndex="0">
             <ListBoxItem>
@@ -55,7 +48,7 @@
                   <Setter Property="materialDesign:NavigationRailAssist.UnselectedIcon" Value="CircleOutline" />
                 </Style>
               </ListBoxItem.Style>
-              <TextBlock Text="text 1" />
+              <TextBlock Text="Circle" />
             </ListBoxItem>
             <ListBoxItem>
               <ListBoxItem.Style>
@@ -65,7 +58,7 @@
                   <Setter Property="materialDesign:NavigationRailAssist.UnselectedIcon" Value="TriangleOutline" />
                 </Style>
               </ListBoxItem.Style>
-              <TextBlock Text="text 2" />
+              <TextBlock Text="Triangle" />
             </ListBoxItem>
             <ListBoxItem>
               <ListBoxItem.Style>
@@ -75,7 +68,7 @@
                   <Setter Property="materialDesign:NavigationRailAssist.UnselectedIcon" Value="ReceiptOutline" />
                 </Style>
               </ListBoxItem.Style>
-              <TextBlock Text="text 3" />
+              <TextBlock Text="Square" />
             </ListBoxItem>
           </ListBox>
 
@@ -83,34 +76,25 @@
       </smtx:XamlDisplay>
     </StackPanel>
 
-    <StackPanel Margin="20,0">
-      <TextBlock HorizontalAlignment="Center" Text="MVVM" />
+    <StackPanel Margin="8,0">
+      <TextBlock Margin="0,0,0,8" HorizontalAlignment="Center" Text="Destinations" />
       <smtx:XamlDisplay UniqueKey="navrail_2">
-        <Grid Width="80" Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
+        <Grid Width="80" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
           <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="auto" />
             <RowDefinition Height="*" />
           </Grid.RowDefinitions>
 
-          <ToggleButton Margin="0,32,0,0" Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+          <ToggleButton AutomationProperties.Name="Toggle navigation" Margin="0,8,0,0" Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
 
-          <Button Grid.Row="1"
-                  Width="56"
-                  Height="56"
-                  Margin="0,10,0,40"
-                  materialDesign:ButtonAssist.CornerRadius="16"
-                  Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                  BorderThickness="0"
-                  Click="Button_Click"
-                  Foreground="{DynamicResource SecondaryHueMidBrushForeground}"
-                  Style="{StaticResource MaterialDesignFlatMidBgButton}">
-            <materialDesign:PackIcon Width="24"
-                                     Height="24"
-                                     Kind="PencilOutline" />
+          <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}" Grid.Row="1"
+                  Margin="0,8,0,24"
+                  Click="Button_Click">
+            <materialDesign:PackIcon Kind="PencilOutline" />
           </Button>
 
-          <ListBox Grid.Row="2"
+          <ListBox Style="{StaticResource MaterialDesign3.NavigationRailListBox}" Grid.Row="2"
                    VerticalAlignment="Top"
                    ItemsSource="{Binding SampleList}"
                    SelectedIndex="0">
@@ -133,43 +117,33 @@
       </smtx:XamlDisplay>
     </StackPanel>
 
-    <StackPanel Margin="20,0">
-      <TextBlock HorizontalAlignment="Center" Text="Without Text" />
+    <StackPanel Margin="8,0">
+      <TextBlock Margin="0,0,0,8" HorizontalAlignment="Center" Text="Icons only" />
       <smtx:XamlDisplay UniqueKey="navrail_3">
-        <Grid Width="80" Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
+        <Grid Width="80" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
           <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="*" />
           </Grid.RowDefinitions>
 
-          <Button Width="56"
-                  Height="56"
-                  Margin="0,37,0,80"
-                  materialDesign:ButtonAssist.CornerRadius="16"
-                  Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                  BorderThickness="0"
-                  Click="Button_Click_1"
-                  Foreground="{DynamicResource SecondaryHueMidBrushForeground}"
-                  Style="{StaticResource MaterialDesignFlatMidBgButton}">
-            <materialDesign:PackIcon Width="24"
-                                     Height="24"
-                                     Kind="PencilOutline" />
+          <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}"
+                  Margin="0,16,0,24"
+                  Click="Button_Click_1">
+            <materialDesign:PackIcon Kind="PencilOutline" />
           </Button>
 
           <Viewbox Grid.Row="1"
                    Width="80"
                    VerticalAlignment="Top"
                    Stretch="Uniform">
-            <ListBox Grid.Row="1"
+            <ListBox Style="{StaticResource MaterialDesign3.NavigationRailListBox}" Grid.Row="1"
                      Margin="0,0,0,0"
-                     Foreground="#E8DEF8"
+                     Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}"
                      ItemsSource="{Binding SampleList}"
                      SelectedIndex="0">
               <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationRailPrimaryListBoxItem}">
                   <Setter Property="materialDesign:BadgedAssist.Badge" Value="{Binding Notification}" />
-                  <Setter Property="materialDesign:BadgedAssist.BadgeBackground" Value="#930006" />
-                  <Setter Property="materialDesign:BadgedAssist.BadgeForeground" Value="#FFDAD4" />
                   <Setter Property="materialDesign:NavigationRailAssist.IsTextVisible" Value="False" />
                   <Setter Property="materialDesign:NavigationRailAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
                   <Setter Property="materialDesign:NavigationRailAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
@@ -186,43 +160,35 @@
       </smtx:XamlDisplay>
     </StackPanel>
 
-    <StackPanel Margin="20,0">
-      <TextBlock HorizontalAlignment="Center" Text="Custom Colors" />
+    <StackPanel Margin="8,0">
+      <TextBlock Margin="0,0,0,8" HorizontalAlignment="Center" Text="Color variants" />
       <StackPanel Orientation="Horizontal">
         <smtx:XamlDisplay UniqueKey="navrail_4">
-          <Grid Width="80" Background="#FFFCF3">
+          <Grid Width="80" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
             <Grid.RowDefinitions>
               <RowDefinition Height="auto" />
               <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Button Width="56"
-                    Height="56"
-                    Margin="0,40,0,80"
-                    materialDesign:ButtonAssist.CornerRadius="16"
-                    Background="#AEF0D6"
-                    BorderThickness="0"
-                    Foreground="#002117"
-                    Style="{StaticResource MaterialDesignFlatMidBgButton}">
-              <materialDesign:PackIcon Width="24"
-                                       Height="24"
-                                       Kind="PencilOutline" />
+            <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionButton}"
+                    Margin="0,16,0,24"
+                    Background="{DynamicResource MaterialDesign.Brush.Primary.Container}"
+                    Foreground="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}">
+              <materialDesign:PackIcon Kind="PencilOutline" />
             </Button>
 
             <Viewbox Grid.Row="1"
                      Width="80"
                      VerticalAlignment="Top"
                      Stretch="Uniform">
-              <ListBox Grid.Row="1"
+              <ListBox Style="{StaticResource MaterialDesign3.NavigationRailListBox}" Grid.Row="1"
                        ItemsSource="{Binding SampleList}"
                        SelectedIndex="0">
                 <ListBox.ItemContainerStyle>
                   <Style TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesign3.NavigationRailListBoxItem}">
-                    <Setter Property="Background" Value="#E6E4C0" />
-                    <Setter Property="Foreground" Value="#48473A" />
+                    <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Container}" />
+                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}" />
                     <Setter Property="materialDesign:BadgedAssist.Badge" Value="{Binding Notification}" />
-                    <Setter Property="materialDesign:BadgedAssist.BadgeBackground" Value="#930006" />
-                    <Setter Property="materialDesign:BadgedAssist.BadgeForeground" Value="#FFDAD4" />
                     <Setter Property="materialDesign:BadgedAssist.IsMiniBadge" Value="True" />
                     <Setter Property="materialDesign:NavigationRailAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
                     <Setter Property="materialDesign:NavigationRailAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
@@ -238,27 +204,19 @@
           </Grid>
         </smtx:XamlDisplay>
         <smtx:XamlDisplay UniqueKey="navrail_5">
-          <Grid Width="80" Background="#25232A">
+          <Grid Width="80" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
             <Grid.RowDefinitions>
               <RowDefinition Height="auto" />
               <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <Button Width="56"
-                    Height="56"
-                    Margin="0,40,0,80"
-                    materialDesign:ButtonAssist.CornerRadius="16"
-                    Background="#633B48"
-                    BorderThickness="0"
-                    Foreground="#FFD8E4"
-                    Style="{StaticResource MaterialDesignFlatMidBgButton}">
-              <materialDesign:PackIcon Width="24"
-                                       Height="24"
-                                       Kind="PencilOutline" />
+            <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionTertiaryButton}"
+                    Margin="0,16,0,24">
+              <materialDesign:PackIcon Kind="PencilOutline" />
             </Button>
 
-            <ListBox Grid.Row="1"
+            <ListBox Style="{StaticResource MaterialDesign3.NavigationRailListBox}" Grid.Row="1"
                      VerticalAlignment="Top"
-                     Foreground="#E8DEF8"
+                     Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}"
                      SelectedIndex="0">
               <ListBoxItem>
                 <ListBoxItem.Style>
@@ -312,34 +270,28 @@
       </StackPanel>
     </StackPanel>
 
-    <StackPanel Margin="20,0">
-      <TextBlock HorizontalAlignment="Center" Text="Custom Size" />
+    <StackPanel Margin="8,0">
+      <TextBlock Margin="0,0,0,8" HorizontalAlignment="Center" Text="Custom size" />
       <StackPanel Orientation="Horizontal">
         <smtx:XamlDisplay UniqueKey="navrail_6">
-          <Grid Width="120" Background="{DynamicResource MaterialDesign.Brush.Card.Background}">
+          <Grid Width="120" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
             <Grid.RowDefinitions>
               <RowDefinition Height="auto" />
               <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Button Width="96"
-                    Height="96"
-                    Margin="0,60,0,120"
-                    materialDesign:ButtonAssist.CornerRadius="28"
-                    Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                    BorderThickness="0"
-                    Foreground="{DynamicResource SecondaryHueMidBrushForeground}"
-                    Style="{StaticResource MaterialDesignFlatMidBgButton}">
-              <materialDesign:PackIcon Width="36"
-                                       Height="36"
-                                       Kind="PencilOutline" />
+            <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionLargeButton}"
+                    Margin="0,24,0,36"
+                    Background="{DynamicResource MaterialDesign.Brush.Secondary.Container}"
+                    Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}">
+              <materialDesign:PackIcon Kind="PencilOutline" />
             </Button>
 
             <Viewbox Grid.Row="1"
                      Width="120"
                      VerticalAlignment="Top"
                      Stretch="Uniform">
-              <ListBox Grid.Row="1"
+              <ListBox Style="{StaticResource MaterialDesign3.NavigationRailListBox}" Grid.Row="1"
                        Margin="0,0,0,0"
                        ItemsSource="{Binding SampleList}"
                        SelectedIndex="0">
@@ -361,20 +313,19 @@
           </Grid>
         </smtx:XamlDisplay>
         <smtx:XamlDisplay UniqueKey="navrail_7">
-          <Grid Width="160" Background="#25232A">
+          <Grid Width="160" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
             <Grid.RowDefinitions>
               <RowDefinition Height="auto" />
               <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Button Width="112"
+            <Button AutomationProperties.Name="Compose" Style="{StaticResource MaterialDesignFloatingActionButton}" Width="112"
                     Height="112"
-                    Margin="0,120,0,240"
+                    Margin="0,32,0,48"
                     materialDesign:ButtonAssist.CornerRadius="32"
-                    Background="#633B48"
+                    Background="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
                     BorderThickness="0"
-                    Foreground="#FFD8E4"
-                    Style="{StaticResource MaterialDesignFlatMidBgButton}">
+                    Foreground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}">
               <materialDesign:PackIcon Width="40"
                                        Height="40"
                                        Kind="PencilOutline" />
@@ -384,9 +335,9 @@
                      Width="160"
                      VerticalAlignment="Top"
                      Stretch="Uniform">
-              <ListBox Grid.Row="1"
+              <ListBox Style="{StaticResource MaterialDesign3.NavigationRailListBox}" Grid.Row="1"
                        Margin="0,0,0,0"
-                       Foreground="#E8DEF8"
+                       Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}"
                        ItemsSource="{Binding SampleList}"
                        SelectedIndex="0">
                 <ListBox.ItemContainerStyle>
@@ -406,6 +357,6 @@
         </smtx:XamlDisplay>
       </StackPanel>
     </StackPanel>
-  </StackPanel>
+  </WrapPanel>
 
 </UserControl>

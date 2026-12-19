@@ -1,5 +1,7 @@
 ﻿using System.Windows.Media;
 using MaterialDesignColors.ColorManipulation;
+using MaterialColorUtilities;
+using System.Windows.Threading;
 
 namespace MaterialDesignThemes.Wpf.Tests;
 
@@ -23,6 +25,45 @@ public class ColorPickerTests
 
     public static Thumb GetSaturationBrightnessPickerThumb(ColorPicker colorPicker)
         => colorPicker.FindVisualChild<Thumb>(ColorPicker.SaturationBrightnessPickerThumbPartName);
+
+    [Test]
+    public async Task MaterialDesign3PickerPreservesColorAcrossThemesAndHuePositions()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var picker = new ColorPicker { Style = (Style)styles[typeof(ColorPicker)], Color = Colors.SteelBlue };
+        var colors = new MaterialDynamicColors();
+        int changes = 0;
+        picker.ColorChanged += (_, _) => changes++;
+
+        foreach (var mode in new[] { BaseTheme.Light, BaseTheme.Dark })
+        {
+            picker.Resources.SetTheme(Theme.Create(mode, Colors.Indigo, Colors.Lime));
+            var scheme = new SchemeTonalSpot(Hct.FromInt(ColorUtils.ArgbFromColor(Colors.Indigo)), mode == BaseTheme.Dark, 0);
+            foreach (var dock in new[] { Dock.Bottom, Dock.Right, Dock.Top, Dock.Left })
+            {
+                picker.HueSliderPosition = dock;
+                picker.Measure(new Size(320, 220));
+                picker.Arrange(new Rect(0, 0, 320, 220));
+                picker.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                picker.UpdateLayout();
+
+                var slider = GetHueSlider(picker);
+                var canvas = GetSaturationBrightnessPicker(picker);
+                var thumb = GetSaturationBrightnessPickerThumb(picker);
+                var orientation = dock is Dock.Left or Dock.Right ? Orientation.Vertical : Orientation.Horizontal;
+                await Assert.That(slider.Orientation).IsEqualTo(orientation);
+                await Assert.That(slider.Value).IsEqualTo(Colors.SteelBlue.ToHsb().Hue);
+                await Assert.That(((SolidColorBrush)slider.Foreground).Color).IsEqualTo(colors.Primary.GetColor(scheme));
+                await Assert.That(((SolidColorBrush)picker.Background).Color).IsEqualTo(colors.SurfaceContainer.GetColor(scheme));
+                await Assert.That(((SolidColorBrush)picker.BorderBrush).Color).IsEqualTo(colors.OutlineVariant.GetColor(scheme));
+                await Assert.That(Math.Abs(Canvas.GetLeft(thumb) - canvas.ActualWidth * picker.Hsb.Saturation)).IsLessThan(0.001);
+                await Assert.That(Math.Abs(Canvas.GetTop(thumb) - canvas.ActualHeight * (1 - picker.Hsb.Brightness))).IsLessThan(0.001);
+                await Assert.That(picker.Color).IsEqualTo(Colors.SteelBlue);
+            }
+        }
+        await Assert.That(changes).IsEqualTo(0);
+        await Assert.That(MdixHelper.GetResourceDictionary("MaterialDesign2.Defaults.xaml").Contains("MaterialDesignColorPicker")).IsFalse();
+    }
 
     [Test]
     public async Task ColorPickerDefaultsToDefaultColor()

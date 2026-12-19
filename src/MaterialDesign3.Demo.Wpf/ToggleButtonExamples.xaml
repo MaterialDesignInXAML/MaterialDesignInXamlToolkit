@@ -1,0 +1,173 @@
+<UserControl x:Class="MaterialDesign3Demo.ToggleButtonExamples"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML">
+  <StackPanel IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource AncestorType=Window}}">
+    <TextBlock Margin="0,0,0,12" Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Text="Toggle buttons" />
+    <WrapPanel>
+      <StackPanel Margin="8,4,20,8">
+        <smtx:XamlDisplay UniqueKey="md3_toggle_Filled">
+          <ToggleButton Content="Filled"
+                        IsChecked="False"
+                        Style="{StaticResource MaterialDesignFilledToggleButton}" />
+        </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="0,12,0,0" UniqueKey="md3_toggle_Filled_selected">
+          <ToggleButton Content="Filled"
+                        IsChecked="True"
+                        Style="{StaticResource MaterialDesignFilledToggleButton}" />
+        </smtx:XamlDisplay>
+      </StackPanel>
+      <StackPanel Margin="8,4,20,8">
+        <smtx:XamlDisplay UniqueKey="md3_toggle_FilledTonal">
+          <ToggleButton Content="Filled tonal"
+                        IsChecked="False"
+                        Style="{StaticResource MaterialDesignFilledTonalToggleButton}" />
+        </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="0,12,0,0" UniqueKey="md3_toggle_FilledTonal_selected">
+          <ToggleButton Content="Filled tonal"
+                        IsChecked="True"
+                        Style="{StaticResource MaterialDesignFilledTonalToggleButton}" />
+        </smtx:XamlDisplay>
+      </StackPanel>
+      <StackPanel Margin="8,4,20,8">
+        <smtx:XamlDisplay UniqueKey="md3_toggle_Elevated">
+          <ToggleButton Content="Elevated"
+                        IsChecked="False"
+                        Style="{StaticResource MaterialDesignElevatedToggleButton}" />
+        </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="0,12,0,0" UniqueKey="md3_toggle_Elevated_selected">
+          <ToggleButton Content="Elevated"
+                        IsChecked="True"
+                        Style="{StaticResource MaterialDesignElevatedToggleButton}" />
+        </smtx:XamlDisplay>
+      </StackPanel>
+      <StackPanel Margin="8,4,20,8">
+        <smtx:XamlDisplay UniqueKey="md3_toggle_Outlined">
+          <ToggleButton Content="Outlined"
+                        IsChecked="False"
+                        Style="{StaticResource MaterialDesignOutlinedToggleButton}" />
+        </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="0,12,0,0" UniqueKey="md3_toggle_Outlined_selected">
+          <ToggleButton Content="Outlined"
+                        IsChecked="True"
+                        Style="{StaticResource MaterialDesignOutlinedToggleButton}" />
+        </smtx:XamlDisplay>
+      </StackPanel>
+    </WrapPanel>
+    <TextBlock Margin="0,16,0,8" Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Text="Icon toggle buttons" />
+    <WrapPanel>
+      <smtx:XamlDisplay Margin="8,4" UniqueKey="md3_toggle_Icon">
+        <ToggleButton materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Bookmark, Size=24}"
+                      AutomationProperties.Name="Standard bookmark"
+                      Content="{materialDesign:PackIcon Kind=BookmarkOutline, Size=24}"
+                      IsChecked="False"
+                      Style="{StaticResource MaterialDesignIconToggleButton}"
+                      ToolTip="MaterialDesignIconToggleButton" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Margin="8,4" UniqueKey="md3_toggle_FilledIcon">
+        <ToggleButton materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Bookmark, Size=24}"
+                      AutomationProperties.Name="Filled bookmark"
+                      Content="{materialDesign:PackIcon Kind=BookmarkOutline, Size=24}"
+                      IsChecked="True"
+                      Style="{StaticResource MaterialDesignFilledIconToggleButton}"
+                      ToolTip="MaterialDesignFilledIconToggleButton" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Margin="8,4" UniqueKey="md3_toggle_FilledTonalIcon">
+        <ToggleButton materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Bookmark, Size=24}"
+                      AutomationProperties.Name="Filled tonal bookmark"
+                      Content="{materialDesign:PackIcon Kind=BookmarkOutline, Size=24}"
+                      IsChecked="False"
+                      Style="{StaticResource MaterialDesignFilledTonalIconToggleButton}"
+                      ToolTip="MaterialDesignFilledTonalIconToggleButton" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Margin="8,4" UniqueKey="md3_toggle_OutlinedIcon">
+        <ToggleButton materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Bookmark, Size=24}"
+                      AutomationProperties.Name="Outlined bookmark"
+                      Content="{materialDesign:PackIcon Kind=BookmarkOutline, Size=24}"
+                      IsChecked="True"
+                      Style="{StaticResource MaterialDesignOutlinedIconToggleButton}"
+                      ToolTip="MaterialDesignOutlinedIconToggleButton" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Margin="24,4,8,4" VerticalAlignment="Center" UniqueKey="md3_toggle_disabled">
+        <ToggleButton Content="Disabled" IsEnabled="False" Style="{StaticResource MaterialDesignOutlinedToggleButton}" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Margin="8,4" VerticalAlignment="Center" UniqueKey="md3_toggle_disabled_checked">
+        <ToggleButton Content="Disabled" IsChecked="True" IsEnabled="False" Style="{StaticResource MaterialDesignFilledToggleButton}" />
+      </smtx:XamlDisplay>
+    </WrapPanel>
+    <TextBlock Margin="0,20,0,8" Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Text="Segmented buttons" />
+    <WrapPanel>
+      <StackPanel Margin="8,4,20,8">
+        <TextBlock Margin="0,0,0,8" Text="Single selection" />
+        <smtx:XamlDisplay UniqueKey="md3_segments_single">
+          <ListBox AutomationProperties.Name="Calendar view"
+                   SelectedIndex="1"
+                   SelectionMode="Single"
+                   Style="{StaticResource SegmentedListBox}">
+            <ListBoxItem Content="Day" />
+            <ListBoxItem Content="Week" />
+            <ListBoxItem Content="Month" />
+          </ListBox>
+        </smtx:XamlDisplay>
+      </StackPanel>
+      <StackPanel Margin="8,4,20,8">
+        <TextBlock Margin="0,0,0,8" Text="Multiple selection" />
+        <smtx:XamlDisplay UniqueKey="md3_segments_multiple">
+          <ListBox AutomationProperties.Name="Calendars"
+                   SelectionMode="Multiple"
+                   Style="{StaticResource SegmentedListBox}">
+            <ListBoxItem Content="Work" IsSelected="True" />
+            <ListBoxItem Content="Home" />
+            <ListBoxItem Content="Travel" IsSelected="True" />
+          </ListBox>
+        </smtx:XamlDisplay>
+      </StackPanel>
+    </WrapPanel>
+    <TextBlock Margin="0,20,0,8" Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Text="Radio buttons" />
+    <WrapPanel>
+      <StackPanel Margin="8,4,20,8">
+        <TextBlock Text="Reminder" />
+        <smtx:XamlDisplay UniqueKey="md3_radio_reminder">
+          <StackPanel Orientation="Horizontal">
+            <RadioButton Margin="0,0,16,0" Content="At start" GroupName="Reminder" IsChecked="True" />
+            <RadioButton Margin="0,0,16,0" Content="5 min before" GroupName="Reminder" />
+            <RadioButton Content="15 min before" GroupName="Reminder" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+      </StackPanel>
+      <StackPanel Margin="8,4,20,8">
+        <TextBlock Text="Disabled" />
+        <smtx:XamlDisplay UniqueKey="md3_radio_disabled">
+          <StackPanel IsEnabled="False" Orientation="Horizontal">
+            <RadioButton Margin="0,0,16,0" Content="Selected" IsChecked="True" />
+            <RadioButton Content="Unselected" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+      </StackPanel>
+    </WrapPanel>
+    <TextBlock Margin="0,20,0,8" Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Text="Checkboxes" />
+    <WrapPanel>
+      <StackPanel Margin="8,4,20,8">
+        <TextBlock Text="Notifications" />
+        <smtx:XamlDisplay UniqueKey="md3_checkbox_notifications">
+          <StackPanel Orientation="Horizontal">
+            <CheckBox Margin="0,0,16,0" Content="Email" IsChecked="True" />
+            <CheckBox Margin="0,0,16,0" Content="Text message" />
+            <CheckBox Content="All devices" IsChecked="{x:Null}" IsThreeState="True" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+      </StackPanel>
+      <StackPanel Margin="8,4,20,8">
+        <TextBlock Text="Disabled" />
+        <smtx:XamlDisplay UniqueKey="md3_checkbox_disabled">
+          <StackPanel IsEnabled="False" Orientation="Horizontal">
+            <CheckBox Margin="0,0,16,0" Content="Checked" IsChecked="True" />
+            <CheckBox Margin="0,0,16,0" Content="Unchecked" />
+            <CheckBox Content="Mixed" IsChecked="{x:Null}" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+      </StackPanel>
+    </WrapPanel>
+  </StackPanel>
+</UserControl>

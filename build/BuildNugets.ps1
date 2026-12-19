@@ -8,22 +8,26 @@ $year = [System.DateTime]::Now.ToString("yyyy")
 $copyright = "Copyright $year James Willock/Mulholland Software Ltd"
 $configuration = "Release"
 
-function New-DotNetPackage {
-  param (
-    [string]$ProjectPath,
-    [string]$Version
-  )
+# A global PackageVersion would also override the versions of referenced projects.
+$packOptions = @(
+  "-p:MDIXPackageVersion=$MDIXVersion"
+  "-p:MDIXColorsPackageVersion=$MDIXColorsVersion"
+  "-p:MDIXMahAppsPackageVersion=$MDIXMahAppsVersion"
+  "-p:Copyright=$copyright"
+)
 
-  $ProjectPath = Resolve-Path $ProjectPath
-  Write-Host "Packing $ProjectPath with version $Version"
-  dotnet pack "$ProjectPath" -c $configuration -p:PackageVersion="$Version" -p:Copyright="$copyright" --no-build -o "."
+Push-Location (Join-Path $PSScriptRoot "..")
+try {
+  foreach ($project in @(
+    "src/MaterialDesignColors.Wpf/MaterialDesignColors.Wpf.csproj"
+    "src/MaterialDesign3.MaterialColorUtilities/MaterialColorUtilities.csproj"
+    "src/MaterialDesignThemes.Wpf/MaterialDesignThemes.Wpf.csproj"
+    "src/MaterialDesignThemes.MahApps/MaterialDesignThemes.MahApps.csproj"
+  )) {
+    dotnet pack $project -c $configuration @packOptions --no-build -o "."
+    if ($LASTEXITCODE -ne 0) { throw "Failed to pack $project" }
+  }
 }
-
-Push-Location "$(Join-Path $PSScriptRoot "..")"
-
-# Pack the projects
-New-DotNetPackage .\src\MaterialDesignColors.Wpf\MaterialDesignColors.Wpf.csproj $MDIXColorsVersion
-New-DotNetPackage .\src\MaterialDesignThemes.Wpf\MaterialDesignThemes.Wpf.csproj $MDIXVersion
-New-DotNetPackage .\src\MaterialDesignThemes.MahApps\MaterialDesignThemes.MahApps.csproj $MDIXMahAppsVersion
-
-Pop-Location
+finally {
+  Pop-Location
+}

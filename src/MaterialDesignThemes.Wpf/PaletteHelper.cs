@@ -15,7 +15,10 @@ public class PaletteHelper
         if (Application.Current is null)
             throw new InvalidOperationException($"Cannot set theme outside of a WPF application. Use {nameof(ResourceDictionaryExtensions)}.{nameof(ResourceDictionaryExtensions.SetTheme)} on the appropriate resource dictionary instead.");
 
-        GetResourceDictionary().SetTheme(theme);
+        ResourceDictionary resources = GetResourceDictionary();
+        bool batch = resources is IMaterialDesignThemeDictionary &&
+                     Application.Current.TryFindResource("MaterialDesign3.BatchThemeUpdates") is true;
+        resources.SetTheme(theme, batch);
         RecreateThemeDictionaries();
     }
 

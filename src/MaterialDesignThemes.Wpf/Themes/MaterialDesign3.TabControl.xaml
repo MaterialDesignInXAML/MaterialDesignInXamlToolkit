@@ -1,0 +1,206 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:motion3="clr-namespace:MaterialDesignThemes.Wpf.Transitions"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:internal="clr-namespace:MaterialDesignThemes.Wpf.Behaviors.Internal"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <!-- Reuse the scrolling and wrapping header panels, overflow navigation and selected content host. -->
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TabControl.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Button.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <Style x:Key="MaterialDesignPrimaryTabItem" TargetType="TabItem">
+    <Style.Resources>
+      <Style x:Key="MaterialDesign3.TabIcon" TargetType="wpf:PackIcon">
+        <Setter Property="DockPanel.Dock" Value="Top" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+      </Style>
+      <Style x:Key="MaterialDesign3.TabIndicator" TargetType="Border">
+        <Setter Property="Width" Value="{Binding ActualWidth, ElementName=Header}" />
+        <Setter Property="MinWidth" Value="24" />
+        <Setter Property="Height" Value="3" />
+        <Setter Property="CornerRadius" Value="3,3,0,0" />
+      </Style>
+    </Style.Resources>
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <!-- The selected page inherits the tab item's foreground. Color the header separately. -->
+    <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabControl}}" />
+    <Setter Property="internal:KeyboardFocusAssist.Track" Value="True" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="Padding" Value="16,8" />
+    <Setter Property="wpf:ColorZoneAssist.Foreground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabItem">
+          <Grid x:Name="Root"
+                Background="{TemplateBinding Background}"
+                Cursor="{Binding Path=(wpf:TabAssist.TabHeaderCursor), RelativeSource={RelativeSource AncestorType=TabControl}}"
+                SnapsToDevicePixels="True"
+                TextElement.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}">
+            <Border x:Name="StateLayer" Background="{Binding Path=(TextElement.Foreground), ElementName=Root}" Opacity="0" />
+            <Border x:Name="FocusRing" Margin="2" BorderBrush="{DynamicResource MaterialDesign3.Brush.Secondary}"
+                    BorderThickness="2" CornerRadius="4" Visibility="Collapsed" />
+            <wpf:Ripple x:Name="Ripple"
+                        Padding="{TemplateBinding Padding}"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Feedback="{Binding Path=(TextElement.Foreground), ElementName=Root}"
+                        Focusable="False"
+                        FontSize="{StaticResource MaterialDesign3.Type.LabelLarge.FontSize}"
+                        FontWeight="{StaticResource MaterialDesign3.Type.LabelLarge.FontWeight}">
+              <DockPanel x:Name="Header">
+                <wpf:PackIcon x:Name="Icon"
+                              Width="24"
+                              Height="24"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Kind="{TemplateBinding wpf:TabAssist.HeaderIcon}"
+                              Style="{DynamicResource MaterialDesign3.TabIcon}" />
+                <ContentPresenter x:Name="Label" TextBlock.LineHeight="{StaticResource MaterialDesign3.Type.LabelLarge.LineHeight}"
+                                  TextBlock.LineStackingStrategy="BlockLineHeight"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  ContentSource="Header" RecognizesAccessKey="True" />
+              </DockPanel>
+            </wpf:Ripple>
+            <Grid x:Name="Track" VerticalAlignment="Bottom" IsHitTestVisible="False">
+              <Border Height="1" VerticalAlignment="Bottom" Background="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
+              <Border x:Name="SelectionHighlightBorder"
+                      Background="{TemplateBinding BorderBrush}"
+                      Style="{DynamicResource MaterialDesign3.TabIndicator}"
+                      Visibility="Hidden" />
+            </Grid>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="wpf:TabAssist.HeaderIcon" Value="None">
+              <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="HasHeader" Value="False">
+              <Setter TargetName="Label" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Icon" Property="Margin" Value="0" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Root" Property="TextElement.Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+              <Setter TargetName="StateLayer" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Hover}" />
+            </Trigger>
+            <Trigger Property="internal:KeyboardFocusAssist.IsVisible" Value="True">
+              <Setter TargetName="Root" Property="TextElement.Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+              <Setter TargetName="StateLayer" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Focus}" />
+              <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Root" Property="TextElement.Foreground" Value="{Binding Path=(wpf:ColorZoneAssist.Foreground), RelativeSource={RelativeSource TemplatedParent}}" />
+              <Setter TargetName="SelectionHighlightBorder" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger SourceName="Ripple" Property="motion3:MaterialDesign3StateManager.IsRippling" Value="True">
+              <Setter TargetName="StateLayer" Property="Opacity" Value="0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Root" Property="TextElement.Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+              <Setter TargetName="Ripple" Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContent}" />
+              <Setter TargetName="SelectionHighlightBorder" Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContent}" />
+              <Setter TargetName="StateLayer" Property="Opacity" Value="0" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Bottom">
+              <Setter TargetName="Track" Property="VerticalAlignment" Value="Top" />
+              <Setter TargetName="Track" Property="LayoutTransform">
+                <Setter.Value>
+                  <RotateTransform Angle="180" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Left">
+              <Setter TargetName="Track" Property="VerticalAlignment" Value="Stretch" />
+              <Setter TargetName="Track" Property="HorizontalAlignment" Value="Right" />
+              <Setter TargetName="Track" Property="LayoutTransform">
+                <Setter.Value>
+                  <RotateTransform Angle="-90" />
+                </Setter.Value>
+              </Setter>
+              <Setter TargetName="SelectionHighlightBorder" Property="Width" Value="Auto" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Right">
+              <Setter TargetName="Track" Property="VerticalAlignment" Value="Stretch" />
+              <Setter TargetName="Track" Property="HorizontalAlignment" Value="Left" />
+              <Setter TargetName="Track" Property="LayoutTransform">
+                <Setter.Value>
+                  <RotateTransform Angle="90" />
+                </Setter.Value>
+              </Setter>
+              <Setter TargetName="SelectionHighlightBorder" Property="Width" Value="Auto" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="MaterialDesignSecondaryTabItem" TargetType="TabItem" BasedOn="{StaticResource MaterialDesignPrimaryTabItem}">
+    <Style.Resources>
+      <Style x:Key="MaterialDesign3.TabIcon" TargetType="wpf:PackIcon">
+        <Setter Property="DockPanel.Dock" Value="Left" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+      </Style>
+      <Style x:Key="MaterialDesign3.TabIndicator" TargetType="Border">
+        <Setter Property="Height" Value="2" />
+      </Style>
+    </Style.Resources>
+    <Setter Property="wpf:ColorZoneAssist.Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignTabItem" TargetType="TabItem" BasedOn="{StaticResource MaterialDesignPrimaryTabItem}" />
+
+  <Style x:Key="MaterialDesignPrimaryTabControl" TargetType="TabControl" BasedOn="{StaticResource MaterialDesignTabControlBase}">
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignPrimaryTabItem}" />
+    <Setter Property="wpf:ColorZoneAssist.Background" Value="{DynamicResource MaterialDesign3.Brush.Surface}" />
+    <Setter Property="wpf:ColorZoneAssist.Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="wpf:ElevationAssist.Elevation" Value="Dp0" />
+    <Setter Property="wpf:TabAssist.NavigationButtonStyle" Value="{StaticResource MaterialDesignIconButton}" />
+    <Setter Property="wpf:TabAssist.HeaderPadding" Value="0" />
+    <Setter Property="wpf:RippleAssist.Feedback" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignSecondaryTabControl" TargetType="TabControl" BasedOn="{StaticResource MaterialDesignPrimaryTabControl}">
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignSecondaryTabItem}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignTabControl" TargetType="TabControl" BasedOn="{StaticResource MaterialDesignPrimaryTabControl}" />
+  <Style x:Key="MaterialDesignUniformTabControl" TargetType="TabControl" BasedOn="{StaticResource MaterialDesignPrimaryTabControl}">
+    <Setter Property="wpf:TabAssist.HasUniformTabWidth" Value="True" />
+  </Style>
+  <Style x:Key="MaterialDesignFilledTabControl" TargetType="TabControl" BasedOn="{StaticResource MaterialDesignPrimaryTabControl}" />
+  <Style x:Key="MaterialDesignFilledUniformTabControl" TargetType="TabControl" BasedOn="{StaticResource MaterialDesignUniformTabControl}" />
+
+  <!-- Standalone radio tabs retain their original edge and progress options. -->
+  <Style x:Key="MaterialDesignTabRadioButton" TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignCommonButton}">
+    <Setter Property="Height" Value="Auto" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="Padding" Value="16,8" />
+    <Setter Property="wpf:ButtonAssist.CornerRadius" Value="0" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+    <Style.Triggers>
+      <Trigger Property="IsChecked" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MaterialDesignTabRadioButtonLeft" TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
+    <Setter Property="BorderThickness" Value="2,0,0,0" />
+  </Style>
+  <Style x:Key="MaterialDesignTabRadioButtonTop" TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
+    <Setter Property="BorderThickness" Value="0,2,0,0" />
+  </Style>
+  <Style x:Key="MaterialDesignTabRadioButtonRight" TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
+    <Setter Property="BorderThickness" Value="0,0,2,0" />
+  </Style>
+  <Style x:Key="MaterialDesignTabRadioButtonBottom" TargetType="RadioButton" BasedOn="{StaticResource MaterialDesignTabRadioButton}">
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+  </Style>
+</ResourceDictionary>

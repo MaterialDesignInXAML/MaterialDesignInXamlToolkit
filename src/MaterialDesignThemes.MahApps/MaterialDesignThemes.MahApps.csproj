@@ -12,6 +12,7 @@
     <UseWPF>true</UseWPF>
     
     <!-- Package Properties -->
+    <PackageVersion Condition="'$(MDIXMahAppsPackageVersion)' != ''">$(MDIXMahAppsPackageVersion)</PackageVersion>
     <PackageId>MaterialDesignThemes.MahApps</PackageId>
     <Title>Material Design Themes XAML Resources For MahApps Controls</Title>
     <PackageDescription>ResourceDictionary instances containing Material Design templates and styles for WPF controls in the MahApps library.</PackageDescription>

@@ -3,286 +3,60 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:local="clr-namespace:MaterialDesign3Demo"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              d:DesignHeight="300"
              d:DesignWidth="300"
              mc:Ignorable="d">
 
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.PopupBox.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBlock.xaml" />
-        <!-- throw in some extra colour for our floating action button -->
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/MaterialDesignColor.Green.Named.Primary.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-  </UserControl.Resources>
-
-  <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-    </Grid.RowDefinitions>
-
-    <Grid Margin="16"
-          HorizontalAlignment="Center"
-          VerticalAlignment="Top">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="*" />
-      </Grid.ColumnDefinitions>
-
-      <Image Width="100"
-             Height="100"
-             Source="Resources/ms-icon-310x310.png"
-             Stretch="Uniform" />
-
-      <StackPanel Grid.Column="1"
-                  Margin="24,0,0,0"
-                  VerticalAlignment="Center">
-        <TextBlock Style="{StaticResource MaterialDesignHeadline4TextBlock}"
-                   Text="Welcome to Material Design In XAML Toolkit"
-                   TextWrapping="Wrap" />
-
-        <Button Command="{x:Static materialDesign:DrawerHost.OpenDrawerCommand}"
-                CommandParameter="{x:Static Dock.Left}"
-                Style="{StaticResource MaterialDesignFlatButton}">
-          <StackPanel Orientation="Horizontal">
-            <materialDesign:PackIcon Kind="Binoculars" />
-            <TextBlock Margin="8,0,0,0" Text="EXPLORE (Ctrl+K)" />
-          </StackPanel>
-        </Button>
-      </StackPanel>
-    </Grid>
-
-    <ScrollViewer Grid.Row="1"
-                  Margin="0,0,0,32"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Bottom"
-                  HorizontalScrollBarVisibility="Disabled"
-                  VerticalScrollBarVisibility="Auto">
-      <Grid>
-        <WrapPanel Margin="0,20,0,0" Orientation="Horizontal">
-          <materialDesign:Card Width="420"
-                               Height="270"
-                               Margin="4,2,8,16">
-            <Grid VerticalAlignment="Stretch">
-              <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-              </Grid.RowDefinitions>
-
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="200" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-
-              <Image Grid.RowSpan="5"
-                     VerticalAlignment="Stretch"
-                     Source="Resources/Contact.png"
-                     Stretch="UniformToFill"
-                     StretchDirection="Both" />
-
-              <TextBlock Grid.Column="1"
-                         Margin="16,16,16,2"
-                         Style="{StaticResource MaterialDesignHeadline5TextBlock}"
-                         Text="Get In Touch" />
-
-              <TextBlock Grid.Row="1"
-                         Grid.Column="1"
-                         Margin="16,0,16,8"
-                         VerticalAlignment="Center"
-                         Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"
-                         Text="Say hello, make a feature request, or raise a bug through one of these channels:"
-                         TextWrapping="Wrap" />
-
-              <Border Grid.Row="2"
-                      Grid.Column="1"
-                      Margin="0,8,0,0"
-                      BorderBrush="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}"
-                      BorderThickness="0,1,0,0">
-                <Grid Margin="8">
-                  <Button x:Name="GitHubButton"
-                          HorizontalAlignment="Left"
-                          Click="GitHubButton_OnClick"
-                          Style="{StaticResource MaterialDesignFlatButton}">
-                    <StackPanel Orientation="Horizontal">
-                      <materialDesign:PackIcon Kind="Github" />
-                      <TextBlock Margin="8,0,0,0"
-                                 VerticalAlignment="Center"
-                                 Text="GitHub" />
-                    </StackPanel>
-                  </Button>
-
-                  <Button x:Name="TwitterButton"
-                          HorizontalAlignment="Right"
-                          Click="TwitterButton_OnClick"
-                          Style="{StaticResource MaterialDesignFlatButton}">
-                    <StackPanel Orientation="Horizontal">
-                      <materialDesign:PackIcon Kind="Twitter" />
-                      <TextBlock Margin="8,0,0,0"
-                                 VerticalAlignment="Center"
-                                 Text="Twitter" />
-                    </StackPanel>
-                  </Button>
-                </Grid>
-              </Border>
-
-              <Border Grid.Row="3"
-                      Grid.Column="1"
-                      BorderBrush="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}"
-                      BorderThickness="0,1,0,0">
-                <Grid Margin="8">
-                  <Button x:Name="ChatButton"
-                          HorizontalAlignment="Left"
-                          Click="ChatButton_OnClick"
-                          Style="{StaticResource MaterialDesignFlatButton}">
-                    <StackPanel Orientation="Horizontal">
-                      <materialDesign:PackIcon Kind="Message" />
-                      <TextBlock Margin="8,0,0,0"
-                                 VerticalAlignment="Center"
-                                 Text="Chat" />
-                    </StackPanel>
-                  </Button>
-
-                  <Button x:Name="EmailButton"
-                          HorizontalAlignment="Right"
-                          Click="EmailButton_OnClick"
-                          Style="{StaticResource MaterialDesignFlatButton}">
-                    <StackPanel Orientation="Horizontal">
-                      <materialDesign:PackIcon Kind="Email" />
-                      <TextBlock Margin="8,0,0,0"
-                                 VerticalAlignment="Center"
-                                 Text="Email" />
-                    </StackPanel>
-                  </Button>
-                </Grid>
-              </Border>
-            </Grid>
-          </materialDesign:Card>
-
-          <materialDesign:Card Width="420"
-                               Height="270"
-                               Margin="8,2,4,16">
-            <Grid VerticalAlignment="Stretch">
-              <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-              </Grid.RowDefinitions>
-
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="200" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-
-              <materialDesign:PackIcon Width="160"
-                                       Height="160"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       Kind="Github" />
-
-              <StackPanel Grid.Column="1">
-                <TextBlock Margin="16,16,16,8"
-                           Style="{StaticResource MaterialDesignHeadline5TextBlock}"
-                           Text="Open Source" />
-
-                <TextBlock Margin="16,0,16,8"
-                           VerticalAlignment="Top"
-                           Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"
-                           Text="This project is completely open source. If you like it and want to say thanks you could hit the GitHub Star button, tweet or post about it, or tell your mum about it!"
-                           TextWrapping="Wrap" />
-              </StackPanel>
-
-              <Border Grid.Row="1"
-                      Grid.ColumnSpan="2"
-                      Padding="8"
-                      BorderBrush="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}"
-                      BorderThickness="0,1,0,0">
-                <DockPanel>
-                  <Button x:Name="DonateButton"
-                          Click="DonateButton_OnClick"
-                          DockPanel.Dock="Right"
-                          Style="{StaticResource MaterialDesignFlatButton}">
-                    <StackPanel Orientation="Horizontal">
-                      <materialDesign:PackIcon Kind="Gift" />
-                      <TextBlock Margin="8,0,0,0"
-                                 VerticalAlignment="Center"
-                                 Text="Donate" />
-                    </StackPanel>
-                  </Button>
-
-                  <TextBlock Margin="16"
-                             VerticalAlignment="Center"
-                             Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"
-                             Text="Feel like you want to make a donation?  It would be gratefully received.  Click the button to donate via Open Collective."
-                             TextWrapping="Wrap" />
-                </DockPanel>
-              </Border>
-            </Grid>
-          </materialDesign:Card>
-        </WrapPanel>
-      </Grid>
-    </ScrollViewer>
-
-    <!--<materialDesign:PopupBox
-            Style="{StaticResource MaterialDesignMultiFloatingActionPopupBox}"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Bottom"
-            Margin="32"
-            Grid.Row="1">
-            <StackPanel>
-                <Button
-                    ToolTip="GitHub"
-                    Click="GitHubButton_OnClick"
-                    Content="{materialDesign:PackIcon Kind=Github, Size=20}"/>
-
-                <Button
-                    ToolTip="Twitter"
-                    Click="TwitterButton_OnClick"
-                    Background="{DynamicResource MaterialDesign.Brush.Primary}"
-                    Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
-                    Content="{materialDesign:PackIcon Kind=Twitter, Size=20}"/>
-
-                <Button
-                    ToolTip="Chat"
-                    Click="ChatButton_OnClick"
-                    Content="{materialDesign:PackIcon Kind=Message, Size=20}">
-    -->
-    <!-- mix up the colours by bringing in a named palette (see merged dictionaries at top) -->
-    <!--
-                    <Button.Background>
-                        <SolidColorBrush Color="{StaticResource GreenPrimary500}"/>
-                    </Button.Background>
-
-                    <Button.Foreground>
-                        <SolidColorBrush Color="{StaticResource GreenPrimary500Foreground}"/>
-                    </Button.Foreground>
-                </Button>
-
-                <Button
-                    ToolTip="Email"
-                    Click="EmailButton_OnClick"
-                    Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                    Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
-                    Content="{materialDesign:PackIcon Kind=Email, Size=20}"/>
-
-                <Button
-                    ToolTip="Feel like you want to make a donation?  It would be gratefully received.  Click the button to donate via Pledgie."
-                    Click="DonateButton_OnClick"
-                    Content="{materialDesign:PackIcon Kind=Gift, Size=20}">
-                    <Button.Background>
-                        <SolidColorBrush Color="{StaticResource GreenPrimary200}"/>
-                    </Button.Background>
-
-                    <Button.Foreground>
-                        <SolidColorBrush Color="{StaticResource GreenPrimary200Foreground}"/>
-                    </Button.Foreground>
-                </Button>
-            </StackPanel>
-        </materialDesign:PopupBox>-->
-  </Grid>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="{DynamicResource MaterialDesign3.Spacing.Page}" MaxWidth="960">
+      <Border Background="{DynamicResource MaterialDesign.Brush.Primary.Container}"
+              TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}"
+              Padding="{DynamicResource MaterialDesign3.Spacing.Page}" CornerRadius="{DynamicResource MaterialDesign3.Shape.ExtraLarge}">
+        <StackPanel>
+          <TextBlock Style="{StaticResource MaterialDesignLabelLargeTextBlock}" Text="MATERIAL DESIGN IN XAML TOOLKIT" />
+          <TextBlock Margin="0,8,0,16" Style="{StaticResource MaterialDesignHeadlineLargeTextBlock}"
+                     TextWrapping="Wrap" Text="Explore Material 3" />
+          <WrapPanel>
+            <Button x:Name="OpenColors" Content="Customize colors" Click="Navigate" Tag="Dynamic Color Tool" Margin="0,4,12,4" />
+            <Button x:Name="Browse" Click="BrowseComponents"
+                    Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}"
+                    BorderBrush="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}" Content="Browse components" Margin="0,4" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <TextBlock Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Margin="{DynamicResource MaterialDesign3.Spacing.Section}" Text="Current palette" />
+      <local:Palette />
+      <TextBlock Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Margin="{DynamicResource MaterialDesign3.Spacing.Section}" Text="Component states" />
+      <materialDesign:Card Padding="{DynamicResource MaterialDesign3.Spacing.Card}" Style="{StaticResource MaterialDesignElevatedCard}">
+        <StackPanel>
+          <TextBlock Style="{StaticResource MaterialDesignBodyMediumTextBlock}" TextWrapping="Wrap"
+                     Text="Try the controls with a pointer or keyboard. Use the app bar to switch between light and dark themes." />
+          <WrapPanel Margin="0,12,0,0" materialDesign:ButtonAssist.UseTouchTarget="True">
+            <Button Content="Buttons" Click="Navigate" Tag="Buttons" Margin="4,4,12,4" />
+            <ToggleButton Content="Selected" Style="{StaticResource MaterialDesignFilterChip}" IsChecked="True" Margin="4,4,12,4" />
+            <Button Content="Disabled" IsEnabled="False" Margin="4,4,12,4" />
+            <CheckBox Content="Notifications" IsChecked="True" VerticalAlignment="Center" />
+          </WrapPanel>
+        </StackPanel>
+      </materialDesign:Card>
+      <TextBlock Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Margin="{DynamicResource MaterialDesign3.Spacing.Section}" Text="Design foundations" />
+      <WrapPanel>
+        <Button Style="{StaticResource MaterialDesignOutlinedButton}" Content="Design tokens" Tag="Design tokens" Click="Navigate" Margin="4,4,8,4" />
+        <Button Style="{StaticResource MaterialDesignOutlinedButton}" Content="Accessibility" Tag="Accessibility" Click="Navigate" Margin="4,4,8,4" />
+        <Button Style="{StaticResource MaterialDesignOutlinedButton}" Content="Typography" Tag="Typography" Click="Navigate" Margin="4,4,8,4" />
+        <Button Style="{StaticResource MaterialDesignOutlinedButton}" Content="Elevation" Tag="Elevation" Click="Navigate" Margin="4,4,8,4" />
+        <Button Style="{StaticResource MaterialDesignOutlinedButton}" Content="Transitions" Tag="Transitions" Click="Navigate" Margin="4,4,8,4" />
+      </WrapPanel>
+      <TextBlock Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Margin="{DynamicResource MaterialDesign3.Spacing.Section}" Text="Community" />
+      <WrapPanel>
+        <Button Style="{StaticResource MaterialDesignTextButton}" Content="GitHub" Click="GitHubButton_OnClick" Margin="4" />
+        <Button Style="{StaticResource MaterialDesignTextButton}" Content="Chat" Click="ChatButton_OnClick" Margin="4" />
+        <Button Style="{StaticResource MaterialDesignTextButton}" Content="Email" Click="EmailButton_OnClick" Margin="4" />
+        <Button Style="{StaticResource MaterialDesignTextButton}" Content="Twitter" Click="TwitterButton_OnClick" Margin="4" />
+        <Button Style="{StaticResource MaterialDesignTextButton}" Content="Donate" Click="DonateButton_OnClick" Margin="4" />
+      </WrapPanel>
+    </StackPanel>
+  </ScrollViewer>
 </UserControl>

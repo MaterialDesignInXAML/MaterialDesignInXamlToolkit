@@ -10,6 +10,53 @@
              mc:Ignorable="d">
   <StackPanel>
     <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Menus and Toolbars" />
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Context menus, dropdowns and popups" />
+    <WrapPanel>
+      <smtx:XamlDisplay Margin="0,4,24,8" VerticalAlignment="Center" UniqueKey="md3_context_menu">
+        <Button x:Name="ContextButton" Click="OpenContextMenu" Content="File actions"
+                Style="{StaticResource MaterialDesignOutlinedButton}" ToolTip="Click or right-click to open">
+          <Button.ContextMenu>
+            <ContextMenu>
+              <MenuItem Click="ChooseAction" Header="Rename" Icon="{materialDesign:PackIcon Kind=PencilOutline}" />
+              <MenuItem Click="ChooseAction" Header="Duplicate" Icon="{materialDesign:PackIcon Kind=ContentCopy}" />
+              <MenuItem Header="Move to" Icon="{materialDesign:PackIcon Kind=FolderOutline}">
+                <MenuItem Click="ChooseAction" Header="Projects" />
+                <MenuItem Click="ChooseAction" Header="Archive" />
+              </MenuItem>
+              <Separator />
+              <MenuItem Header="Available offline" IsCheckable="True" IsChecked="True" />
+              <MenuItem Header="Delete" Icon="{materialDesign:PackIcon Kind=DeleteOutline}" IsEnabled="False" />
+            </ContextMenu>
+          </Button.ContextMenu>
+        </Button>
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Margin="0,4,24,8" UniqueKey="md3_dropdown">
+        <ComboBox x:Name="AccessLevel" Width="196" materialDesign:HintAssist.Hint="Access level"
+                  SelectedIndex="1" Style="{StaticResource MaterialDesignOutlinedComboBox}">
+          <ComboBoxItem Content="Viewer" />
+          <ComboBoxItem Content="Commenter" />
+          <ComboBoxItem Content="Editor" />
+          <ComboBoxItem Content="Owner" IsEnabled="False" />
+        </ComboBox>
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Margin="0,4,24,8" VerticalAlignment="Center" UniqueKey="md3_popup">
+        <materialDesign:PopupBox x:Name="SharePopup" PopupMode="Click" ToolTip="Share options">
+          <materialDesign:PopupBox.ToggleContent>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock VerticalAlignment="Center" Text="Share" />
+              <materialDesign:PackIcon Kind="MenuDown" />
+            </StackPanel>
+          </materialDesign:PopupBox.ToggleContent>
+          <StackPanel>
+            <Button Click="ChooseAction" Command="{x:Static materialDesign:PopupBox.ClosePopupCommand}" Content="Copy link" />
+            <Button Click="ChooseAction" Command="{x:Static materialDesign:PopupBox.ClosePopupCommand}" Content="Invite people" />
+            <Separator />
+            <Button Content="Publish" IsEnabled="False" />
+          </StackPanel>
+        </materialDesign:PopupBox>
+      </smtx:XamlDisplay>
+    </WrapPanel>
+    <TextBlock x:Name="ActionPreview" Margin="0,4,0,24" Text="Choose a file or sharing action to preview it here." />
     <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Default Menu" />
     
     <smtx:XamlDisplay Margin="5,5,0,5"
@@ -201,23 +248,23 @@
           <MenuItem Header="Item 2" />
           <MenuItem Header="Item 3" />
         </MenuItem>
-        <MenuItem Background="{DynamicResource MaterialDesign.Brush.Primary}"
-                  Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
+        <MenuItem Background="{DynamicResource MaterialDesign3.Brush.Primary}"
+                  Foreground="{DynamicResource MaterialDesign3.Brush.OnPrimary}"
                   Header="In Color">
-          <MenuItem Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                    Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
+          <MenuItem Background="{DynamicResource MaterialDesign3.Brush.Secondary}"
+                    Foreground="{DynamicResource MaterialDesign3.Brush.OnSecondary}"
                     Header="Item 1" />
-          <MenuItem Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                    Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
+          <MenuItem Background="{DynamicResource MaterialDesign3.Brush.Secondary}"
+                    Foreground="{DynamicResource MaterialDesign3.Brush.OnSecondary}"
                     Header="Item 2" />
-          <MenuItem Background="{DynamicResource MaterialDesign.Brush.Secondary}"
-                    Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
+          <MenuItem Background="{DynamicResource MaterialDesign3.Brush.Secondary}"
+                    Foreground="{DynamicResource MaterialDesign3.Brush.OnSecondary}"
                     Header="Item 3" />
         </MenuItem>
-        <MenuItem Foreground="Crimson" Header="(1) Important">
-          <MenuItem Foreground="{DynamicResource MaterialDesign.Brush.Foreground}" Header="Item 1" />
-          <MenuItem Foreground="Crimson" Header="(1) This is important" />
-          <MenuItem Foreground="{DynamicResource MaterialDesign.Brush.Foreground}" Header="Nothing here" />
+        <MenuItem Foreground="{DynamicResource MaterialDesign3.Brush.Error}" Header="(1) Important">
+          <MenuItem Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}" Header="Item 1" />
+          <MenuItem Foreground="{DynamicResource MaterialDesign3.Brush.Error}" Header="(1) This is important" />
+          <MenuItem Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}" Header="Nothing here" />
         </MenuItem>
       </Menu>
     </smtx:XamlDisplay>
@@ -231,27 +278,27 @@
       <ToolBarTray>
         <ToolBar ClipToBounds="False" Style="{StaticResource MaterialDesignToolBar}">
           <Button Click="TwitterButton_OnClick"
-                  Content="{materialDesign:PackIcon Kind=Twitter}"
+                  AutomationProperties.Name="Follow on Twitter" Content="{materialDesign:PackIcon Kind=Twitter}"
                   ToolTip="Follow me on Twitter" />
 
-          <Button Content="{materialDesign:PackIcon Kind=ContentSave}" ToolTip="Save" />
+          <Button AutomationProperties.Name="Save" Content="{materialDesign:PackIcon Kind=ContentSave}" ToolTip="Save" />
 
           <Separator />
 
           <Button Command="Cut"
-                  Content="{materialDesign:PackIcon Kind=ContentCut}"
+                  AutomationProperties.Name="Cut" Content="{materialDesign:PackIcon Kind=ContentCut}"
                   ToolBar.OverflowMode="AsNeeded"
                   ToolTip="Cut" />
 
           <Button Command="Copy"
-                  Content="{materialDesign:PackIcon Kind=ContentCopy}"
+                  AutomationProperties.Name="Copy" Content="{materialDesign:PackIcon Kind=ContentCopy}"
                   ToolBar.OverflowMode="AsNeeded"
                   ToolTip="Copy that stuff" />
 
           <Separator />
 
           <Button Command="Paste"
-                  Content="{materialDesign:PackIcon Kind=ContentPaste}"
+                  AutomationProperties.Name="Paste" Content="{materialDesign:PackIcon Kind=ContentPaste}"
                   ToolBar.OverflowMode="AsNeeded"
                   ToolTip="Paste some stuff" />
 
@@ -262,7 +309,7 @@
           <materialDesign:Badged Badge="{materialDesign:PackIcon Alert}"
                                  CornerRadius="5"
                                  ToolBar.OverflowMode="AsNeeded">
-            <Button Content="{materialDesign:PackIcon Kind=AirplaneTakeoff}"
+            <Button AutomationProperties.Name="Take off" Content="{materialDesign:PackIcon Kind=AirplaneTakeoff}"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                     ToolTip="Badge it up!" />
           </materialDesign:Badged>
@@ -286,10 +333,10 @@
               </StackPanel>
             </ListBox.ToolTip>
 
-            <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
-            <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
-            <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
-            <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
+            <ListBoxItem AutomationProperties.Name="Align left" Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
+            <ListBoxItem AutomationProperties.Name="Align center" Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
+            <ListBoxItem AutomationProperties.Name="Align right" Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
+            <ListBoxItem AutomationProperties.Name="Justify" Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
           </ListBox>
 
           <Separator />
@@ -303,9 +350,9 @@
               </StackPanel>
             </ListBox.ToolTip>
 
-            <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatBold}" />
-            <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatItalic}" />
-            <ListBoxItem Content="{materialDesign:PackIcon Kind=FormatUnderline}" />
+            <ListBoxItem AutomationProperties.Name="Bold" Content="{materialDesign:PackIcon Kind=FormatBold}" />
+            <ListBoxItem AutomationProperties.Name="Italic" Content="{materialDesign:PackIcon Kind=FormatItalic}" />
+            <ListBoxItem AutomationProperties.Name="Underline" Content="{materialDesign:PackIcon Kind=FormatUnderline}" />
           </ListBox>
 
           <Separator />
@@ -321,7 +368,7 @@
 
           <CheckBox Content="Check" />
 
-          <Button Content="{materialDesign:PackIcon Kind=Hotel}"
+          <Button AutomationProperties.Name="Take a nap" Content="{materialDesign:PackIcon Kind=Hotel}"
                   ToolBar.OverflowMode="Always"
                   ToolTip="Take a nap" />
 
@@ -331,17 +378,17 @@
 
           <Separator />
 
-          <RadioButton Content="{materialDesign:PackIcon Kind=Radio}"
+          <RadioButton AutomationProperties.Name="Radio" Content="{materialDesign:PackIcon Kind=Radio}"
                        GroupName="YYY"
                        Style="{StaticResource MaterialDesignToolRadioButton}" />
 
-          <RadioButton Content="{materialDesign:PackIcon Kind=EmoticonPoop}"
+          <RadioButton AutomationProperties.Name="Emoji" Content="{materialDesign:PackIcon Kind=EmoticonPoop}"
                        GroupName="YYY"
                        Style="{StaticResource MaterialDesignToolRadioButton}" />
 
           <Separator />
 
-          <ToggleButton Content="{materialDesign:PackIcon Kind=FormatStrikethroughVariant}"
+          <ToggleButton AutomationProperties.Name="Strikethrough" Content="{materialDesign:PackIcon Kind=FormatStrikethroughVariant}"
                         IsChecked="True"
                         ToolTip="MaterialDesignToolBarToggleButton" />
         </ToolBar>
@@ -352,16 +399,16 @@
                       DockPanel.Dock="Top"
                       UniqueKey="menus_toolbar_custom_bg">
       <ToolBarTray>
-        <ToolBar Background="{DynamicResource MaterialDesign.Brush.Primary.Dark}"
+        <ToolBar Background="{DynamicResource MaterialDesign.Brush.Surface.ContainerHigh}"
                  ClipToBounds="False"
                  Style="{StaticResource MaterialDesignToolBar}">
-          <Button Content="{materialDesign:PackIcon Kind=ContentSave}" ToolTip="Save" />
-          <Button Content="{materialDesign:PackIcon Kind=ContentCut}" ToolTip="Cut" />
-          <Button Content="{materialDesign:PackIcon Kind=ContentCopy}" ToolTip="Copy" />
-          <Button Content="{materialDesign:PackIcon Kind=ContentPaste}" ToolTip="Paste" />
-          <Button Content="{materialDesign:PackIcon Kind=FormatBold}" ToolBar.OverflowMode="Always" />
-          <Button Content="{materialDesign:PackIcon Kind=FormatItalic}" ToolBar.OverflowMode="Always" />
-          <Button Content="{materialDesign:PackIcon Kind=FormatUnderline}" ToolBar.OverflowMode="Always" />
+          <Button AutomationProperties.Name="Save" Content="{materialDesign:PackIcon Kind=ContentSave}" ToolTip="Save" />
+          <Button AutomationProperties.Name="Cut" Content="{materialDesign:PackIcon Kind=ContentCut}" ToolTip="Cut" />
+          <Button AutomationProperties.Name="Copy" Content="{materialDesign:PackIcon Kind=ContentCopy}" ToolTip="Copy" />
+          <Button AutomationProperties.Name="Paste" Content="{materialDesign:PackIcon Kind=ContentPaste}" ToolTip="Paste" />
+          <Button AutomationProperties.Name="Bold" Content="{materialDesign:PackIcon Kind=FormatBold}" ToolBar.OverflowMode="Always" />
+          <Button AutomationProperties.Name="Italic" Content="{materialDesign:PackIcon Kind=FormatItalic}" ToolBar.OverflowMode="Always" />
+          <Button AutomationProperties.Name="Underline" Content="{materialDesign:PackIcon Kind=FormatUnderline}" ToolBar.OverflowMode="Always" />
         </ToolBar>
       </ToolBarTray>
     </smtx:XamlDisplay>

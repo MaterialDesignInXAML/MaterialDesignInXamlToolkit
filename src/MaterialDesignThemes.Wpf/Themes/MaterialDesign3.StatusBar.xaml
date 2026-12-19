@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.StatusBar.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Separator.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="MaterialDesign3.StatusBarBase" TargetType="StatusBar" BasedOn="{StaticResource MaterialDesignStatusBar}" />
+      <Style x:Key="MaterialDesign3.StatusBarItemBase" TargetType="StatusBarItem" BasedOn="{StaticResource MaterialDesignStatusBarItem}" />
+    </ResourceDictionary>
+  </ResourceDictionary.MergedDictionaries>
+
+  <Style x:Key="MaterialDesignStatusBar" TargetType="StatusBar" BasedOn="{StaticResource MaterialDesign3.StatusBarBase}">
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="8,0" />
+  </Style>
+
+  <Style x:Key="MaterialDesignStatusBarItem" TargetType="StatusBarItem" BasedOn="{StaticResource MaterialDesign3.StatusBarItemBase}">
+    <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=StatusBar}}" />
+    <Setter Property="Padding" Value="8,6" />
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceDisabled}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="{x:Static StatusBar.SeparatorStyleKey}" TargetType="Separator" BasedOn="{StaticResource MaterialDesignVerticalSeparator}">
+    <Setter Property="Margin" Value="4,8" />
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:internal="clr-namespace:MaterialDesignThemes.Wpf.Internal"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ScrollBar.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ScrollViewer.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="MaterialDesign3.ScrollBarBase" TargetType="ScrollBar" BasedOn="{StaticResource MaterialDesignScrollBar}" />
+      <Style x:Key="MaterialDesign3.ScrollViewerBase" TargetType="ScrollViewer" BasedOn="{StaticResource MaterialDesignScrollViewer}" />
+    </ResourceDictionary>
+  </ResourceDictionary.MergedDictionaries>
+
+  <Style x:Key="MaterialDesignScrollViewer" TargetType="ScrollViewer" BasedOn="{StaticResource MaterialDesign3.ScrollViewerBase}">
+    <Setter Property="internal:ScopedTheme.Brushes" Value="{DynamicResource MaterialDesign3.ScrollViewer.Brushes}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignScrollBar" TargetType="ScrollBar" BasedOn="{StaticResource MaterialDesign3.ScrollBarBase}">
+    <Setter Property="internal:ScopedTheme.Brushes" Value="{DynamicResource MaterialDesign3.ScrollBar.Brushes}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}" />
+    <Setter Property="wpf:ScrollBarAssist.ButtonsVisibility" Value="Collapsed" />
+    <Setter Property="wpf:ScrollBarAssist.ThumbCornerRadius" Value="6" />
+    <Setter Property="wpf:ScrollBarAssist.ThumbHeight" Value="8" />
+    <Setter Property="wpf:ScrollBarAssist.ThumbWidth" Value="8" />
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="wpf:ScrollBarAssist.ThumbHeight" Value="12" />
+        <Setter Property="wpf:ScrollBarAssist.ThumbWidth" Value="12" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignScrollBarMinimal" TargetType="ScrollBar" BasedOn="{StaticResource MaterialDesignScrollBar}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="wpf:ScrollBarAssist.ThumbHeight" Value="4" />
+    <Setter Property="wpf:ScrollBarAssist.ThumbWidth" Value="4" />
+  </Style>
+</ResourceDictionary>

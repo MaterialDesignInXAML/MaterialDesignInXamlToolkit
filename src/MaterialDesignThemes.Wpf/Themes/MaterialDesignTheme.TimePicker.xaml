@@ -8,7 +8,7 @@
     <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBox.xaml" />
   </ResourceDictionary.MergedDictionaries>
 
-  <Style x:Key="MaterialDesignTimePicker" TargetType="{x:Type wpf:TimePicker}">
+  <Style x:Key="MaterialDesignTimePickerBase" TargetType="{x:Type wpf:TimePicker}">
     <Style.Resources>
       <Style x:Key="NestedTextBoxStyle" TargetType="wpf:TimePickerTextBox" BasedOn="{StaticResource MaterialDesignTextBox}" />
     </Style.Resources>
@@ -155,6 +155,21 @@
               <Setter TargetName="PART_TextBox" Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.Error}" />
               <Setter TargetName="PART_TextBox" Property="wpf:ValidationAssist.HasError" Value="True" />
             </Trigger>
+            <Trigger Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True">
+              <Setter TargetName="PART_Button" Property="Width" Value="40" />
+              <Setter TargetName="PART_Button" Property="Height" Value="40" />
+              <Setter TargetName="PART_Button" Property="Margin" Value="0,0,4,0" />
+              <Setter TargetName="PART_Button" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+              <Setter TargetName="PART_Button" Property="Template" Value="{DynamicResource MaterialDesign3.PickerButton}" />
+              <Setter TargetName="PART_Button" Property="Content" Value="ClockOutline" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
+                <Condition Property="IsEnabled" Value="False" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="PART_Button" Property="Opacity" Value="0.38" />
+            </MultiTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -167,6 +182,8 @@
     <Setter Property="wpf:TextFieldAssist.TextBoxViewMargin" Value="{x:Static wpf:Constants.DefaultTextBoxViewMargin}" />
     <Setter Property="wpf:TextFieldAssist.UnderlineBrush" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
   </Style>
+
+  <Style x:Key="MaterialDesignTimePicker" TargetType="wpf:TimePicker" BasedOn="{StaticResource MaterialDesignTimePickerBase}" />
 
   <Style x:Key="MaterialDesignFloatingHintTimePicker"
          TargetType="{x:Type wpf:TimePicker}"

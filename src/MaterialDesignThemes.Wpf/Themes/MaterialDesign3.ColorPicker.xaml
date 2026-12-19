@@ -1,0 +1,159 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:keyboard="clr-namespace:MaterialDesignThemes.Wpf.Behaviors.Internal"
+                    xmlns:internal="clr-namespace:MaterialDesignThemes.Wpf.Internal"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Slider.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <!-- These are the HSB hue stops, independent of the application palette. -->
+  <LinearGradientBrush x:Key="MaterialDesign3.HueSpectrum" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="Red" />
+    <GradientStop Offset="0.16666667" Color="Yellow" />
+    <GradientStop Offset="0.33333333" Color="Lime" />
+    <GradientStop Offset="0.5" Color="Cyan" />
+    <GradientStop Offset="0.66666667" Color="Blue" />
+    <GradientStop Offset="0.83333333" Color="Magenta" />
+    <GradientStop Offset="1" Color="Red" />
+  </LinearGradientBrush>
+
+  <Style x:Key="MaterialDesignColorSlider" TargetType="Slider" BasedOn="{StaticResource MaterialDesign3.MaterialDesignSlider}">
+    <Setter Property="Maximum" Value="360" />
+    <Setter Property="LargeChange" Value="15" />
+    <Setter Property="IsMoveToPointEnabled" Value="True" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Grid x:Name="Layout" Height="48" Background="Transparent">
+            <Border x:Name="HueRail" Margin="12,0" Height="16" CornerRadius="8"
+                    Background="{StaticResource MaterialDesign3.HueSpectrum}" />
+            <Track x:Name="PART_Track">
+              <Track.DecreaseRepeatButton>
+                <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
+              </Track.DecreaseRepeatButton>
+              <Track.IncreaseRepeatButton>
+                <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Style="{StaticResource MaterialDesign3.MaterialDesignRepeatButton}" />
+              </Track.IncreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb x:Name="HandleTarget" Width="24" Focusable="False" Foreground="{TemplateBinding Foreground}">
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Grid Background="Transparent">
+                        <Border x:Name="Handle" Width="8" Height="44" CornerRadius="4" BorderThickness="2"
+                                Background="{TemplateBinding Foreground}" BorderBrush="{DynamicResource MaterialDesign3.Brush.Surface}" />
+                      </Grid>
+                      <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Slider}}" Value="Vertical">
+                          <Setter TargetName="Handle" Property="LayoutTransform">
+                            <Setter.Value>
+                              <RotateTransform Angle="90" />
+                            </Setter.Value>
+                          </Setter>
+                        </DataTrigger>
+                        <Trigger Property="IsDragging" Value="True">
+                          <Setter TargetName="Handle" Property="Width" Value="6" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Orientation" Value="Vertical">
+              <Setter TargetName="Layout" Property="Width" Value="48" />
+              <Setter TargetName="Layout" Property="Height" Value="Auto" />
+              <Setter TargetName="HueRail" Property="LayoutTransform">
+                <Setter.Value>
+                  <RotateTransform Angle="-90" />
+                </Setter.Value>
+              </Setter>
+              <Setter TargetName="HueRail" Property="Margin" Value="0,12" />
+              <Setter TargetName="HandleTarget" Property="Width" Value="Auto" />
+              <Setter TargetName="HandleTarget" Property="Height" Value="24" />
+            </Trigger>
+            <Trigger Property="keyboard:KeyboardFocusAssist.IsVisible" Value="True">
+              <Setter TargetName="HandleTarget" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="HandleTarget" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceDisabled}" />
+              <Setter TargetName="HueRail" Property="Opacity" Value="0.38" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="MaterialDesignColorPicker" TargetType="wpf:ColorPicker">
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.OutlineVariant}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="wpf:ColorPicker">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="16" Padding="{TemplateBinding Padding}">
+            <DockPanel>
+              <Slider x:Name="PART_HueSlider" DockPanel.Dock="{TemplateBinding HueSliderPosition}"
+                      Style="{StaticResource MaterialDesignColorSlider}" AutomationProperties.Name="Hue"
+                      Value="{Binding Hsb.Hue, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+              <Grid Margin="12">
+                <Border x:Name="Spectrum" CornerRadius="8"
+                        Background="{Binding Hsb.Hue, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static converters:HsbLinearGradientConverter.Instance}}">
+                  <Border CornerRadius="8">
+                    <Border.Background>
+                      <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#00000000" />
+                        <GradientStop Offset="1" Color="Black" />
+                      </LinearGradientBrush>
+                    </Border.Background>
+                  </Border>
+                </Border>
+                <Border x:Name="FocusRing" Margin="-4" CornerRadius="12" BorderThickness="2" IsHitTestVisible="False" />
+                <internal:ColorSpectrum x:Name="PART_SaturationBrightnessPicker" keyboard:KeyboardFocusAssist.Track="True" Background="Transparent"
+                                        Focusable="True" AutomationProperties.Name="Saturation and brightness">
+                  <Thumb x:Name="PART_SaturationBrightnessPickerThumb" Width="24" Height="24" Focusable="False" Cursor="Hand">
+                    <Thumb.RenderTransform>
+                      <TranslateTransform X="-12" Y="-12" />
+                    </Thumb.RenderTransform>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Grid>
+                          <Ellipse Stroke="{DynamicResource MaterialDesign3.Brush.OnSurface}" StrokeThickness="4" Fill="Transparent" />
+                          <Ellipse Margin="1" Stroke="{DynamicResource MaterialDesign3.Brush.Surface}" StrokeThickness="2" />
+                        </Grid>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </internal:ColorSpectrum>
+              </Grid>
+            </DockPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="HueSliderPosition" Value="Left">
+              <Setter TargetName="PART_HueSlider" Property="Orientation" Value="Vertical" />
+            </Trigger>
+            <Trigger Property="HueSliderPosition" Value="Right">
+              <Setter TargetName="PART_HueSlider" Property="Orientation" Value="Vertical" />
+            </Trigger>
+            <Trigger SourceName="PART_SaturationBrightnessPicker" Property="keyboard:KeyboardFocusAssist.IsVisible" Value="True">
+              <Setter TargetName="FocusRing" Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Spectrum" Property="Opacity" Value="0.38" />
+              <Setter TargetName="PART_SaturationBrightnessPickerThumb" Property="Opacity" Value="0.38" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="wpf:ColorPicker" BasedOn="{StaticResource MaterialDesignColorPicker}" />
+</ResourceDictionary>

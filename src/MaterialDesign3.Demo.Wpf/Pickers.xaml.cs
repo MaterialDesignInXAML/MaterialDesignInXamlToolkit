@@ -11,6 +11,7 @@ public partial class Pickers
     {
         DataContext = new PickersViewModel();
         InitializeComponent();
+        StartCalendar.Language = System.Windows.Markup.XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag);
         FutureDatePicker.BlackoutDates.AddDatesInPast();
         LoadLocales();
         LocaleCombo.SelectionChanged += LocaleCombo_SelectionChanged;

@@ -15,8 +15,11 @@ public enum SnackbarActionButtonPlacementMode
 /// Implements a <see cref="Snackbar"/> inspired by the Material Design specs (https://material.google.com/components/snackbars-toasts.html).
 /// </summary>
 [ContentProperty(nameof(Message))]
+[TemplatePart(Name = CloseButtonPartName, Type = typeof(ButtonBase))]
 public class Snackbar : Control
 {
+    public const string CloseButtonPartName = "PART_CloseButton";
+    private ButtonBase? _closeButton;
     private const string ActivateStoryboardName = "ActivateStoryboard";
     private const string DeactivateStoryboardName = "DeactivateStoryboard";
 
@@ -117,8 +120,32 @@ public class Snackbar : Control
         set => SetValue(ActionButtonStyleProperty, value);
     }
 
+    public static readonly DependencyProperty HasCloseButtonProperty = DependencyProperty.Register(
+        nameof(HasCloseButton), typeof(bool), typeof(Snackbar), new PropertyMetadata(false));
+
+    /// <summary>Shows a close button that dismisses the current message without invoking its action.</summary>
+    public bool HasCloseButton
+    {
+        get => (bool)GetValue(HasCloseButtonProperty);
+        set => SetValue(HasCloseButtonProperty, value);
+    }
+
+    private void CloseButtonOnClick(object sender, RoutedEventArgs e)
+    {
+        if (Message?.DismissQueuedMessage is { } dismiss)
+            dismiss();
+        else
+            SetCurrentValue(IsActiveProperty, false);
+    }
+
     public override void OnApplyTemplate()
     {
+        if (_closeButton is not null)
+            _closeButton.Click -= CloseButtonOnClick;
+        _closeButton = GetTemplateChild(CloseButtonPartName) as ButtonBase;
+        if (_closeButton is not null)
+            _closeButton.Click += CloseButtonOnClick;
+
         //we regards to notification of deactivate storyboard finishing,
         //we either build a storyboard in code and subscribe to completed event, 
         //or take the not 100% proof of the storyboard duration from the storyboard itself

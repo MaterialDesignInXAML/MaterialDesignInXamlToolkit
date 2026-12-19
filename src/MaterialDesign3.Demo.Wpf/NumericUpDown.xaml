@@ -7,16 +7,9 @@
              xmlns:local="clr-namespace:MaterialDesign3Demo"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.NumericUpDown.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-  </UserControl.Resources>
 
   <StackPanel>
-    <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}" Text="NumericUpDown Control" />
+    <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}" Text="NumericUpDown Control" />
 
     <sharedNum:BasicUsageExample />
     <Rectangle Style="{StaticResource PageSectionSeparator}" />
@@ -24,9 +17,13 @@
     <Rectangle Style="{StaticResource PageSectionSeparator}" />
     <sharedNum:ValueStepExample />
     <Rectangle Style="{StaticResource PageSectionSeparator}" />
-    <sharedNum:TypesTableExample />
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+      <sharedNum:TypesTableExample MinWidth="800" />
+    </ScrollViewer>
     <Rectangle Style="{StaticResource PageSectionSeparator}" />
-    <sharedNum:KeyboardAndScrollExample />
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+      <sharedNum:KeyboardAndScrollExample MinWidth="600" />
+    </ScrollViewer>
     <Rectangle Style="{StaticResource PageSectionSeparator}" />
     <sharedNum:OverrideButtonsExample />
   </StackPanel>

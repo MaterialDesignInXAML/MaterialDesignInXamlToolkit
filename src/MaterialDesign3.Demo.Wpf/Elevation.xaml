@@ -9,7 +9,34 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
   <StackPanel Margin="8,8,0,0">
-    <TextBlock Text="Elevated controls have default elevation set, but the elevation can be overriden." />
+    <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}" Text="Elevation" />
+    <WrapPanel Margin="0,8,0,16">
+      <materialDesign:Card Margin="8,12" Padding="16,24" Style="{StaticResource MaterialDesignElevatedCard}"
+                           materialDesign:ElevationAssist.Elevation="Dp0">
+        <TextBlock Text="Level 0 · 0 dp" />
+      </materialDesign:Card>
+      <materialDesign:Card Margin="8,12" Padding="16,24" Style="{StaticResource MaterialDesignElevatedCard}"
+                           materialDesign:ElevationAssist.Elevation="Dp1">
+        <TextBlock Text="Level 1 · 1 dp" />
+      </materialDesign:Card>
+      <materialDesign:Card Margin="8,12" Padding="16,24" Style="{StaticResource MaterialDesignElevatedCard}"
+                           materialDesign:ElevationAssist.Elevation="Dp3">
+        <TextBlock Text="Level 2 · 3 dp" />
+      </materialDesign:Card>
+      <materialDesign:Card Margin="8,12" Padding="16,24" Style="{StaticResource MaterialDesignElevatedCard}"
+                           materialDesign:ElevationAssist.Elevation="Dp6">
+        <TextBlock Text="Level 3 · 6 dp" />
+      </materialDesign:Card>
+      <materialDesign:Card Margin="8,12" Padding="16,24" Style="{StaticResource MaterialDesignElevatedCard}"
+                           materialDesign:ElevationAssist.Elevation="Dp8">
+        <TextBlock Text="Level 4 · 8 dp" />
+      </materialDesign:Card>
+      <materialDesign:Card Margin="8,12" Padding="16,24" Style="{StaticResource MaterialDesignElevatedCard}"
+                           materialDesign:ElevationAssist.Elevation="Dp12">
+        <TextBlock Text="Level 5 · 12 dp" />
+      </materialDesign:Card>
+    </WrapPanel>
+    <TextBlock Text="Legacy elevation values map to the six Material 3 levels." />
 
     <WrapPanel Margin="0,12,0,0" Orientation="Horizontal">
       <smtx:XamlDisplay Margin="0,0,16,32" UniqueKey="shadow_1">
@@ -118,9 +145,7 @@
 
     <WrapPanel Margin="0,12,0,0" Orientation="Horizontal">
       <WrapPanel.Resources>
-        <Style TargetType="TextBlock">
-          <Setter Property="LineHeight" Value="20" />
-          <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignBodyMediumTextBlock}">
           <Setter Property="TextAlignment" Value="Center" />
         </Style>
         <Style TargetType="{x:Type materialDesign:Card}" BasedOn="{StaticResource {x:Type materialDesign:Card}}">

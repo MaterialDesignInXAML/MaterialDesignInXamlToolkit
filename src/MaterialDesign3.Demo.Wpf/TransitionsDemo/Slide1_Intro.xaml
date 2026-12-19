@@ -10,8 +10,7 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
   <materialDesign:ColorZone HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            Mode="Light">
+                            VerticalAlignment="Stretch">
     <StackPanel Margin="10" VerticalAlignment="Center">
       <TextBox x:Name="UserName"
                Margin="0,10"
@@ -23,14 +22,14 @@
         </Binding>
       </TextBox>
 
-      <TextBlock>
+      <TextBlock TextWrapping="Wrap">
         <TextBlock.Text>
           <Binding Path="Name" StringFormat="Welcome to the transitions showcase! {0} Take the red pill to begin..." />
         </TextBlock.Text>
       </TextBlock>
 
       <!-- you can easily use the move next, previous, first and last commands -->
-      <Button Margin="64"
+      <Button AutomationProperties.Name="Next slide" Margin="64"
               Command="{x:Static materialDesign:Transitioner.MoveNextCommand}"
               Style="{StaticResource MaterialDesignFloatingActionButton}">
         <materialDesign:PackIcon Kind="Pill" />

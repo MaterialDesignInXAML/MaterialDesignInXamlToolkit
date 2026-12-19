@@ -17,6 +17,7 @@
     <AssemblyVersion>$(MDIXColorsVersion)</AssemblyVersion>
 
     <!-- Package Properties -->
+    <PackageVersion Condition="'$(MDIXColorsPackageVersion)' != ''">$(MDIXColorsPackageVersion)</PackageVersion>
     <PackageId>MaterialDesignColorUtilities</PackageId>
     <Title>Material Design 3 Color Utilities</Title>
     <PackageDescription>Utilities to create Material Design 3 Color Palettes</PackageDescription>

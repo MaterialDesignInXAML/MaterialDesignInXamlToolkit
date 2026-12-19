@@ -11,6 +11,13 @@ public partial class Fields
         DataContext = new FieldsViewModel();
     }
 
+    private void FieldExamples_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        // Allow room for the helper text and character counter on the same line.
+        if (sender is System.Windows.Controls.Primitives.UniformGrid examples)
+            examples.Columns = e.NewSize.Width < 560 ? 1 : 2;
+    }
+
     private void Hyperlink_OnRequestNavigate(object sender, RequestNavigateEventArgs e)
         => Link.OpenInBrowser(e.Uri.AbsoluteUri);
 }

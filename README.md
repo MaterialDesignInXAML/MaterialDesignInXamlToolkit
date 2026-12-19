@@ -73,7 +73,7 @@ Install-Package MaterialDesignThemes
     </Application.Resources>
 </Application>
 ```
-* If you want to target Material Design 3, alter the `ResourceDictionary` line in the snippet above to use `MaterialDesign3.Defaults.xaml`.
+* If you want to target Material Design 3, alter the `ResourceDictionary` line in the snippet above to use `MaterialDesign3.Defaults.xaml`. See [Dynamic colors and design tokens](docs/MaterialDesign3.md) for theme options.
 
 * Alter your `MainWindow.xaml`
 

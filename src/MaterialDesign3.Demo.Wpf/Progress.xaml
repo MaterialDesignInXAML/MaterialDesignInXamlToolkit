@@ -9,187 +9,102 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
 
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <!-- you only need bring this resource in if you want to specify the circular style statically -->
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ProgressBar.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-  </UserControl.Resources>
+  <StackPanel>
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Progress indicators" />
+    <TextBlock Text="Adjust the slider to update the determinate indicators. Switch themes to compare light and dark colors."
+               TextWrapping="Wrap" />
+    <DockPanel Margin="0,24,0,0">
+      <TextBlock DockPanel.Dock="Right" Width="64" VerticalAlignment="Center" TextAlignment="Right"
+                 Text="{Binding Value, ElementName=Amount, StringFormat={}{0:0}%}" />
+      <Slider x:Name="Amount" Maximum="100" Value="60" AutomationProperties.Name="Progress"
+              materialDesign:SliderAssist.ToolTipFormat="{}{0:0}%" />
+    </DockPanel>
 
-  <Grid>
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="Auto" />
-      <ColumnDefinition Width="Auto" />
-      <ColumnDefinition Width="*" />
-    </Grid.ColumnDefinitions>
-
-    <Grid.RowDefinitions>
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-    </Grid.RowDefinitions>
-
-    <smtx:XamlDisplay Grid.RowSpan="2"
-                      Margin="24"
-                      UniqueKey="progress_1">
-      <!-- linear progress bars (the default style -->
-      <ProgressBar Orientation="Vertical" Value="25" />
-    </smtx:XamlDisplay>
-
-    <smtx:XamlDisplay Grid.Row="0"
-                      Grid.RowSpan="2"
-                      Grid.Column="1"
-                      Margin="24"
-                      UniqueKey="progress_2">
-      <ProgressBar Height="10"
-                   IsIndeterminate="True"
-                   Orientation="Vertical" />
-    </smtx:XamlDisplay>
-
-    <StackPanel Grid.Row="0"
-                Grid.Column="2"
-                HorizontalAlignment="Stretch">
-      <smtx:XamlDisplay Margin="24" UniqueKey="progress_3">
-        <ProgressBar Height="10" Value="25" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="24" UniqueKey="progress_4">
-        <ProgressBar materialDesign:TransitionAssist.DisableTransitions="True" Value="50" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="24" UniqueKey="progress_5">
-        <!-- should disable on 2nd transition... -->
-        <ProgressBar Value="75" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="24" UniqueKey="progress_6">
-        <ProgressBar IsIndeterminate="True" />
-      </smtx:XamlDisplay>
-    </StackPanel>
-
-    <!-- circular progress bars.. specify the MaterialDesignCircularProgressBar resource -->
-    <Grid Grid.Row="1"
-          Grid.Column="2"
-          VerticalAlignment="Top">
+    <Grid Margin="0,24,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="132" />
+        <ColumnDefinition Width="132" />
+      </Grid.ColumnDefinitions>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
+      <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Linear" />
+      <TextBlock Grid.Column="1" Style="{StaticResource PageSectionTitleTextBlock}" Text="Circular" />
+      <TextBlock Grid.Column="2" Style="{StaticResource PageSectionTitleTextBlock}" Text="Vertical" />
 
+      <StackPanel Grid.Row="1" Margin="0,0,32,24">
+        <TextBlock Text="Determinate" />
+        <smtx:XamlDisplay Margin="0,12,0,0" UniqueKey="progress_3">
+          <ProgressBar Value="{Binding Value, ElementName=Amount}" />
+        </smtx:XamlDisplay>
+      </StackPanel>
+      <StackPanel Grid.Row="2" Margin="0,0,32,24">
+        <TextBlock Text="Indeterminate" />
+        <smtx:XamlDisplay Margin="0,12,0,0" UniqueKey="progress_6">
+          <ProgressBar IsIndeterminate="True" />
+        </smtx:XamlDisplay>
+      </StackPanel>
+      <StackPanel Grid.Row="3" Margin="0,0,32,24">
+        <TextBlock Text="Large" />
+        <smtx:XamlDisplay Margin="0,12,0,0" UniqueKey="progress_5">
+          <ProgressBar Height="10" Value="{Binding Value, ElementName=Amount}" />
+        </smtx:XamlDisplay>
+      </StackPanel>
+
+      <smtx:XamlDisplay Grid.Row="1" Grid.Column="1" Margin="0,28,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" UniqueKey="progress_4">
+        <ProgressBar Style="{StaticResource MaterialDesignCircularProgressBar}" Value="{Binding Value, ElementName=Amount}" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Grid.Row="2" Grid.Column="1" Margin="0,28,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" UniqueKey="progress_9">
+        <ProgressBar Style="{StaticResource MaterialDesignCircularProgressBar}" IsIndeterminate="True" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay Grid.Row="3" Grid.Column="1" Margin="0,28,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" UniqueKey="progress_8">
+        <ProgressBar Width="48" Height="48" Style="{StaticResource MaterialDesignCircularProgressBar}"
+                     Value="{Binding Value, ElementName=Amount}" />
+      </smtx:XamlDisplay>
+      <StackPanel Grid.Row="1" Grid.RowSpan="3" Grid.Column="2" Orientation="Horizontal" Margin="8,28,0,24">
+        <smtx:XamlDisplay UniqueKey="progress_1">
+          <ProgressBar Orientation="Vertical" Value="{Binding Value, ElementName=Amount}" />
+        </smtx:XamlDisplay>
+        <smtx:XamlDisplay Margin="8,0,0,0" UniqueKey="progress_2">
+          <ProgressBar Orientation="Vertical" IsIndeterminate="True" />
+        </smtx:XamlDisplay>
+      </StackPanel>
+    </Grid>
+
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Motion examples" />
+    <Grid>
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="112" />
+        <ColumnDefinition />
       </Grid.ColumnDefinitions>
-
-      <TextBlock Grid.ColumnSpan="2"
-                 Margin="0,0,0,16"
-                 HorizontalAlignment="Stretch"
-                 FontSize="16"
-                 Text="No extra control is required for the circular style, it is purely a standard ProgressBar, with the MaterialDesignCircularProgressBar style applied."
-                 TextAlignment="Center"
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="12"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        UniqueKey="progress_7">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="76" />
+        <RowDefinition Height="76" />
+        <RowDefinition Height="76" />
+        <RowDefinition Height="76" />
+      </Grid.RowDefinitions>
+      <smtx:XamlDisplay HorizontalAlignment="Center" VerticalAlignment="Center" UniqueKey="progress_7">
         <ProgressBar x:Name="DeterminateCircularProgress" Style="{StaticResource MaterialDesignCircularProgressBar}" />
       </smtx:XamlDisplay>
-
-      <TextBlock Grid.Row="1"
-                 Grid.Column="1"
-                 VerticalAlignment="Center"
-                 Text="Standard deterministic progress bar, running from 0 to 100%. &#160;For the purpose of the demo, a storyboard is used to animate the .Value property."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="12"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        UniqueKey="progress_8">
-        <ProgressBar IsIndeterminate="True"
-                     Style="{StaticResource MaterialDesignCircularProgressBar}"
-                     Value="35" />
+      <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Determinate progress from 0% to 100%" />
+      <smtx:XamlDisplay Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" UniqueKey="progress_10">
+        <ProgressBar x:Name="IndeterminateToDeterminateCircularProgress" IsIndeterminate="True"
+                     Style="{StaticResource MaterialDesignCircularProgressBar}" Value="20" />
       </smtx:XamlDisplay>
-
-      <TextBlock Grid.Row="2"
-                 Grid.Column="1"
-                 VerticalAlignment="Center"
-                 Text="Indeterminate progress bar, at 35%."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="12"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        UniqueKey="progress_9">
-        <ProgressBar IsIndeterminate="True"
-                     Style="{StaticResource MaterialDesignCircularProgressBar}"
-                     Value="0" />
+      <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Text="Switching from indeterminate to determinate progress" TextWrapping="Wrap" />
+      <smtx:XamlDisplay Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" UniqueKey="progress_11">
+        <ProgressBar IsIndeterminate="True" materialDesign:TransitionAssist.DisableTransitions="True"
+                     Style="{StaticResource MaterialDesignCircularProgressBar}" />
       </smtx:XamlDisplay>
-
-      <TextBlock Grid.Row="3"
-                 Grid.Column="1"
-                 VerticalAlignment="Center"
-                 Text="Fully indeterminate progress bar, using .Value=0 to inform the theme."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="12"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        UniqueKey="progress_10">
-        <ProgressBar x:Name="IndeterminateToDeterminateCircularProgress"
-                     IsIndeterminate="True"
-                     Style="{StaticResource MaterialDesignCircularProgressBar}"
-                     Value="20" />
-      </smtx:XamlDisplay>
-
-      <TextBlock Grid.Row="4"
-                 Grid.Column="1"
-                 VerticalAlignment="Center"
-                 Text="An indeterminate job transitioning to a determinate job, completing to 100%. &#160;For the purpose of the demo, a storyboard is used to animate the .Value and .IsIndeterminate properties."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="5"
-                        Grid.Column="0"
-                        Margin="12"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        UniqueKey="progress_11">
-        <materialDesign:Card Padding="4" UniformCornerRadius="14">
-          <ProgressBar IsIndeterminate="True"
-                       Style="{StaticResource MaterialDesignCircularProgressBar}"
-                       Value="50" />
-        </materialDesign:Card>
-      </smtx:XamlDisplay>
-
-      <TextBlock Grid.Row="5"
-                 Grid.Column="1"
-                 VerticalAlignment="Center"
-                 Text="Wrap in a Card control to raise the material."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="6"
-                        Grid.Column="0"
-                        Margin="12"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        UniqueKey="progress_12">
+      <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Text="Indeterminate with transitions disabled" />
+      <smtx:XamlDisplay Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" UniqueKey="progress_12">
         <materialDesign:Card Padding="4"
                              RenderTransformOrigin=".5,.5"
-                             UniformCornerRadius="14">
+                             UniformCornerRadius="24">
           <ProgressBar x:Name="AnimatedProgressInCard" Style="{StaticResource MaterialDesignCircularProgressBar}" />
           <materialDesign:Card.RenderTransform>
             <TransformGroup>
@@ -260,13 +175,13 @@
         </materialDesign:Card>
       </smtx:XamlDisplay>
 
-      <TextBlock Grid.Row="6"
+      <TextBlock Grid.Row="3"
                  Grid.Column="1"
                  VerticalAlignment="Center"
-                 Text="Apply some animations to the card to get funky!"
+                 Text="An elevated indicator that disappears when the task finishes"
                  TextWrapping="Wrap" />
     </Grid>
-  </Grid>
+  </StackPanel>
 
   <!--
     these animations are used to control the circular progress bars' values, so we don't need

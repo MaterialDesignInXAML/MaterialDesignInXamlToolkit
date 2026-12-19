@@ -1,0 +1,137 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Badged.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <Style x:Key="MaterialDesignBadge" TargetType="wpf:Badged">
+    <Setter Property="BadgeChangedStoryboard" Value="{StaticResource BadgeChangedStoryboard}" />
+    <Setter Property="BadgePlacementMode" Value="TopRight" />
+    <Setter Property="BadgeColorZoneMode" Value="Custom" />
+    <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
+    <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.OnError}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="wpf:Badged">
+          <Grid>
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </Border>
+            <Border x:Name="PART_BadgeContainer" MinWidth="16" MinHeight="16" Padding="4,0"
+                    HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"
+                    Background="{TemplateBinding BadgeBackground}" CornerRadius="{TemplateBinding CornerRadius}"
+                    RenderTransformOrigin="0.5,0.5"
+                    Visibility="{TemplateBinding IsBadgeSet, Converter={x:Static converters:BooleanToVisibilityConverter.CollapsedInstance}}">
+              <Border.RenderTransform>
+                <ScaleTransform />
+              </Border.RenderTransform>
+              <ContentControl x:Name="Label" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Content="{TemplateBinding Badge}" Focusable="False" IsTabStop="False"
+                              FontSize="11" FontWeight="Medium" Foreground="{TemplateBinding BadgeForeground}">
+                <ContentControl.Resources>
+                  <Style TargetType="wpf:PackIcon">
+                    <Setter Property="Width" Value="12" />
+                    <Setter Property="Height" Value="12" />
+                  </Style>
+                </ContentControl.Resources>
+              </ContentControl>
+            </Border>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="wpf:BadgedAssist.IsMiniBadge" Value="True">
+              <Setter TargetName="Label" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="PART_BadgeContainer" Property="Padding" Value="0" />
+              <Setter TargetName="PART_BadgeContainer" Property="MinWidth" Value="6" />
+              <Setter TargetName="PART_BadgeContainer" Property="MinHeight" Value="6" />
+            </Trigger>
+            <Trigger Property="BadgePlacementMode" Value="TopLeft">
+              <Setter TargetName="PART_BadgeContainer" Property="HorizontalAlignment" Value="Left" />
+              <Setter TargetName="PART_BadgeContainer" Property="VerticalAlignment" Value="Top" />
+            </Trigger>
+            <Trigger Property="BadgePlacementMode" Value="Top">
+              <Setter TargetName="PART_BadgeContainer" Property="HorizontalAlignment" Value="Center" />
+              <Setter TargetName="PART_BadgeContainer" Property="VerticalAlignment" Value="Top" />
+            </Trigger>
+            <Trigger Property="BadgePlacementMode" Value="Right">
+              <Setter TargetName="PART_BadgeContainer" Property="HorizontalAlignment" Value="Right" />
+              <Setter TargetName="PART_BadgeContainer" Property="VerticalAlignment" Value="Center" />
+            </Trigger>
+            <Trigger Property="BadgePlacementMode" Value="BottomRight">
+              <Setter TargetName="PART_BadgeContainer" Property="HorizontalAlignment" Value="Right" />
+              <Setter TargetName="PART_BadgeContainer" Property="VerticalAlignment" Value="Bottom" />
+            </Trigger>
+            <Trigger Property="BadgePlacementMode" Value="Bottom">
+              <Setter TargetName="PART_BadgeContainer" Property="HorizontalAlignment" Value="Center" />
+              <Setter TargetName="PART_BadgeContainer" Property="VerticalAlignment" Value="Bottom" />
+            </Trigger>
+            <Trigger Property="BadgePlacementMode" Value="BottomLeft">
+              <Setter TargetName="PART_BadgeContainer" Property="HorizontalAlignment" Value="Left" />
+              <Setter TargetName="PART_BadgeContainer" Property="VerticalAlignment" Value="Bottom" />
+            </Trigger>
+            <Trigger Property="BadgePlacementMode" Value="Left">
+              <Setter TargetName="PART_BadgeContainer" Property="HorizontalAlignment" Value="Left" />
+              <Setter TargetName="PART_BadgeContainer" Property="VerticalAlignment" Value="Center" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="wpf:TransitionAssist.DisableTransitions" Value="True">
+        <Setter Property="BadgeChangedStoryboard" Value="{x:Null}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="Standard">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.Surface}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="Inverted">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.InverseSurface}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.InverseOnSurface}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="Light">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.PrimaryFixed}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.OnPrimaryFixed}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="Dark">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.OnPrimaryFixed}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.PrimaryFixed}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="PrimaryLight">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.PrimaryFixed}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.OnPrimaryFixed}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="PrimaryMid">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.OnPrimary}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="PrimaryDark">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.OnPrimaryFixedVariant}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.PrimaryFixedDim}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="SecondaryLight">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.SecondaryFixed}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.OnSecondaryFixed}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="SecondaryMid">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.Secondary}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.OnSecondary}" />
+      </Trigger>
+      <Trigger Property="BadgeColorZoneMode" Value="SecondaryDark">
+        <Setter Property="BadgeBackground" Value="{DynamicResource MaterialDesign3.Brush.OnSecondaryFixedVariant}" />
+        <Setter Property="BadgeForeground" Value="{DynamicResource MaterialDesign3.Brush.SecondaryFixedDim}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignMiniBadge" TargetType="wpf:Badged" BasedOn="{StaticResource MaterialDesignBadge}">
+    <Setter Property="wpf:BadgedAssist.IsMiniBadge" Value="True" />
+  </Style>
+</ResourceDictionary>

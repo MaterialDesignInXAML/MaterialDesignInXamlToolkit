@@ -1,0 +1,164 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:motion3="clr-namespace:MaterialDesignThemes.Wpf.Transitions"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Button.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <Style x:Key="MaterialDesignSnackbarActionButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignTextButton}">
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.InversePrimary}" />
+    <Setter Property="Margin" Value="0,4,4,4" />
+    <Style.Triggers>
+      <Trigger Property="DockPanel.Dock" Value="Bottom">
+        <Setter Property="Margin" Value="0,0,4,4" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <!-- All legacy action keys use the contrast role for the inverse surface in MD3. -->
+  <Style x:Key="MaterialDesignSnackbarActionLightButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignSnackbarActionButton}" />
+  <Style x:Key="MaterialDesignSnackbarActionMidButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignSnackbarActionButton}" />
+  <Style x:Key="MaterialDesignSnackbarActionDarkButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignSnackbarActionButton}" />
+
+  <Style TargetType="wpf:SnackbarMessage">
+    <Setter Property="OverridesDefaultStyle" Value="True" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="wpf:SnackbarMessage">
+          <DockPanel>
+            <Button x:Name="PART_ActionButton"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Command="{TemplateBinding ActionCommand}"
+                    CommandParameter="{TemplateBinding ActionCommandParameter}"
+                    Content="{TemplateBinding ActionContent}"
+                    ContentStringFormat="{TemplateBinding ActionContentStringFormat}"
+                    ContentTemplate="{TemplateBinding ActionContentTemplate}"
+                    ContentTemplateSelector="{TemplateBinding ActionContentTemplateSelector}"
+                    Style="{Binding ActionButtonStyle, RelativeSource={RelativeSource AncestorType=wpf:Snackbar}, FallbackValue={StaticResource MaterialDesignSnackbarActionButton}}"
+                    Visibility="{TemplateBinding ActionContent, Converter={x:Static converters:NullableToVisibilityConverter.CollapsedInstance}}">
+              <DockPanel.Dock>
+                <MultiBinding Converter="{x:Static converters:SnackbarActionButtonPlacementModeConverter.Instance}">
+                  <Binding Path="ActionButtonPlacement" RelativeSource="{RelativeSource AncestorType=wpf:Snackbar}" FallbackValue="Auto" />
+                  <Binding Path="(wpf:SnackbarMessage.InlineActionButtonMaxHeight)" RelativeSource="{RelativeSource AncestorType=wpf:Snackbar}" FallbackValue="55" />
+                  <Binding Path="ActualHeight" RelativeSource="{RelativeSource AncestorType=wpf:Snackbar}" FallbackValue="0" />
+                </MultiBinding>
+              </DockPanel.Dock>
+            </Button>
+            <ContentPresenter Margin="16,14"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              MaxHeight="{Binding Path=(wpf:SnackbarMessage.ContentMaxHeight), RelativeSource={RelativeSource AncestorType=wpf:Snackbar}, FallbackValue=40}">
+              <ContentPresenter.Resources>
+                <DataTemplate DataType="{x:Type system:String}">
+                  <TextBlock Text="{Binding}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                             LineHeight="20" LineStackingStrategy="BlockLineHeight" />
+                </DataTemplate>
+              </ContentPresenter.Resources>
+            </ContentPresenter>
+          </DockPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="MaterialDesignSnackbar" TargetType="wpf:Snackbar">
+    <Setter Property="OverridesDefaultStyle" Value="True" />
+    <Setter Property="ActionButtonStyle" Value="{StaticResource MaterialDesignSnackbarActionButton}" />
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.InverseSurface}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.InverseOnSurface}" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Regular" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="MinWidth" Value="288" />
+    <Setter Property="MaxWidth" Value="568" />
+    <Setter Property="wpf:SnackbarMessage.ContentMaxHeight" Value="40" />
+    <Setter Property="wpf:ElevationAssist.Elevation" Value="{StaticResource MaterialDesign3.Elevation.Level3}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="wpf:Snackbar">
+          <ControlTemplate.Resources>
+            <!-- The queue reads these durations to coordinate message lifetimes. -->
+            <Storyboard x:Key="ActivateStoryboard" Duration="{StaticResource MaterialDesign3.Motion.Short3}">
+              <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility">
+                <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}" />
+              </ObjectAnimationUsingKeyFrames>
+              <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="{StaticResource MaterialDesign3.Motion.Short3}" />
+              <DoubleAnimation Storyboard.TargetName="Offset" Storyboard.TargetProperty="Y" From="8" To="0" Duration="{StaticResource MaterialDesign3.Motion.Short3}" EasingFunction="{x:Static motion3:MaterialDesign3Easing.Decelerate}" />
+            </Storyboard>
+            <Storyboard x:Key="DeactivateStoryboard" Duration="{StaticResource MaterialDesign3.Motion.Short2}">
+              <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource MaterialDesign3.Motion.Short2}" />
+              <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility">
+                <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}" />
+                <DiscreteObjectKeyFrame KeyTime="0:0:0.1" Value="{x:Static Visibility.Collapsed}" />
+              </ObjectAnimationUsingKeyFrames>
+            </Storyboard>
+          </ControlTemplate.Resources>
+          <Grid x:Name="Root" MinHeight="48" Visibility="Collapsed" Opacity="0">
+            <Grid.RenderTransform>
+              <TranslateTransform x:Name="Offset" />
+            </Grid.RenderTransform>
+            <Border x:Name="ContentBorder" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Effect="{DynamicResource MaterialDesign3.Shadow.Level3}">
+            </Border>
+            <DockPanel Margin="{TemplateBinding Padding}">
+              <Button x:Name="PART_CloseButton" DockPanel.Dock="Right" AutomationProperties.Name="Dismiss"
+                      Style="{StaticResource MaterialDesignIconButton}" Foreground="{TemplateBinding Foreground}"
+                      Visibility="{TemplateBinding HasCloseButton, Converter={x:Static converters:BooleanToVisibilityConverter.CollapsedInstance}}">
+                <wpf:PackIcon Kind="Close" Width="24" Height="24" />
+              </Button>
+              <ContentPresenter Content="{TemplateBinding Message}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </DockPanel>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsActive" Value="True">
+              <Setter TargetName="Root" Property="Visibility" Value="Visible" />
+              <Setter TargetName="Root" Property="Opacity" Value="1" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsActive" Value="True" />
+                <Condition Property="wpf:TransitionAssist.DisableTransitions" Value="False" />
+              </MultiTrigger.Conditions>
+              <MultiTrigger.EnterActions>
+                <BeginStoryboard Name="ShowMessage" Storyboard="{StaticResource ActivateStoryboard}" />
+              </MultiTrigger.EnterActions>
+              <MultiTrigger.ExitActions>
+                <BeginStoryboard Name="HideMessage" Storyboard="{StaticResource DeactivateStoryboard}" />
+              </MultiTrigger.ExitActions>
+            </MultiTrigger>
+            <Trigger Property="wpf:TransitionAssist.DisableTransitions" Value="True">
+              <Trigger.EnterActions>
+                <RemoveStoryboard BeginStoryboardName="ShowMessage" />
+                <RemoveStoryboard BeginStoryboardName="HideMessage" />
+              </Trigger.EnterActions>
+            </Trigger>
+            <Trigger Property="IsActive" Value="False">
+              <Setter TargetName="Root" Property="IsHitTestVisible" Value="False" />
+            </Trigger>
+            <Trigger Property="wpf:ElevationAssist.Elevation" Value="Dp0">
+              <Setter TargetName="ContentBorder" Property="Effect" Value="{x:Null}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding Path=(SystemParameters.ClientAreaAnimation), Mode=OneWay}" Value="False">
+        <Setter Property="wpf:TransitionAssist.DisableTransitions" Value="True" />
+      </DataTrigger>
+      <Trigger Property="HorizontalAlignment" Value="Stretch">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style TargetType="wpf:Snackbar" BasedOn="{StaticResource MaterialDesignSnackbar}" />
+</ResourceDictionary>

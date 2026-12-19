@@ -1,0 +1,67 @@
+<UserControl x:Class="MaterialDesign3Demo.Tabs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML">
+  <StackPanel>
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Tabs" />
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Primary tabs" />
+    <smtx:XamlDisplay UniqueKey="tabs_md3_primary">
+      <TabControl Style="{StaticResource MaterialDesignPrimaryTabControl}">
+        <TabItem Header="Flights" materialDesign:TabAssist.HeaderIcon="Airplane">
+          <TextBlock Margin="16" Text="Search for a flight or review your upcoming trips." TextWrapping="Wrap" />
+        </TabItem>
+        <TabItem Header="Hotels" materialDesign:TabAssist.HeaderIcon="Hotel">
+          <TextBlock Margin="16" Text="Compare places to stay near your destination." TextWrapping="Wrap" />
+        </TabItem>
+        <TabItem Header="Cars" materialDesign:TabAssist.HeaderIcon="Car">
+          <TextBlock Margin="16" Text="Find a rental car for your trip." TextWrapping="Wrap" />
+        </TabItem>
+      </TabControl>
+    </smtx:XamlDisplay>
+
+    <TextBlock Margin="0,20,0,8" Style="{StaticResource PageSectionTitleTextBlock}" Text="Secondary tabs" />
+    <smtx:XamlDisplay UniqueKey="tabs_md3_secondary">
+      <TabControl Style="{StaticResource MaterialDesignSecondaryTabControl}">
+        <TabItem Header="Overview">
+          <TextBlock Margin="16" Text="Your booking includes a round trip and three nights at the hotel." TextWrapping="Wrap" />
+        </TabItem>
+        <TabItem Header="Itinerary">
+          <TextBlock Margin="16" Text="Depart Friday morning and return Monday evening." TextWrapping="Wrap" />
+        </TabItem>
+        <TabItem Header="Documents">
+          <TextBlock Margin="16" Text="Your boarding passes and hotel confirmation will appear here." TextWrapping="Wrap" />
+        </TabItem>
+        <TabItem Header="Receipts" IsEnabled="False" />
+      </TabControl>
+    </smtx:XamlDisplay>
+
+    <TextBlock Margin="0,20,0,8" Style="{StaticResource PageSectionTitleTextBlock}" Text="Scrollable primary tabs" />
+    <smtx:XamlDisplay UniqueKey="tabs_md3_scrolling">
+      <TabControl MaxWidth="400" HorizontalAlignment="Left" HorizontalContentAlignment="Left"
+                  materialDesign:TabAssist.UseNavigationPanel="True">
+        <TabItem Header="All trips">
+          <TextBlock Margin="16" Text="All trips" />
+        </TabItem>
+        <TabItem Header="Upcoming">
+          <TextBlock Margin="16" Text="Upcoming" />
+        </TabItem>
+        <TabItem Header="Favorites">
+          <TextBlock Margin="16" Text="Favorites" />
+        </TabItem>
+        <TabItem Header="Recently viewed">
+          <TextBlock Margin="16" Text="Recently viewed" />
+        </TabItem>
+        <TabItem Header="Shared with me">
+          <TextBlock Margin="16" Text="Shared with me" />
+        </TabItem>
+        <TabItem Header="Past trips">
+          <TextBlock Margin="16" Text="Past trips" />
+        </TabItem>
+        <TabItem Header="Archived">
+          <TextBlock Margin="16" Text="Archived" />
+        </TabItem>
+      </TabControl>
+    </smtx:XamlDisplay>
+  </StackPanel>
+</UserControl>

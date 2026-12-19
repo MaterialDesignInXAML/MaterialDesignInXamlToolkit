@@ -14,6 +14,7 @@
     <DocumentationFile>bin\$(Configuration)\MaterialDesignThemes.Wpf.xml</DocumentationFile>
     
     <!-- Package Properties -->
+    <PackageVersion Condition="'$(MDIXPackageVersion)' != ''">$(MDIXPackageVersion)</PackageVersion>
     <PackageId>MaterialDesignThemes</PackageId>
     <Title>Material Design Themes XAML Resources</Title>
     <PackageDescription>ResourceDictionary instances containing Material Design templates and styles for WPF controls in .NET.</PackageDescription>
@@ -39,6 +40,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MaterialDesignColors.Wpf\MaterialDesignColors.Wpf.csproj" />
+    <ProjectReference Include="..\MaterialDesign3.MaterialColorUtilities\MaterialColorUtilities.csproj" />
   </ItemGroup>
 
   <!-- This passes the environment variable values into assembly attributes that can be read in code -->

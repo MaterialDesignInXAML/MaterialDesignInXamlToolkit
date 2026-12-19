@@ -7,7 +7,7 @@ public partial class ToolTips : UserControl
 {
     public ToolTips()
     {
-        DataContext = new MaterialDesignDemo.Shared.Domain.ToolTipsViewModel();
+        DataContext = new MaterialDesignDemo.Shared.Domain.ToolTipsViewModel(MaterialDesignThemes.Wpf.Elevation.Dp3, 12, -4);
         InitializeComponent();
     }
 }

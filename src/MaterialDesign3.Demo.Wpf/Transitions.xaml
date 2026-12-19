@@ -3,9 +3,36 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:transitionsDemo="clr-namespace:MaterialDesign3Demo.TransitionsDemo"
              d:DesignHeight="300"
              d:DesignWidth="300"
              mc:Ignorable="d">
-  <transitionsDemo:TransitionsDemoHome />
+  <StackPanel>
+    <materialDesign:TransitioningContent>
+      <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}" Text="Fade through" />
+    </materialDesign:TransitioningContent>
+    <materialDesign:Transitioner x:Name="Pages" Height="88" Margin="0,16" SelectedIndex="0">
+      <materialDesign:Transitioner.Style>
+        <Style TargetType="materialDesign:Transitioner">
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding IsChecked, ElementName=ReduceMotion}" Value="True">
+              <Setter Property="materialDesign:TransitionAssist.DisableTransitions" Value="True" />
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </materialDesign:Transitioner.Style>
+      <materialDesign:TransitionerSlide>
+        <materialDesign:ColorZone Mode="PrimaryLight" CornerRadius="16" Padding="24">Inbox</materialDesign:ColorZone>
+      </materialDesign:TransitionerSlide>
+      <materialDesign:TransitionerSlide>
+        <materialDesign:ColorZone Mode="SecondaryLight" CornerRadius="16" Padding="24">Archive</materialDesign:ColorZone>
+      </materialDesign:TransitionerSlide>
+    </materialDesign:Transitioner>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+      <Button Click="SwitchPage" Content="Switch view" />
+      <CheckBox x:Name="ReduceMotion" Margin="16,0,0,0" Content="Disable transition" />
+    </StackPanel>
+    <transitionsDemo:TransitionsDemoHome />
+  </StackPanel>
 </UserControl>

@@ -1,0 +1,63 @@
+<UserControl x:Class="MaterialDesign3Demo.SuggestionsAndScrolling"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML">
+  <UserControl.Resources>
+    <DataTemplate x:Key="Route">
+      <Grid Margin="16,8" TextElement.FontSize="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="58" />
+          <ColumnDefinition Width="112" />
+          <ColumnDefinition Width="32" />
+          <ColumnDefinition Width="112" />
+          <ColumnDefinition Width="98" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Departure}" FontWeight="Medium" />
+        <TextBlock Grid.Column="1" Text="{Binding From}" />
+        <materialDesign:PackIcon Grid.Column="2" Kind="ArrowRight" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="3" Text="{Binding To}" />
+        <TextBlock Grid.Column="4" Text="{Binding Platform}" Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+  <StackPanel>
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Suggestions and scrolling" />
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="AutoSuggestBox" />
+    <TextBlock TextWrapping="Wrap" Text="Type a city name. Use the arrow keys to browse suggestions and Enter to select a city." />
+    <WrapPanel Margin="0,16,0,8">
+      <smtx:XamlDisplay UniqueKey="suggestions_filled">
+        <materialDesign:AutoSuggestBox x:Name="Origin" Width="272" materialDesign:HintAssist.Hint="From"
+                                       ShowSuggestionsOnFocus="True" DropDownMaxHeight="248"
+                                       TextChanged="FilterCities" Style="{StaticResource MaterialDesignFilledAutoSuggestBox}" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay UniqueKey="suggestions_outlined">
+        <materialDesign:AutoSuggestBox x:Name="Destination" Width="272" materialDesign:HintAssist.Hint="To"
+                                       ShowSuggestionsOnFocus="True" DropDownMaxHeight="248"
+                                       TextChanged="FilterCities" Style="{StaticResource MaterialDesignOutlinedAutoSuggestBox}" />
+      </smtx:XamlDisplay>
+    </WrapPanel>
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="ScrollViewer" />
+    <TextBlock TextWrapping="Wrap" Text="Scroll right to see the platform numbers. The second example uses minimal scrollbars." />
+    <WrapPanel Margin="0,12,0,0">
+      <smtx:XamlDisplay UniqueKey="scrolling_default">
+        <ScrollViewer x:Name="Routes" Width="336" Height="200"
+                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                      Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}"
+                      Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}">
+          <ItemsControl x:Name="RouteList" ItemTemplate="{StaticResource Route}" />
+        </ScrollViewer>
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay UniqueKey="scrolling_minimal">
+        <ScrollViewer Width="336" Height="200" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                      Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}"
+                      Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}">
+          <ScrollViewer.Resources>
+            <Style TargetType="ScrollBar" BasedOn="{StaticResource MaterialDesignScrollBarMinimal}" />
+          </ScrollViewer.Resources>
+          <ItemsControl ItemTemplate="{StaticResource Route}" ItemsSource="{Binding ItemsSource, ElementName=RouteList}" />
+        </ScrollViewer>
+      </smtx:XamlDisplay>
+    </WrapPanel>
+  </StackPanel>
+</UserControl>
