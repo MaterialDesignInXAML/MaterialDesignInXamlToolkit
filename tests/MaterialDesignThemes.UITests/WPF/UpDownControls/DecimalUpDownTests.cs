@@ -201,4 +201,107 @@ public class DecimalUpDownTests: TestBase
         await Assert.That(await textBox.GetText()).IsEqualTo(expectedValue.ToString());
         await Assert.That(await decimalUpDown.GetValue()).IsEqualTo(expectedValue);
     }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_WhenNotSet_TextIsUnformatted()
+    {
+        var decimalUpDown = await LoadXaml<DecimalUpDown>("""
+        <materialDesign:DecimalUpDown Value="1.5" />
+        """);
+        var textBox = await decimalUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await Assert.That(await textBox.GetText()).IsEqualTo(1.5m.ToString(CultureInfo.CurrentCulture));
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_PadsTextWithTrailingZeros()
+    {
+        var decimalUpDown = await LoadXaml<DecimalUpDown>("""
+        <materialDesign:DecimalUpDown DecimalPlaces="3" Value="1.5" />
+        """);
+        var textBox = await decimalUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await Assert.That(await textBox.GetText()).IsEqualTo(1.5m.ToString("F3", CultureInfo.CurrentCulture));
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_WhenValueChangedWithButton_FormatsText()
+    {
+        var decimalUpDown = await LoadXaml<DecimalUpDown>("""
+        <materialDesign:DecimalUpDown DecimalPlaces="2" Value="1" ValueStep="0.5" />
+        """);
+        var plusButton = await decimalUpDown.GetElement<RepeatButton>("PART_IncreaseButton");
+        var textBox = await decimalUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await plusButton.LeftClick();
+
+        await Wait.For(async () =>
+        {
+            await Assert.That(await decimalUpDown.GetValue()).IsEqualTo(1.5m);
+            await Assert.That(await textBox.GetText()).IsEqualTo(1.5m.ToString("F2", CultureInfo.CurrentCulture));
+        });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_WhenChanged_ReformatsText()
+    {
+        var decimalUpDown = await LoadXaml<DecimalUpDown>("""
+        <materialDesign:DecimalUpDown Value="2.5" />
+        """);
+        var textBox = await decimalUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await decimalUpDown.SetProperty(DecimalUpDown.DecimalPlacesProperty, (int?)2);
+        await Wait.For(async () =>
+        {
+            await Assert.That(await textBox.GetText()).IsEqualTo(2.5m.ToString("F2", CultureInfo.CurrentCulture));
+        });
+
+        await decimalUpDown.SetProperty(DecimalUpDown.DecimalPlacesProperty, (int?)null);
+        await Wait.For(async () =>
+        {
+            await Assert.That(await textBox.GetText()).IsEqualTo(2.5m.ToString(CultureInfo.CurrentCulture));
+        });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_DoesNotRoundValue()
+    {
+        var decimalUpDown = await LoadXaml<DecimalUpDown>("""
+        <materialDesign:DecimalUpDown DecimalPlaces="2" Value="1.2345" />
+        """);
+        var textBox = await decimalUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await Assert.That(await textBox.GetText()).IsEqualTo(1.2345m.ToString("F2", CultureInfo.CurrentCulture));
+        await Assert.That(await decimalUpDown.GetValue()).IsEqualTo(1.2345m);
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_TypedText_IsParsedIntoValueAndFormattedOnLostFocus()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <materialDesign:DecimalUpDown DecimalPlaces="3" Value="1" />
+          <Button Content="AlternateFocusElement" />
+        </StackPanel>
+        """);
+        var decimalUpDown = await stackPanel.GetElement<DecimalUpDown>();
+        var textBox = await decimalUpDown.GetElement<TextBox>("PART_TextBox");
+        var button = await stackPanel.GetElement<Button>();
+
+        await textBox.MoveKeyboardFocus();
+        await textBox.SendKeyboardInput($"{ModifierKeys.Control}{Key.A}{ModifierKeys.None}{4.25m.ToString(CultureInfo.CurrentCulture)}");
+        await button.MoveKeyboardFocus();
+
+        await Wait.For(async () =>
+        {
+            await Assert.That(await decimalUpDown.GetValue()).IsEqualTo(4.25m);
+            await Assert.That(await textBox.GetText()).IsEqualTo(4.25m.ToString("F3", CultureInfo.CurrentCulture));
+        });
+    }
 }
