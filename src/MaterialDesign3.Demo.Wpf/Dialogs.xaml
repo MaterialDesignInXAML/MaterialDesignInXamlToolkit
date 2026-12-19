@@ -92,288 +92,238 @@
                  TextWrapping="Wrap" />
     </StackPanel>
 
-    <Grid Grid.Row="1"
-          Margin="16,24,0,0"
-          VerticalAlignment="Top">
-      <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="*" />
-      </Grid.RowDefinitions>
-
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="320" />
-        <ColumnDefinition Width="320" />
-        <ColumnDefinition Width="320" />
-        <ColumnDefinition Width="320" />
-        <ColumnDefinition Width="320" />
-        <ColumnDefinition Width="600" />
-      </Grid.ColumnDefinitions>
-
-      <!--#region SAMPLE 1-->
-
-      <TextBlock Margin="0,0,24,0"
-                 HorizontalAlignment="Left"
-                 VerticalAlignment="Top"
-                 Text="SAMPLE 1: Localized dialog encapsulating specific content, launched from a routed command, response handled in code-behind."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="8,8,0,0"
-                        UniqueKey="dialogs_sample1">
-        <materialDesign:DialogHost DialogClosing="Sample1_DialogHost_OnDialogClosing" DialogTheme="Inherit">
-          <materialDesign:DialogHost.DialogContent>
-            <StackPanel>
-              <TextBlock Text="Add a fruit" Style="{StaticResource MaterialDesignDialogHeadline}" />
-              <TextBox x:Name="FruitTextBox" materialDesign:HintAssist.Hint="Fruit" Style="{StaticResource DialogTextBox}" />
-              <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
-                <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Cancel"
-                        IsCancel="True" Style="{StaticResource MaterialDesignTextButton}">
-                  <Button.CommandParameter>
-                    <system:Boolean>False</system:Boolean>
-                  </Button.CommandParameter>
-                </Button>
-                <Button Margin="8,0,0,0" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Add"
-                        IsDefault="True" Style="{StaticResource MaterialDesignTextButton}">
-                  <Button.CommandParameter>
-                    <system:Boolean>True</system:Boolean>
-                  </Button.CommandParameter>
-                </Button>
-              </StackPanel>
-            </StackPanel>
-          </materialDesign:DialogHost.DialogContent>
-
-          <Border MinHeight="256"
-                  BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
-                  BorderThickness="1"
-                  ClipToBounds="True">
-            <Grid>
-              <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-              </Grid.RowDefinitions>
-
-              <ListBox x:Name="FruitListBox">
-                <ListBoxItem Content="Apple" />
-                <ListBoxItem Content="Banana" />
-                <ListBoxItem Content="Pear" />
-              </ListBox>
-
-              <materialDesign:ColorZone Grid.Row="1"
-                                        Effect="{DynamicResource MaterialDesignShadowDepth5}"
-                                        Mode="PrimaryMid">
-                <TextBlock Margin="16" Text="Fruit Bowl" />
-              </materialDesign:ColorZone>
-
-              <Button Grid.Row="0"
-                      Margin="0,0,28,-20"
-                      HorizontalAlignment="Right"
-                      VerticalAlignment="Bottom"
-                      Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
-                      AutomationProperties.Name="Add a fruit"
-                      Content="{materialDesign:PackIcon Kind=Plus,
-                                                        Size=22}"
-                      Style="{StaticResource MaterialDesignFloatingActionMiniSecondaryButton}" />
-            </Grid>
-          </Border>
-        </materialDesign:DialogHost>
-      </smtx:XamlDisplay>
-      <!--#endregion-->
-
-      <!--#region SAMPLE 2-->
-      <TextBlock Grid.Row="0"
-                 Grid.Column="1"
-                 Margin="8,0,24,0"
-                 Text="SAMPLE 2: Top level dialog,  using OpenDialog, passing content via the Parameter. You can pass a view model, provided a corresponding DataTemplate can be found in the scope of the root DialogHost."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="1"
-                        UniqueKey="dialogs_sample2">
-        <StackPanel VerticalAlignment="Center">
-          <!--
-            the request to open the dialog will bubble up to the top-most DialogHost,
-            but we can used the attached property based event to handle the response
-          -->
-          <Button MinWidth="128" HorizontalAlignment="Center"
-                  materialDesign:DialogHost.DialogClosingAttached="Sample2_DialogHost_OnDialogClosing"
-                  Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
-                  Content="PASS VIEW">
-            <Button.CommandParameter>
-              <StackPanel>
-                <ProgressBar Margin="16"
-                             HorizontalAlignment="Center"
-                             IsIndeterminate="True"
-                             Style="{StaticResource MaterialDesignCircularProgressBar}"
-                             Value="0" />
-                <Button HorizontalAlignment="Center"
-                        Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
-                        CommandParameter="Sample2Cancel"
-                        Content="Cancel"
-                        IsCancel="True"
-                        Style="{StaticResource MaterialDesignTextButton}" />
-              </StackPanel>
-            </Button.CommandParameter>
-          </Button>
-
-          <Button MinWidth="128" HorizontalAlignment="Center"
-                  Margin="0,32,0,0"
-                  Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
-                  Content="PASS MODEL">
-            <Button.CommandParameter>
+    <StackPanel Grid.Row="1" Margin="16,24,0,0">
+      <WrapPanel>
+        <StackPanel Width="320" Margin="0,0,16,24">
+          <!--#region SAMPLE 1-->
+          <TextBlock Margin="0,0,0,12"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Text="SAMPLE 1: Localized dialog encapsulating specific content, launched from a routed command, response handled in code-behind."
+                     TextWrapping="Wrap" />
+          <smtx:XamlDisplay UniqueKey="dialogs_sample1">
+            <materialDesign:DialogHost DialogClosing="Sample1_DialogHost_OnDialogClosing" DialogTheme="Inherit">
+              <materialDesign:DialogHost.DialogContent>
+                <StackPanel>
+                  <TextBlock Text="Add a fruit" Style="{StaticResource MaterialDesignDialogHeadline}" />
+                  <TextBox x:Name="FruitTextBox" materialDesign:HintAssist.Hint="Fruit" Style="{StaticResource DialogTextBox}" />
+                  <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
+                    <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Cancel"
+                            IsCancel="True" Style="{StaticResource MaterialDesignTextButton}">
+                      <Button.CommandParameter>
+                        <system:Boolean>False</system:Boolean>
+                      </Button.CommandParameter>
+                    </Button>
+                    <Button Margin="8,0,0,0" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Add"
+                            IsDefault="True" Style="{StaticResource MaterialDesignTextButton}">
+                      <Button.CommandParameter>
+                        <system:Boolean>True</system:Boolean>
+                      </Button.CommandParameter>
+                    </Button>
+                  </StackPanel>
+                </StackPanel>
+              </materialDesign:DialogHost.DialogContent>
+              <Border MinHeight="256"
+                      BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
+                      BorderThickness="1"
+                      ClipToBounds="True">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <ListBox x:Name="FruitListBox">
+                    <ListBoxItem Content="Apple" />
+                    <ListBoxItem Content="Banana" />
+                    <ListBoxItem Content="Pear" />
+                  </ListBox>
+                  <materialDesign:ColorZone Grid.Row="1"
+                                            Effect="{DynamicResource MaterialDesignShadowDepth5}"
+                                            Mode="PrimaryMid">
+                    <TextBlock Margin="16" Text="Fruit Bowl" />
+                  </materialDesign:ColorZone>
+                  <Button Grid.Row="0"
+                          Margin="0,0,28,-20"
+                          HorizontalAlignment="Right"
+                          VerticalAlignment="Bottom"
+                          Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                          AutomationProperties.Name="Add a fruit"
+                          Content="{materialDesign:PackIcon Kind=Plus,
+                                                            Size=22}"
+                          Style="{StaticResource MaterialDesignFloatingActionMiniSecondaryButton}" />
+                </Grid>
+              </Border>
+            </materialDesign:DialogHost>
+          </smtx:XamlDisplay>
+          <!--#endregion-->
+        </StackPanel>
+        <StackPanel Width="320" Margin="0,0,16,24">
+          <!--#region SAMPLE 2-->
+          <TextBlock Margin="0,0,0,12"
+                     Text="SAMPLE 2: Top level dialog, using OpenDialog, passing content via the Parameter. You can pass a view model, provided a corresponding DataTemplate can be found in the scope of the root DialogHost."
+                     TextWrapping="Wrap" />
+          <smtx:XamlDisplay UniqueKey="dialogs_sample2">
+            <StackPanel VerticalAlignment="Center">
               <!--
-                the simplest view model of all, a DateTime.
-                the view can be found in the resources of MainWindow.xaml
+                the request to open the dialog will bubble up to the top-most DialogHost,
+                but we can used the attached property based event to handle the response
               -->
-              <system:DateTime>1966-JUL-30</system:DateTime>
-            </Button.CommandParameter>
-          </Button>
-        </StackPanel>
-      </smtx:XamlDisplay>
-      <!--#endregion-->
-
-      <!--#region SAMPLE 3-->
-      <TextBlock Grid.Row="0"
-                 Grid.Column="2"
-                 Margin="8,0,24,0"
-                 VerticalAlignment="Top"
-                 Text="SAMPLE 3: Open and listen to the dialog entirely from code in a view model."
-                 TextWrapping="Wrap" />
-
-      <!-- Executes a command on DialogsViewModel.cs, which will launch the dialog from code -->
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="2"
-                        UniqueKey="dialogs_sample3">
-
-        <StackPanel VerticalAlignment="Center">
-          <Button MinWidth="128" HorizontalAlignment="Center"
-                  Command="{Binding RunDialogCommand}"
-                  Content="RUN CODE" />
-
-          <Button MinWidth="128" HorizontalAlignment="Center"
-                  Margin="0,32,0,0"
-                  Command="{Binding RunExtendedDialogCommand}"
-                  Content="EXTENDED" />
-        </StackPanel>
-      </smtx:XamlDisplay>
-      <!--#endregion-->
-
-      <!--#region SAMPLE 4-->
-      <TextBlock Grid.Row="0"
-                 Grid.Column="3"
-                 Margin="8,0,24,0"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Top"
-                 Text="SAMPLE 4: Dialog managed from view model using IsOpen and custom commands (ignoring the provided routed commands). This also uses a custom brush to dim the background."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="3"
-                        Margin="8,8,0,0"
-                        UniqueKey="dialogs_sample4">
-        <materialDesign:DialogHost VerticalAlignment="Center"
-                                   CloseOnClickAway="True"
-                                   DialogContent="{Binding Sample4Content}"
-                                   DialogTheme="Inherit"
-                                   IsOpen="{Binding IsSample4DialogOpen}"
-                                   OverlayBackground="{DynamicResource MaterialDesign3.Brush.Scrim}">
-
-          <Border MinWidth="256"
-                  MinHeight="256"
-                  BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
-                  BorderThickness="1"
-                  ClipToBounds="True">
-            <Button HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Command="{Binding OpenSample4DialogCommand}"
-                    Content="RUN" />
-          </Border>
-        </materialDesign:DialogHost>
-      </smtx:XamlDisplay>
-      <!--#endregion-->
-
-      <!--#region SAMPLE 5-->
-      <TextBlock Grid.Row="0"
-                 Grid.Column="4"
-                 Margin="8,0,24,0"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Top"
-                 Text="SAMPLE 5: Localized dialog encapsulating specific content, launched from a routed command. This dialog is contained inside of the visual tree rather than the normal dialog which uses a popup."
-                 TextWrapping="Wrap" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="4"
-                        Margin="8,8,0,0"
-                        UniqueKey="dialogs_sample5">
-        <materialDesign:DialogHost DialogClosing="Sample5_DialogHost_OnDialogClosing"
-                                   DialogMargin="8"
-                                   Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
-          <materialDesign:DialogHost.DialogContent>
-            <StackPanel>
-              <TextBlock Text="Add an animal" Style="{StaticResource MaterialDesignDialogHeadline}" />
-              <TextBox x:Name="AnimalTextBox" materialDesign:HintAssist.Hint="Animal" Style="{StaticResource DialogTextBox}" />
-              <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
-                <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Cancel"
-                        IsCancel="True" Style="{StaticResource MaterialDesignTextButton}">
-                  <Button.CommandParameter>
-                    <system:Boolean>False</system:Boolean>
-                  </Button.CommandParameter>
-                </Button>
-                <Button Margin="8,0,0,0" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Add"
-                        IsDefault="True" Style="{StaticResource MaterialDesignTextButton}">
-                  <Button.CommandParameter>
-                    <system:Boolean>True</system:Boolean>
-                  </Button.CommandParameter>
-                </Button>
-              </StackPanel>
-            </StackPanel>
-          </materialDesign:DialogHost.DialogContent>
-
-          <Border HorizontalAlignment="Stretch"
-                  BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
-                  BorderThickness="1"
-                  ClipToBounds="True">
-            <Grid>
-              <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-              </Grid.RowDefinitions>
-
-              <ListBox x:Name="AnimalListBox">
-                <ListBoxItem Content="Dog" />
-                <ListBoxItem Content="Cat" />
-                <ListBoxItem Content="Platypus" />
-              </ListBox>
-
-              <materialDesign:ColorZone Grid.Row="1"
-                                        Effect="{DynamicResource MaterialDesignShadowDepth5}"
-                                        Mode="PrimaryMid">
-                <TextBlock Margin="16" Text="Petting Zoo" />
-              </materialDesign:ColorZone>
-
-              <Button Grid.Row="0"
-                      Margin="0,0,28,-20"
-                      HorizontalAlignment="Right"
-                      VerticalAlignment="Bottom"
+              <Button MinWidth="128" HorizontalAlignment="Center"
+                      materialDesign:DialogHost.DialogClosingAttached="Sample2_DialogHost_OnDialogClosing"
                       Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
-                      AutomationProperties.Name="Add an animal"
-                      Content="{materialDesign:PackIcon Kind=Plus,
-                                                        Size=22}"
-                      Style="{StaticResource MaterialDesignFloatingActionMiniSecondaryButton}" />
-            </Grid>
-          </Border>
-        </materialDesign:DialogHost>
-      </smtx:XamlDisplay>
-      <!--#endregion-->
+                      Content="Pass view">
+                <Button.CommandParameter>
+                  <StackPanel>
+                    <ProgressBar Margin="16"
+                                 HorizontalAlignment="Center"
+                                 IsIndeterminate="True"
+                                 Style="{StaticResource MaterialDesignCircularProgressBar}"
+                                 Value="0" />
+                    <Button HorizontalAlignment="Center"
+                            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+                            CommandParameter="Sample2Cancel"
+                            Content="Cancel"
+                            IsCancel="True"
+                            Style="{StaticResource MaterialDesignTextButton}" />
+                  </StackPanel>
+                </Button.CommandParameter>
+              </Button>
+              <Button MinWidth="128" HorizontalAlignment="Center"
+                      Margin="0,32,0,0"
+                      Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                      Content="Pass model">
+                <Button.CommandParameter>
+                  <!--
+                    the simplest view model of all, a DateTime.
+                    the view can be found in the resources of MainWindow.xaml
+                  -->
+                  <system:DateTime>1966-JUL-30</system:DateTime>
+                </Button.CommandParameter>
+              </Button>
+            </StackPanel>
+          </smtx:XamlDisplay>
+          <!--#endregion-->
+        </StackPanel>
+        <StackPanel Width="320" Margin="0,0,16,24">
+          <!--#region SAMPLE 3-->
+          <TextBlock Margin="0,0,0,12"
+                     VerticalAlignment="Top"
+                     Text="SAMPLE 3: Open and listen to the dialog entirely from code in a view model."
+                     TextWrapping="Wrap" />
+          <!-- Executes a command on DialogsViewModel.cs, which will launch the dialog from code -->
+          <smtx:XamlDisplay UniqueKey="dialogs_sample3">
+            <StackPanel VerticalAlignment="Center">
+              <Button MinWidth="128" HorizontalAlignment="Center"
+                      Command="{Binding RunDialogCommand}"
+                      Content="RUN CODE" />
+              <Button MinWidth="128" HorizontalAlignment="Center"
+                      Margin="0,32,0,0"
+                      Command="{Binding RunExtendedDialogCommand}"
+                      Content="EXTENDED" />
+            </StackPanel>
+          </smtx:XamlDisplay>
+          <!--#endregion-->
+        </StackPanel>
+        <StackPanel Width="320" Margin="0,0,16,24">
+          <!--#region SAMPLE 4-->
+          <TextBlock Margin="0,0,0,12"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Top"
+                     Text="SAMPLE 4: Dialog managed from view model using IsOpen and custom commands (ignoring the provided routed commands). This also uses a custom brush to dim the background."
+                     TextWrapping="Wrap" />
+          <smtx:XamlDisplay UniqueKey="dialogs_sample4">
+            <materialDesign:DialogHost VerticalAlignment="Center"
+                                       CloseOnClickAway="True"
+                                       DialogContent="{Binding Sample4Content}"
+                                       DialogTheme="Inherit"
+                                       IsOpen="{Binding IsSample4DialogOpen}"
+                                       OverlayBackground="{DynamicResource MaterialDesign3.Brush.Scrim}">
+              <Border MinWidth="256"
+                      MinHeight="256"
+                      BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
+                      BorderThickness="1"
+                      ClipToBounds="True">
+                <Button HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding OpenSample4DialogCommand}"
+                        Content="RUN" />
+              </Border>
+            </materialDesign:DialogHost>
+          </smtx:XamlDisplay>
+          <!--#endregion-->
+        </StackPanel>
+        <StackPanel Width="320" Margin="0,0,16,24">
+          <!--#region SAMPLE 5-->
+          <TextBlock Margin="0,0,0,12"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Top"
+                     Text="SAMPLE 5: Localized dialog encapsulating specific content, launched from a routed command. This dialog is contained inside of the visual tree rather than the normal dialog which uses a popup."
+                     TextWrapping="Wrap" />
+          <smtx:XamlDisplay UniqueKey="dialogs_sample5">
+            <materialDesign:DialogHost DialogClosing="Sample5_DialogHost_OnDialogClosing"
+                                       DialogMargin="8"
+                                       Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
+              <materialDesign:DialogHost.DialogContent>
+                <StackPanel>
+                  <TextBlock Text="Add an animal" Style="{StaticResource MaterialDesignDialogHeadline}" />
+                  <TextBox x:Name="AnimalTextBox" materialDesign:HintAssist.Hint="Animal" Style="{StaticResource DialogTextBox}" />
+                  <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
+                    <Button Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Cancel"
+                            IsCancel="True" Style="{StaticResource MaterialDesignTextButton}">
+                      <Button.CommandParameter>
+                        <system:Boolean>False</system:Boolean>
+                      </Button.CommandParameter>
+                    </Button>
+                    <Button Margin="8,0,0,0" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Content="Add"
+                            IsDefault="True" Style="{StaticResource MaterialDesignTextButton}">
+                      <Button.CommandParameter>
+                        <system:Boolean>True</system:Boolean>
+                      </Button.CommandParameter>
+                    </Button>
+                  </StackPanel>
+                </StackPanel>
+              </materialDesign:DialogHost.DialogContent>
+              <Border MinHeight="256" HorizontalAlignment="Stretch"
+                      BorderBrush="{DynamicResource MaterialDesign3.Brush.Primary}"
+                      BorderThickness="1"
+                      ClipToBounds="True">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <ListBox x:Name="AnimalListBox">
+                    <ListBoxItem Content="Dog" />
+                    <ListBoxItem Content="Cat" />
+                    <ListBoxItem Content="Platypus" />
+                  </ListBox>
+                  <materialDesign:ColorZone Grid.Row="1"
+                                            Effect="{DynamicResource MaterialDesignShadowDepth5}"
+                                            Mode="PrimaryMid">
+                    <TextBlock Margin="16" Text="Petting Zoo" />
+                  </materialDesign:ColorZone>
+                  <Button Grid.Row="0"
+                          Margin="0,0,28,-20"
+                          HorizontalAlignment="Right"
+                          VerticalAlignment="Bottom"
+                          Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                          AutomationProperties.Name="Add an animal"
+                          Content="{materialDesign:PackIcon Kind=Plus,
+                                                            Size=22}"
+                          Style="{StaticResource MaterialDesignFloatingActionMiniSecondaryButton}" />
+                </Grid>
+              </Border>
+            </materialDesign:DialogHost>
+          </smtx:XamlDisplay>
+          <!--#endregion-->
+        </StackPanel>
+      </WrapPanel>
 
-      <!--#region SAMPLE 6 - WaitForOpened / WaitForClosed demo-->
-      <StackPanel Grid.Row="0" Grid.Column="5">
-        <TextBlock Text="SAMPLE 6: WaitForOpened / WaitForClosed" />
-        <TextBlock Text="The DialogHost.WaitForOpened() and DialogHost.WaitForClosed() methods can be used to wait until the dialog is fully opened or closed respectively." TextWrapping="Wrap" />
-      </StackPanel>
-      <shared:DialogHostWaitForExample Grid.Row="1" Grid.Column="5" />
-      <!--#endregion-->
-    </Grid>
+      <TextBlock Text="SAMPLE 6: WaitForOpened / WaitForClosed" TextWrapping="Wrap" />
+      <TextBlock Text="Wait for the dialog to finish opening or closing before continuing." TextWrapping="Wrap" />
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <shared:DialogHostWaitForExample MinWidth="600" />
+      </ScrollViewer>
+    </StackPanel>
   </Grid>
 </UserControl>

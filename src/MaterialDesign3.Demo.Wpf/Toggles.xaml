@@ -90,7 +90,7 @@
         </StackPanel>
         <StackPanel Margin="8,4,16,8">
           <TextBlock Text="Color variants" />
-          <StackPanel Orientation="Horizontal">
+          <WrapPanel>
             <smtx:XamlDisplay Margin="0,0,8,0" UniqueKey="buttons_48">
               <ToggleButton AutomationProperties.Name="Light" ToolTip="Light"
                             IsChecked="True"
@@ -116,7 +116,7 @@
                             materialDesign:RippleAssist.Feedback="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
                             Style="{StaticResource MaterialDesignSwitchToggleButton}" />
             </smtx:XamlDisplay>
-          </StackPanel>
+          </WrapPanel>
         </StackPanel>
       </WrapPanel>
 
@@ -124,7 +124,7 @@
     </StackPanel>
 
     <WrapPanel Grid.Row="1"
-                Grid.Column="0"
+                Grid.ColumnSpan="2"
                 Margin="0,24,0,0"
                 Orientation="Horizontal">
       <smtx:XamlDisplay Margin="5,5,8,8" UniqueKey="buttons_33">
@@ -177,6 +177,42 @@
                       Content="{materialDesign:PackIcon Kind=EmoticonSad}"
                       Style="{StaticResource MaterialDesignActionToggleButton}"
                       ToolTip="MaterialDesignActionLightToggleButton" />
+      </smtx:XamlDisplay>
+
+      <smtx:XamlDisplay HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        UniqueKey="buttons_56">
+        <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
+        <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesignToolToggleListBox}">
+          <ListBox.ToolTip>
+            <StackPanel>
+              <TextBlock Text="MaterialDesignToolToggleListBox" />
+              <TextBlock Text="Exclusive selection" />
+              <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
+            </StackPanel>
+          </ListBox.ToolTip>
+          <ListBoxItem AutomationProperties.Name="Align left" Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
+          <ListBoxItem AutomationProperties.Name="Center" Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
+          <ListBoxItem AutomationProperties.Name="Align right" Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
+          <ListBoxItem AutomationProperties.Name="Justify" Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
+        </ListBox>
+      </smtx:XamlDisplay>
+
+      <smtx:XamlDisplay Margin="8,0,0,0" HorizontalAlignment="Left" UniqueKey="buttons_63">
+        <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
+        <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesignToolVerticalToggleListBox}" materialDesign:ListBoxAssist.CanUserToggleSelectedItem="True">
+          <ListBox.ToolTip>
+            <StackPanel>
+              <TextBlock Text="MaterialDesignToolToggleListBox" />
+              <TextBlock Text="Exclusive selection (allows un-toggling selected item)" />
+              <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
+            </StackPanel>
+          </ListBox.ToolTip>
+          <ListBoxItem AutomationProperties.Name="Align left" Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
+          <ListBoxItem AutomationProperties.Name="Center" Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
+          <ListBoxItem AutomationProperties.Name="Align right" Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
+          <ListBoxItem AutomationProperties.Name="Justify" Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
+        </ListBox>
       </smtx:XamlDisplay>
     </WrapPanel>
 
@@ -373,47 +409,6 @@
                       IsEnabled="False"
                       Style="{StaticResource MaterialDesignFlatPrimaryToggleButton}"
                       ToolTip="MaterialDesignFlatPrimaryToggleButton" />
-      </smtx:XamlDisplay>
-    </WrapPanel>
-
-    <WrapPanel Grid.Row="1"
-                Grid.Column="1"
-                Margin="8,24,0,0"
-                Orientation="Horizontal">
-      <smtx:XamlDisplay HorizontalAlignment="Left"
-                        VerticalAlignment="Top"
-                        UniqueKey="buttons_56">
-        <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
-        <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesignToolToggleListBox}">
-          <ListBox.ToolTip>
-            <StackPanel>
-              <TextBlock Text="MaterialDesignToolToggleListBox" />
-              <TextBlock Text="Exclusive selection" />
-              <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
-            </StackPanel>
-          </ListBox.ToolTip>
-          <ListBoxItem AutomationProperties.Name="Align left" Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
-          <ListBoxItem AutomationProperties.Name="Center" Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
-          <ListBoxItem AutomationProperties.Name="Align right" Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
-          <ListBoxItem AutomationProperties.Name="Justify" Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
-        </ListBox>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Margin="8,0,0,0" HorizontalAlignment="Left" UniqueKey="buttons_63">
-        <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
-        <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesignToolVerticalToggleListBox}" materialDesign:ListBoxAssist.CanUserToggleSelectedItem="True">
-          <ListBox.ToolTip>
-            <StackPanel>
-              <TextBlock Text="MaterialDesignToolToggleListBox" />
-              <TextBlock Text="Exclusive selection (allows un-toggling selected item)" />
-              <TextBlock Text="ListBoxAssist.IsToggle allows more natural toggle behaviour" />
-            </StackPanel>
-          </ListBox.ToolTip>
-          <ListBoxItem AutomationProperties.Name="Align left" Content="{materialDesign:PackIcon Kind=FormatAlignLeft}" />
-          <ListBoxItem AutomationProperties.Name="Center" Content="{materialDesign:PackIcon Kind=FormatAlignCenter}" />
-          <ListBoxItem AutomationProperties.Name="Align right" Content="{materialDesign:PackIcon Kind=FormatAlignRight}" />
-          <ListBoxItem AutomationProperties.Name="Justify" Content="{materialDesign:PackIcon Kind=FormatAlignJustify}" />
-        </ListBox>
       </smtx:XamlDisplay>
     </WrapPanel>
 

@@ -22,7 +22,7 @@
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
   </UserControl.Resources>
-  <Grid>
+  <Grid SizeChanged="Samples_SizeChanged">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="Auto" />
       <ColumnDefinition Width="32" />

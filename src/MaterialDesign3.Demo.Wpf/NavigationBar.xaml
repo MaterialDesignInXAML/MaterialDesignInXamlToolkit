@@ -165,7 +165,7 @@
 
             <Grid Height="160" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}">
               <ListBox Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}"
-                       ItemsSource="{Binding SampleList}"
+                       ItemsSource="{Binding LargeDestinations}"
                        SelectedIndex="0"
                        Style="{StaticResource MaterialDesign3.NavigationBarPrimaryListBox}">
                 <ListBox.ItemContainerStyle>
@@ -178,7 +178,7 @@
                     <Setter Property="materialDesign:NavigationBarAssist.SelectedIcon" Value="{Binding SelectedIcon}" />
                     <Setter Property="materialDesign:NavigationBarAssist.SelectionCornerRadius" Value="32" />
                     <Setter Property="materialDesign:NavigationBarAssist.SelectionHeight" Value="64" />
-                    <Setter Property="materialDesign:NavigationBarAssist.SelectionWidth" Value="128" />
+                    <Setter Property="materialDesign:NavigationBarAssist.SelectionWidth" Value="112" />
                     <Setter Property="materialDesign:NavigationBarAssist.UnselectedIcon" Value="{Binding UnselectedIcon}" />
                   </Style>
                 </ListBox.ItemContainerStyle>

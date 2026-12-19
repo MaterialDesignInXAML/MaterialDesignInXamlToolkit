@@ -129,11 +129,11 @@
       <StackPanel Margin="8,4,20,8">
         <TextBlock Text="Reminder" />
         <smtx:XamlDisplay UniqueKey="md3_radio_reminder">
-          <StackPanel Orientation="Horizontal">
+          <WrapPanel>
             <RadioButton Margin="0,0,16,0" Content="At start" GroupName="Reminder" IsChecked="True" />
             <RadioButton Margin="0,0,16,0" Content="5 min before" GroupName="Reminder" />
             <RadioButton Content="15 min before" GroupName="Reminder" />
-          </StackPanel>
+          </WrapPanel>
         </smtx:XamlDisplay>
       </StackPanel>
       <StackPanel Margin="8,4,20,8">

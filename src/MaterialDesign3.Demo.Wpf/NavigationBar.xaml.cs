@@ -9,10 +9,13 @@ namespace MaterialDesign3Demo;
 public partial class NavigationBar : UserControl
 {
     public List<SampleItem> SampleList { get; set; }
+    // Leave room for the custom 112 DIP indicators at the minimum window width.
+    public IEnumerable<SampleItem> LargeDestinations => SampleList.Take(3);
+
+
     public NavigationBar()
     {
         InitializeComponent();
-        DataContext = this;
 
         SampleList = new()
         {
@@ -47,5 +50,6 @@ public partial class NavigationBar : UserControl
                 UnselectedIcon = PackIconKind.FolderOutline,
             },
         };
+        DataContext = this;
     }
 }

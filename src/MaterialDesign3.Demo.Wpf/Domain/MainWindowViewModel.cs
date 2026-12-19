@@ -357,10 +357,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.StyleLink("TextBlock", true)
             ],
             selectedIcon: PackIconKind.FormatSize,
-            unselectedIcon: PackIconKind.FormatTitle)
-        {
-            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Auto
-        };
+            unselectedIcon: PackIconKind.FormatTitle);
 
         yield return new DemoItem(
             "Cards",
@@ -526,10 +523,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.ApiLink<DialogHost>()
             ],
             selectedIcon: PackIconKind.CommentAlert,
-            unselectedIcon: PackIconKind.CommentAlertOutline)
-        {
-            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Auto
-        };
+            unselectedIcon: PackIconKind.CommentAlertOutline);
 
         yield return new DemoItem(
             "Drawer",
