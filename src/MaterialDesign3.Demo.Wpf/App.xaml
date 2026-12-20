@@ -31,10 +31,7 @@
         <ResourceDictionary Source="pack://application:,,,/ShowMeTheXAML.AvalonEdit;component/Themes/xamldisplayer.xaml" />
       </ResourceDictionary.MergedDictionaries>
 
-      <Style x:Key="DialogTextBox" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
-        <Setter Property="materialDesign:HintAssist.HintPaddingBrush"
-                Value="{Binding Background, RelativeSource={RelativeSource AncestorType=materialDesign:Card}}" />
-      </Style>
+      <Style x:Key="DialogTextBox" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}" />
 
       <Style TargetType="smtx:XamlDisplay" BasedOn="{StaticResource {x:Type smtx:XamlDisplay}}">
         <Style.Resources>

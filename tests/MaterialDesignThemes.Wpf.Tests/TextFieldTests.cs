@@ -40,6 +40,105 @@ public class TextFieldTests
     }
 
     [Test]
+    public async Task OutlinedHintLeavesLabelAndPaddingTransparent()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var field = new TextBox { Text = "0", Style = (Style)styles["MaterialDesignOutlinedTextBox"] };
+        HintAssist.SetHint(field, "Budget");
+        TransitionAssist.SetDisableTransitions(field, true);
+        var surface = new Border { Background = Brushes.Teal, Child = field, Padding = new Thickness(20) };
+        var window = new Window { Content = surface, Width = 300, Height = 140, ShowActivated = false, ShowInTaskbar = false, Opacity = 0 };
+        window.Resources.MergedDictionaries.Add(styles);
+        try
+        {
+            foreach (var mode in new[] { BaseTheme.Light, BaseTheme.Dark })
+            {
+                window.Resources.SetTheme(Theme.Create(mode, Colors.Indigo, Colors.Lime));
+                window.Show();
+                window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                window.UpdateLayout();
+                var hint = (SmartHint)field.Template.FindName("Hint", field);
+                var padding = (Grid)hint.Template.FindName("HintBackgroundGrid", hint);
+                var label = (Border)field.Template.FindName("HintBackgroundBorder", field);
+                await Assert.That(hint.IsHintInFloatingPosition).IsTrue();
+                await Assert.That(padding.Background).IsNull();
+                await Assert.That(((SolidColorBrush)label.Background).Color.A).IsEqualTo((byte)0);
+
+                HintAssist.SetHintPaddingBrush(field, Brushes.Orange);
+                HintAssist.SetBackground(field, Brushes.Purple);
+                window.UpdateLayout();
+                await Assert.That(padding.Background).IsSameReferenceAs(Brushes.Orange);
+                await Assert.That(label.Background).IsSameReferenceAs(Brushes.Purple);
+                field.ClearValue(HintAssist.HintPaddingBrushProperty);
+                field.ClearValue(HintAssist.BackgroundProperty);
+            }
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [Test]
+    public async Task ValidationPopupTracksCardWhileScrolling()
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var field = new TextBox { Style = (Style)styles["MaterialDesignOutlinedTextBox"] };
+        ValidationAssist.SetUsePopup(field, true);
+        var card = new Card { Padding = new Thickness(16), Content = field, Margin = new Thickness(12, 180, 12, 400) };
+        var scroll = new ScrollViewer { Content = card, CanContentScroll = false, Height = 280 };
+        var window = new Window
+        {
+            Content = scroll, Width = 420, Height = 360, Left = 60, Top = 60,
+            ShowActivated = false, ShowInTaskbar = false, Opacity = 0, IsHitTestVisible = false
+        };
+        window.Resources.MergedDictionaries.Add(styles);
+        window.Resources.SetTheme(Theme.Create(BaseTheme.Dark, Colors.Indigo, Colors.Lime));
+
+        void Layout()
+        {
+            window.UpdateLayout();
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        }
+
+        try
+        {
+            window.Show();
+            var binding = field.SetBinding(TextBox.TextProperty, new Binding(nameof(Card.Name)) { Source = card });
+            Validation.MarkInvalid(binding, new ValidationError(new ExceptionValidationRule(), binding, "Required", null));
+            Layout();
+            var popup = window.FindVisualChild<PopupEx>("ValidationPopup");
+            await Assert.That(popup.IsOpen).IsTrue();
+            double PopupY() => popup.Child.PointToScreen(new Point()).Y;
+            double FieldY() => field.PointToScreen(new Point()).Y;
+            scroll.ScrollToVerticalOffset(80);
+            Layout();
+            double delta = PopupY() - FieldY();
+            scroll.ScrollToVerticalOffset(125);
+            Layout();
+            await Assert.That(Math.Abs(PopupY() - FieldY() - delta)).IsLessThan(2d);
+            scroll.ScrollToVerticalOffset(320);
+            Layout();
+            await Assert.That(popup.IsOpen).IsFalse();
+            scroll.ScrollToTop();
+            Layout();
+            await Assert.That(popup.IsOpen).IsTrue();
+            await Assert.That(PopupY()).IsLessThan(FieldY());
+
+            ValidationAssist.SetPopupPlacement(field, System.Windows.Controls.Primitives.PlacementMode.Right);
+            Layout();
+            await Assert.That(popup.Placement).IsEqualTo(System.Windows.Controls.Primitives.PlacementMode.Right);
+            Validation.ClearInvalid(binding);
+            Layout();
+            await Assert.That(popup.IsOpen).IsFalse();
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [Test]
     public async Task FloatingLabelCutsOnlyTheTopStrokeAndRestoresItWhenCleared()
     {
         var label = new Grid

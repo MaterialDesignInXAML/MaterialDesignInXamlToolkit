@@ -124,6 +124,8 @@
         <Setter TargetName="PopupErrorText" Property="MaxWidth" Value="320" />
         <Setter TargetName="PopupBorder" Property="Padding" Value="12,8" />
         <Setter TargetName="PopupBorder" Property="CornerRadius" Value="8" />
+        <Setter TargetName="ValidationPopup" Property="PlacementTarget" Value="{Binding ElementName=Placeholder, Path=AdornedElement}" />
+        <Setter TargetName="ValidationPopup" Property="internal:FieldPopup.TrackField" Value="True" />
         <Setter TargetName="ValidationPopup" Property="VerticalOffset" Value="4" />
         <Setter TargetName="DefaultErrorViewer" Property="Width" Value="{Binding ActualWidth, ElementName=Placeholder}" />
         <Setter TargetName="DefaultErrorViewer" Property="Margin" Value="0" />
@@ -151,6 +153,17 @@
         <Setter TargetName="PopupBorder" Property="Background" Value="{DynamicResource MaterialDesign3.Brush.ErrorContainer}" />
         <Setter TargetName="PopupErrorText" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnErrorContainer}" />
       </MultiDataTrigger>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding ElementName=ValidationPopup, Path=(internal:FieldPopup.Position)}" Value="Above" />
+          <Condition Binding="{Binding ElementName=Placeholder, Path=AdornedElement.(wpf:ValidationAssist.PopupPlacement)}" Value="Bottom" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="ValidationPopup" Property="Placement" Value="Top" />
+        <Setter TargetName="ValidationPopup" Property="VerticalOffset" Value="-4" />
+      </MultiDataTrigger>
+      <Trigger SourceName="ValidationPopup" Property="internal:FieldPopup.Position" Value="Hidden">
+        <Setter TargetName="ValidationPopup" Property="IsOpen" Value="False" />
+      </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
 
