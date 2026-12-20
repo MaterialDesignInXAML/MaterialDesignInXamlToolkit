@@ -80,6 +80,137 @@ public class TextFieldTests
     }
 
     [Test]
+    [Arguments(BaseTheme.Light)]
+    [Arguments(BaseTheme.Dark)]
+    public async Task OpenListsKeepValidationVisibleOnTheOppositeSide(BaseTheme mode)
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var window = new Window
+        {
+            Width = 340, Height = 280, Left = 120, Top = 160,
+            ShowActivated = false, ShowInTaskbar = false, Opacity = 0
+        };
+        window.Resources.MergedDictionaries.Add(styles);
+        window.Resources.SetTheme(Theme.Create(mode, Colors.Indigo, Colors.Lime));
+
+        void Layout()
+        {
+            window.UpdateLayout();
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        }
+
+        try
+        {
+            window.Show();
+            foreach (string variant in new[] { "Filled", "Outlined" })
+            foreach (Control field in new Control[]
+            {
+                new ComboBox { Items = { "Workshop", "Talk" } },
+                new AutoSuggestBox { Suggestions = new[] { "London", "Paris" } }
+            })
+            {
+                field.Style = (Style)styles[$"MaterialDesign{variant}{field.GetType().Name}"];
+                field.VerticalAlignment = VerticalAlignment.Top;
+                ValidationAssist.SetUsePopup(field, true);
+                window.Content = field;
+                Layout();
+                var binding = field.SetBinding(Control.TagProperty, new Binding(nameof(Window.Title)) { Source = window });
+                Validation.MarkInvalid(binding, new ValidationError(new ExceptionValidationRule(), binding, "Required", null));
+                Layout();
+                var error = window.FindVisualChild<PopupEx>("ValidationPopup");
+                await Assert.That(error.IsOpen).IsTrue();
+
+                var list = (System.Windows.Controls.Primitives.Popup)field.Template.FindName(
+                    field is ComboBox ? "PART_Popup" : "PART_AutoSuggestBoxPopup", field);
+                void ShowList(bool open)
+                {
+                    if (field is ComboBox combo) combo.IsDropDownOpen = open;
+                    else ((AutoSuggestBox)field).IsSuggestionOpen = open;
+                    Layout();
+                }
+
+                if (field is ComboBox)
+                {
+                    // Opening the toggle can precede keyboard focus on the first item.
+                    ValidationAssist.SetOnlyShowOnFocus(field, true);
+                    Layout();
+                    await Assert.That(error.IsOpen).IsFalse();
+                }
+                ShowList(true);
+                await Assert.That(list.IsOpen).IsTrue();
+                await Assert.That(error.IsOpen).IsTrue();
+                var listRoot = (UIElement)PresentationSource.FromVisual(list.Child).RootVisual;
+                var listTop = listRoot.PointToScreen(new Point()).Y;
+                var errorBottom = error.Child.PointToScreen(new Point(0, error.Child.RenderSize.Height)).Y;
+                await Assert.That(errorBottom).IsLessThan(listTop);
+                await Assert.That(AutomationProperties.GetHelpText(field)).IsEqualTo("Required");
+                ValidationAssist.SetOnlyShowOnFocus(field, false);
+                ShowList(false);
+                await Assert.That(error.IsOpen).IsTrue();
+                await Assert.That(error.Placement).IsEqualTo(System.Windows.Controls.Primitives.PlacementMode.Bottom);
+
+                list.Placement = System.Windows.Controls.Primitives.PlacementMode.Top;
+                ShowList(true);
+                await Assert.That(error.IsOpen).IsTrue();
+                listRoot = (UIElement)PresentationSource.FromVisual(list.Child).RootVisual;
+                var listBottom = listRoot.PointToScreen(new Point(0, listRoot.RenderSize.Height)).Y;
+                await Assert.That(listBottom).IsLessThan(error.Child.PointToScreen(new Point()).Y);
+                Validation.ClearInvalid(binding);
+                ShowList(false);
+                await Assert.That(Validation.GetHasError(field)).IsFalse();
+                await Assert.That(error.Child.IsVisible).IsFalse();
+                window.Content = null;
+                Layout();
+            }
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [Test]
+    [Arguments(BaseTheme.Light)]
+    [Arguments(BaseTheme.Dark)]
+    public async Task MultilineCounterAndErrorShareTheSupportingRow(BaseTheme mode)
+    {
+        var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");
+        var field = new TextBox
+        {
+            Style = (Style)styles["MaterialDesignFilledTextBox"], MaxLength = 120,
+            AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Text = "Sample notes"
+        };
+        HintAssist.SetHint(field, "Notes");
+        var card = new Card
+        {
+            Style = (Style)styles["MaterialDesignOutlinedCard"], Width = 300, Content = field, Padding = new Thickness(16)
+        };
+        card.Resources.MergedDictionaries.Add(styles);
+        card.Resources.SetTheme(Theme.Create(mode, Colors.Indigo, Colors.Lime));
+        var binding = field.SetBinding(Control.TagProperty, new Binding(nameof(Card.Name)) { Source = card });
+        void Layout()
+        {
+            card.Measure(new Size(300, double.PositiveInfinity));
+            card.Arrange(new Rect(card.DesiredSize));
+            card.UpdateLayout();
+        }
+
+        Validation.MarkInvalid(binding, new ValidationError(new ExceptionValidationRule(), binding, "Enter at least 10 characters.", null));
+        Layout();
+        double errorHeight = card.ActualHeight;
+        Validation.ClearInvalid(binding);
+        Layout();
+        var counter = (TextBlock)field.Template.FindName("CharacterCounterTextBlock", field);
+        await Assert.That(counter.Text).IsEqualTo("12 / 120");
+        await Assert.That(card.ActualHeight).IsEqualTo(errorHeight);
+        double bottom = counter.TranslatePoint(new Point(0, counter.ActualHeight), card).Y;
+        await Assert.That(card.ActualHeight - bottom).IsGreaterThanOrEqualTo(card.Padding.Bottom);
+        field.MaxLength = 0;
+        Layout();
+        await Assert.That(card.ActualHeight).IsLessThan(errorHeight);
+    }
+
+    [Test]
     public async Task ValidationPopupTracksCardWhileScrolling()
     {
         var styles = MdixHelper.GetResourceDictionary("MaterialDesign3.Defaults.xaml");

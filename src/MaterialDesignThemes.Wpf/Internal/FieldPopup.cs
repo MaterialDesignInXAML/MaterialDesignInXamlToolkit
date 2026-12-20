@@ -39,11 +39,23 @@ internal sealed class FieldPopup(PopupEx popup)
     {
         var popup = (PopupEx)sender!;
         var tracker = new FieldPopup(popup);
+        if (tracker._list is { } list)
+        {
+            list.Opened += tracker.OnLayout;
+            list.Closed += tracker.OnLayout;
+        }
         popup.LayoutUpdated += tracker.OnLayout;
         popup.Closed += tracker.OnClosed;
         popup.Unloaded += tracker.OnUnloaded;
         tracker.OnLayout(null, EventArgs.Empty);
     }
+
+    private readonly Popup? _list = popup.PlacementTarget switch
+    {
+        ComboBox combo => combo.Template?.FindName("PART_Popup", combo) as Popup,
+        AutoSuggestBox suggest => suggest.Template?.FindName("PART_AutoSuggestBoxPopup", suggest) as Popup,
+        _ => null
+    };
 
     private Rect _lastBounds = Rect.Empty;
 
@@ -61,6 +73,11 @@ internal sealed class FieldPopup(PopupEx popup)
 
     private void Detach()
     {
+        if (_list != null)
+        {
+            _list.Opened -= OnLayout;
+            _list.Closed -= OnLayout;
+        }
         popup.LayoutUpdated -= OnLayout;
         popup.Closed -= OnClosed;
         popup.Unloaded -= OnUnloaded;
@@ -88,6 +105,13 @@ internal sealed class FieldPopup(PopupEx popup)
         var position = FieldPopupPosition.Default;
         if (!field.IsVisible || !viewport.IntersectsWith(bounds))
             position = FieldPopupPosition.Hidden;
+        else if (_list is { IsOpen: true, Child: { } choices } && PresentationSource.FromVisual(choices)?.RootVisual is UIElement listRoot)
+        {
+            // Measure the popup window because WPF can flip its placement and animate its child.
+            var listCenter = listRoot.PointToScreen(new Point(0, listRoot.RenderSize.Height / 2));
+            var fieldCenter = field.PointToScreen(new Point(0, field.ActualHeight / 2));
+            if (listCenter.Y >= fieldCenter.Y) position = FieldPopupPosition.Above;
+        }
         else if (popup.Child is FrameworkElement message &&
                  viewport.Bottom - bounds.Bottom < message.ActualHeight + Math.Abs(popup.VerticalOffset) &&
                  bounds.Top - viewport.Top > viewport.Bottom - bounds.Bottom)

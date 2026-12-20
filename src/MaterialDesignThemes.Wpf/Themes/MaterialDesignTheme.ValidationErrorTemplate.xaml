@@ -153,6 +153,16 @@
         <Setter TargetName="PopupBorder" Property="Background" Value="{DynamicResource MaterialDesign3.Brush.ErrorContainer}" />
         <Setter TargetName="PopupErrorText" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnErrorContainer}" />
       </MultiDataTrigger>
+      <!-- The dropdown toggle can open the list before the ComboBox receives keyboard focus. -->
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding ElementName=Placeholder, Path=AdornedElement.(internal:InternalTextFieldAssist.IsMaterialDesign3)}" Value="True" />
+          <Condition Binding="{Binding ElementName=Placeholder, Path=AdornedElement.(wpf:ValidationAssist.UsePopup)}" Value="True" />
+          <Condition Binding="{Binding ElementName=Placeholder, Path=AdornedElement.(wpf:ValidationAssist.OnlyShowOnFocus)}" Value="True" />
+          <Condition Binding="{Binding ElementName=Placeholder, Path=AdornedElement.(ComboBox.IsDropDownOpen)}" Value="True" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="ValidationPopup" Property="IsOpen" Value="True" />
+      </MultiDataTrigger>
       <MultiDataTrigger>
         <MultiDataTrigger.Conditions>
           <Condition Binding="{Binding ElementName=ValidationPopup, Path=(internal:FieldPopup.Position)}" Value="Above" />
@@ -160,6 +170,13 @@
         </MultiDataTrigger.Conditions>
         <Setter TargetName="ValidationPopup" Property="Placement" Value="Top" />
         <Setter TargetName="ValidationPopup" Property="VerticalOffset" Value="-4" />
+      </MultiDataTrigger>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding ElementName=Placeholder, Path=AdornedElement.(internal:InternalTextFieldAssist.IsMaterialDesign3)}" Value="True" />
+          <Condition Binding="{Binding ElementName=Placeholder, Path=AdornedElement.(Validation.HasError)}" Value="False" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="ValidationPopup" Property="IsOpen" Value="False" />
       </MultiDataTrigger>
       <Trigger SourceName="ValidationPopup" Property="internal:FieldPopup.Position" Value="Hidden">
         <Setter TargetName="ValidationPopup" Property="IsOpen" Value="False" />

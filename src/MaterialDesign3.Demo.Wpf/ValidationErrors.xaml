@@ -45,7 +45,7 @@
             <TextBlock Margin="0,0,0,12" FontWeight="Medium" Text="AutoSuggestBox" />
             <md:AutoSuggestBox Style="{StaticResource MaterialDesignOutlinedAutoSuggestBox}"
                                md:HintAssist.Hint="City"
-                               Suggestions="{Binding Cities}" ShowSuggestionsOnFocus="True"
+                               Suggestions="{Binding CitySuggestions}" ShowSuggestionsOnFocus="True"
                                md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
                                md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
                                Text="{Binding City, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />

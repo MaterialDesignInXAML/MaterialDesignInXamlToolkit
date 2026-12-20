@@ -1,16 +1,20 @@
 using System.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace MaterialDesign3Demo.Domain;
 
-public class ValidationErrorsViewModel : IDataErrorInfo
+public partial class ValidationErrorsViewModel : ObservableObject, IDataErrorInfo
 {
     public string[] Sessions { get; } = ["Workshop", "Talk", "Roundtable"];
-    public string[] Cities { get; } = ["Berlin", "London", "Paris", "Tokyo"];
+    private static readonly string[] Cities = ["Berlin", "London", "Paris", "Tokyo"];
+    public string[] CitySuggestions => Cities.Where(city => city.IndexOf(City, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
 
     public string FullName { get; set; } = string.Empty;
     public string Code { get; set; } = string.Empty;
     public string? Session { get; set; }
-    public string City { get; set; } = string.Empty;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CitySuggestions))]
+    private string _city = string.Empty;
     public DateTime? Arrival { get; set; }
     public DateTime? Time { get; set; }
     public int Guests { get; set; }

@@ -302,7 +302,7 @@
                    CornerRadius="{TemplateBinding wpf:TextFieldAssist.UnderlineCornerRadius}"
                    Visibility="{TemplateBinding wpf:TextFieldAssist.DecorationVisibility}" />
 
-            <Canvas VerticalAlignment="Bottom" IsHitTestVisible="False">
+            <Canvas x:Name="SupportingRow" VerticalAlignment="Bottom" IsHitTestVisible="False">
               <Border Canvas.Top="2"
                       Padding="{TemplateBinding Padding, Converter={StaticResource HelperTextMarginConverter}}"
                       Width="{Binding ActualWidth, ElementName=OuterBorder}">
@@ -621,6 +621,16 @@
                 <Condition Property="wpf:ValidationAssist.UsePopup" Value="False" />
               </MultiTrigger.Conditions>
               <Setter TargetName="CharacterCounterContainer" Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
+            <!-- The MD3 counter uses the same supporting line as a single inline error. -->
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
+                <Condition SourceName="CharacterCounterContainer" Property="Visibility" Value="Visible" />
+                <Condition SourceName="CharacterCounterTextBlock" Property="Visibility" Value="Visible" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="SupportingRow" Property="Grid.Row" Value="1" />
+              <Setter TargetName="SupportingRow" Property="Height" Value="20" />
             </MultiTrigger>
             <Trigger Property="internal:InternalTextFieldAssist.ShowFieldError" Value="True">
               <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
