@@ -1,0 +1,256 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:keyboard="clr-namespace:MaterialDesignThemes.Wpf.Behaviors.Internal"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <Style x:Key="MaterialDesign3.ClockNumber" TargetType="wpf:ClockItemButton">
+    <Setter Property="keyboard:KeyboardFocusAssist.Track" Value="True" />
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="wpf:ClockItemButton">
+          <Grid>
+            <Thumb x:Name="PART_Thumb" Background="{TemplateBinding Background}">
+              <Thumb.Template>
+                <ControlTemplate TargetType="Thumb">
+                  <Ellipse Fill="{TemplateBinding Background}" />
+                </ControlTemplate>
+              </Thumb.Template>
+            </Thumb>
+            <Ellipse x:Name="State" IsHitTestVisible="False" Fill="{TemplateBinding Foreground}" Opacity="0" />
+            <Ellipse x:Name="Mask" Width="20" Height="20" Fill="{DynamicResource MaterialDesign3.Brush.SurfaceContainerHighest}" Visibility="Collapsed" IsHitTestVisible="False" />
+            <ContentPresenter x:Name="Label" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="State" Property="Opacity" Value="0.08" />
+            </Trigger>
+            <Trigger Property="keyboard:KeyboardFocusAssist.IsVisible" Value="True">
+              <Setter TargetName="State" Property="Opacity" Value="0.1" />
+            </Trigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding Is24Hours, RelativeSource={RelativeSource AncestorType=wpf:Clock}}" Value="True" />
+                <Condition Binding="{Binding Name, RelativeSource={RelativeSource AncestorType=Canvas}}" Value="PART_HoursCanvas" />
+                <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="False" />
+              </MultiDataTrigger.Conditions>
+              <Setter TargetName="Mask" Property="Visibility" Value="Visible" />
+            </MultiDataTrigger>
+            <Trigger Property="Width" Value="12">
+              <Setter TargetName="Label" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding Is24Hours, RelativeSource={RelativeSource AncestorType=wpf:Clock}}" Value="True" />
+          <Condition Binding="{Binding Name, RelativeSource={RelativeSource AncestorType=Canvas}}" Value="PART_HoursCanvas" />
+        </MultiDataTrigger.Conditions>
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+      </MultiDataTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.38" />
+      </Trigger>
+      <Trigger Property="IsChecked" Value="True">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnPrimary}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MaterialDesign3.ClockMinuteTick" TargetType="wpf:ClockItemButton" BasedOn="{StaticResource MaterialDesign3.ClockNumber}">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+    <Setter Property="Panel.ZIndex" Value="1" />
+    <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+  </Style>
+
+  <Style x:Key="MaterialDesign3.ClockPeriod" TargetType="RadioButton">
+    <Setter Property="keyboard:KeyboardFocusAssist.Track" Value="True" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding wpf:ButtonAssist.CornerRadius}">
+            <Grid>
+              <Border x:Name="State" Background="{TemplateBinding Foreground}" CornerRadius="{TemplateBinding wpf:ButtonAssist.CornerRadius}" Opacity="0" />
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="State" Property="Opacity" Value="0.08" />
+            </Trigger>
+            <Trigger Property="keyboard:KeyboardFocusAssist.IsVisible" Value="True">
+              <Setter TargetName="State" Property="Opacity" Value="0.1" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Tertiary.Container}" />
+              <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="MaterialDesignClock" TargetType="wpf:Clock">
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Surface.ContainerHigh}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="CornerRadius" Value="28" />
+    <Setter Property="ButtonRadiusRatio" Value="0.8" />
+    <Setter Property="ButtonRadiusInnerRatio" Value="0.48" />
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesign3.ClockNumber}" />
+    <Setter Property="LesserButtonStyle" Value="{StaticResource MaterialDesign3.ClockMinuteTick}" />
+    <Setter Property="FlowDirection" Value="LeftToRight" />
+    <Setter Property="IsHeaderVisible" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="wpf:Clock">
+          <Border Padding="24" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+            <StackPanel x:Name="Layout">
+              <Viewbox x:Name="Header" MaxWidth="280" Margin="0,0,0,24" StretchDirection="DownOnly"
+                       Visibility="{TemplateBinding IsHeaderVisible, Converter={x:Static converters:BooleanToVisibilityConverter.CollapsedInstance}}">
+                <StackPanel Orientation="Horizontal" TextElement.FontSize="52">
+                  <Grid x:Name="PART_HourReadOut" Width="96" Height="80" Cursor="Hand">
+                    <Border x:Name="HourTile" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainerHighest}" CornerRadius="8">
+                      <TextBlock x:Name="HourText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                 Text="{Binding Time, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:hh}}" />
+                    </Border>
+                  </Grid>
+                  <TextBlock x:Name="MinuteColon" Width="24" Text=":" TextAlignment="Center" VerticalAlignment="Center" />
+                  <Grid x:Name="PART_MinuteReadOut" Width="96" Height="80" Cursor="Hand">
+                    <Border x:Name="MinuteTile" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainerHighest}" CornerRadius="8">
+                      <TextBlock x:Name="MinuteText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                 Text="{Binding Time, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:mm}}" />
+                    </Border>
+                  </Grid>
+                  <TextBlock x:Name="SecondColon" Width="24" Text=":" TextAlignment="Center" VerticalAlignment="Center" />
+                  <Grid x:Name="PART_SecondReadOut" Width="96" Height="80" Cursor="Hand">
+                    <Border x:Name="SecondTile" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainerHighest}" CornerRadius="8">
+                      <TextBlock x:Name="SecondText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                 Text="{Binding Time, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:ss}}" />
+                    </Border>
+                  </Grid>
+                  <Border x:Name="Period" Width="52" Margin="12,0,0,0" BorderThickness="1" BorderBrush="{DynamicResource MaterialDesign3.Brush.Outline}" CornerRadius="8">
+                    <Grid>
+                      <UniformGrid Rows="2" Columns="1">
+                        <RadioButton Content="AM" Style="{StaticResource MaterialDesign3.ClockPeriod}" wpf:ButtonAssist.CornerRadius="7,7,0,0"
+                                     IsChecked="{Binding IsPostMeridiem, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static converters:NotConverter.Instance}}" />
+                        <RadioButton Content="PM" Style="{StaticResource MaterialDesign3.ClockPeriod}" wpf:ButtonAssist.CornerRadius="0,0,7,7"
+                                     IsChecked="{Binding IsPostMeridiem, RelativeSource={RelativeSource TemplatedParent}}" />
+                      </UniformGrid>
+                      <Border Height="1" Background="{DynamicResource MaterialDesign3.Brush.Outline}" IsHitTestVisible="False" />
+                    </Grid>
+                  </Border>
+                </StackPanel>
+              </Viewbox>
+              <Grid Width="256" Height="256">
+                <Ellipse Fill="{DynamicResource MaterialDesign3.Brush.SurfaceContainerHighest}" />
+                <Canvas x:Name="PART_HoursCanvas" Width="256" Height="256" Visibility="Collapsed">
+                  <Line x:Name="HourHand" X1="128" Y1="128" X2="128" Y2="26" StrokeThickness="2" Stroke="{DynamicResource MaterialDesign3.Brush.Primary}">
+                    <Line.RenderTransform>
+                      <RotateTransform CenterX="128" CenterY="128" Angle="{Binding Time, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static converters:ClockLineConverter.HoursInstance}}" />
+                    </Line.RenderTransform>
+                  </Line>
+                </Canvas>
+                <Canvas x:Name="PART_MinutesCanvas" Width="256" Height="256" Visibility="Collapsed">
+                  <Line x:Name="MinuteHand" X1="128" Y1="128" X2="128" Y2="26" StrokeThickness="2" Stroke="{DynamicResource MaterialDesign3.Brush.Primary}">
+                    <Line.RenderTransform>
+                      <RotateTransform CenterX="128" CenterY="128" Angle="{Binding Time, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static converters:ClockLineConverter.MinutesInstance}}" />
+                    </Line.RenderTransform>
+                  </Line>
+                </Canvas>
+                <Canvas x:Name="PART_SecondsCanvas" Width="256" Height="256" Visibility="Collapsed">
+                  <Line x:Name="SecondHand" X1="128" Y1="128" X2="128" Y2="26" StrokeThickness="2" Stroke="{DynamicResource MaterialDesign3.Brush.Primary}">
+                    <Line.RenderTransform>
+                      <RotateTransform CenterX="128" CenterY="128" Angle="{Binding Time, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static converters:ClockLineConverter.SecondsInstance}}" />
+                    </Line.RenderTransform>
+                  </Line>
+                </Canvas>
+                <Ellipse Width="8" Height="8" Fill="{DynamicResource MaterialDesign3.Brush.Primary}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="wpf:CalendarAssist.Orientation" Value="Horizontal">
+              <Setter TargetName="Layout" Property="Orientation" Value="Horizontal" />
+              <Setter TargetName="Header" Property="Margin" Value="0,0,24,0" />
+            </Trigger>
+            <Trigger Property="DisplayMode" Value="Hours">
+              <Setter TargetName="PART_HoursCanvas" Property="Visibility" Value="Visible" />
+              <Setter TargetName="HourTile" Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Container}" />
+              <Setter TargetName="HourText" Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}" />
+            </Trigger>
+            <Trigger Property="DisplayMode" Value="Minutes">
+              <Setter TargetName="PART_MinutesCanvas" Property="Visibility" Value="Visible" />
+              <Setter TargetName="MinuteTile" Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Container}" />
+              <Setter TargetName="MinuteText" Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}" />
+            </Trigger>
+            <Trigger Property="DisplayMode" Value="Seconds">
+              <Setter TargetName="PART_SecondsCanvas" Property="Visibility" Value="Visible" />
+              <Setter TargetName="SecondTile" Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Container}" />
+              <Setter TargetName="SecondText" Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}" />
+            </Trigger>
+            <Trigger Property="Is24Hours" Value="True">
+              <Setter TargetName="Period" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="PART_HourReadOut" Property="Width" Value="114" />
+              <Setter TargetName="PART_MinuteReadOut" Property="Width" Value="114" />
+              <Setter TargetName="HourText" Property="Text" Value="{Binding Time, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:HH}}" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Is24Hours" Value="True" />
+                <Condition Property="IsMiddayHour" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="HourHand" Property="Y2" Value="67" />
+            </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Is24Hours" Value="True" />
+                <Condition Property="IsPostMeridiem" Value="False" />
+                <Condition Property="IsMidnightHour" Value="False" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="HourHand" Property="Y2" Value="67" />
+            </MultiTrigger>
+            <Trigger Property="DisplayAutomation" Value="None">
+              <Setter TargetName="SecondColon" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="PART_SecondReadOut" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="DisplayAutomation" Value="Cycle">
+              <Setter TargetName="SecondColon" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="PART_SecondReadOut" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="DisplayAutomation" Value="ToMinutesOnly">
+              <Setter TargetName="SecondColon" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="PART_SecondReadOut" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="wpf:CalendarAssist.Orientation" Value="Vertical" />
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.38" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MaterialDesignClockVertical" TargetType="wpf:Clock" BasedOn="{StaticResource MaterialDesignClock}">
+    <Setter Property="wpf:CalendarAssist.Orientation" Value="Vertical" />
+  </Style>
+  <Style x:Key="MaterialDesignClockVerticalThemed" TargetType="wpf:Clock" BasedOn="{StaticResource MaterialDesignClockVertical}" />
+  <Style x:Key="MaterialDesignClockHorizontal" TargetType="wpf:Clock" BasedOn="{StaticResource MaterialDesignClock}">
+    <Setter Property="wpf:CalendarAssist.Orientation" Value="Horizontal" />
+  </Style>
+  <Style x:Key="MaterialDesignClockHorizontalThemed" TargetType="wpf:Clock" BasedOn="{StaticResource MaterialDesignClockHorizontal}" />
+</ResourceDictionary>

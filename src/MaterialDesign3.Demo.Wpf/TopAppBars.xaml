@@ -1,0 +1,95 @@
+<UserControl x:Class="MaterialDesign3Demo.TopAppBars"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML">
+  <UserControl.Resources>
+    <DataTemplate x:Key="Books">
+      <StackPanel Margin="16,8">
+        <TextBlock Padding="0,10" Text="Pride and Prejudice" />
+        <TextBlock Padding="0,10" Text="The Time Machine" />
+        <TextBlock Padding="0,10" Text="A Room with a View" />
+        <TextBlock Padding="0,10" Text="The Secret Garden" />
+        <TextBlock Padding="0,10" Text="The Count of Monte Cristo" />
+        <TextBlock Padding="0,10" Text="Little Women" />
+        <TextBlock Padding="0,10" Text="Treasure Island" />
+        <TextBlock Padding="0,10" Text="The Wind in the Willows" />
+        <TextBlock Padding="0,10" Text="The Age of Innocence" />
+        <TextBlock Padding="0,10" Text="North and South" />
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+  <StackPanel>
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Top app bars" />
+    <TextBlock TextWrapping="Wrap" Text="Use the slider to preview the small bars. Scroll the book lists to collapse the medium and large bars, then return to the top to expand them." />
+    <Slider x:Name="Offset" AutomationProperties.Name="Scroll offset" Maximum="100" />
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Small" />
+    <smtx:XamlDisplay Margin="0,0,0,12" UniqueKey="appbar_Small">
+      <materialDesign:TopAppBar Title="Inbox" ScrollOffset="{Binding Value, ElementName=Offset}"
+                                Style="{StaticResource MaterialDesign3.SmallTopAppBar}">
+        <materialDesign:TopAppBar.Header>
+          <materialDesign:PackIcon Kind="Menu" Width="24" Height="24" Margin="12,0" />
+        </materialDesign:TopAppBar.Header>
+        <ToggleButton Style="{StaticResource MaterialDesignIconToggleButton}" AutomationProperties.Name="Favorite Inbox"
+                      Content="{materialDesign:PackIcon Kind=StarOutline, Size=24}"
+                      materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Star, Size=24}" />
+      </materialDesign:TopAppBar>
+    </smtx:XamlDisplay>
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Center aligned" />
+    <smtx:XamlDisplay Margin="0,0,0,12" UniqueKey="appbar_CenterAligned">
+      <materialDesign:TopAppBar Title="Favorites" ScrollOffset="{Binding Value, ElementName=Offset}"
+                                Style="{StaticResource MaterialDesign3.CenterAlignedTopAppBar}">
+        <materialDesign:TopAppBar.Header>
+          <materialDesign:PackIcon Kind="ArrowLeft" Width="24" Height="24" Margin="12,0" />
+        </materialDesign:TopAppBar.Header>
+        <ToggleButton Style="{StaticResource MaterialDesignIconToggleButton}" AutomationProperties.Name="Favorite Favorites"
+                      Content="{materialDesign:PackIcon Kind=StarOutline, Size=24}"
+                      materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Star, Size=24}" />
+      </materialDesign:TopAppBar>
+    </smtx:XamlDisplay>
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Medium" />
+    <smtx:XamlDisplay Margin="0,0,0,12" UniqueKey="appbar_Medium">
+      <Grid Height="284" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
+        <ScrollViewer x:Name="MediumScroll" CanContentScroll="False" VerticalScrollBarVisibility="Auto"
+                      PanningMode="VerticalOnly" AutomationProperties.Name="Medium app bar books">
+          <StackPanel>
+            <Border Height="{Binding ExpandedHeight, ElementName=MediumBar}" />
+            <ContentControl ContentTemplate="{StaticResource Books}" Focusable="False" />
+          </StackPanel>
+        </ScrollViewer>
+        <materialDesign:TopAppBar x:Name="MediumBar" Margin="0,0,18,0"
+                                  Title="Reading list" ScrollOffset="{Binding VerticalOffset, ElementName=MediumScroll}"
+                                  Style="{StaticResource MaterialDesign3.MediumTopAppBar}">
+          <materialDesign:TopAppBar.Header>
+            <materialDesign:PackIcon Kind="Menu" Width="24" Height="24" Margin="12,0" />
+          </materialDesign:TopAppBar.Header>
+          <ToggleButton Style="{StaticResource MaterialDesignIconToggleButton}" AutomationProperties.Name="Favorite Reading list"
+                        Content="{materialDesign:PackIcon Kind=StarOutline, Size=24}"
+                        materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Star, Size=24}" />
+        </materialDesign:TopAppBar>
+      </Grid>
+    </smtx:XamlDisplay>
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Large" />
+    <smtx:XamlDisplay Margin="0,0,0,12" UniqueKey="appbar_Large">
+      <Grid Height="284" Background="{DynamicResource MaterialDesign3.Brush.Surface}">
+        <ScrollViewer x:Name="LargeScroll" CanContentScroll="False" VerticalScrollBarVisibility="Auto"
+                      PanningMode="VerticalOnly" AutomationProperties.Name="Large app bar books">
+          <StackPanel>
+            <Border Height="{Binding ExpandedHeight, ElementName=LargeBar}" />
+            <ContentControl ContentTemplate="{StaticResource Books}" Focusable="False" />
+          </StackPanel>
+        </ScrollViewer>
+        <materialDesign:TopAppBar x:Name="LargeBar" Margin="0,0,18,0"
+                                  Title="Library" ScrollOffset="{Binding VerticalOffset, ElementName=LargeScroll}"
+                                  Style="{StaticResource MaterialDesign3.LargeTopAppBar}">
+          <materialDesign:TopAppBar.Header>
+            <materialDesign:PackIcon Kind="ArrowLeft" Width="24" Height="24" Margin="12,0" />
+          </materialDesign:TopAppBar.Header>
+          <ToggleButton Style="{StaticResource MaterialDesignIconToggleButton}" AutomationProperties.Name="Favorite Library"
+                        Content="{materialDesign:PackIcon Kind=StarOutline, Size=24}"
+                        materialDesign:ToggleButtonAssist.OnContent="{materialDesign:PackIcon Kind=Star, Size=24}" />
+        </materialDesign:TopAppBar>
+      </Grid>
+    </smtx:XamlDisplay>
+  </StackPanel>
+</UserControl>

@@ -8,25 +8,24 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
   <materialDesign:ColorZone HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            Mode="Light">
+                            VerticalAlignment="Stretch">
     <Grid Margin="64">
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+      <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
                  TextAlignment="Center"
                  TextWrapping="Wrap">
         That's the end of the demo for now; a full MVVM demo coming soon!
       </TextBlock>
       <!--
-            <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}" TextWrapping="Wrap" TextAlignment="Center">Finally, we will put it all together to create full master &amp; details pages, controlled via MVVM.</TextBlock>
+            <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}" TextWrapping="Wrap" TextAlignment="Center">Finally, we will put it all together to create full master &amp; details pages, controlled via MVVM.</TextBlock>
       -->
       <StackPanel Grid.Row="1"
                   HorizontalAlignment="Center"
                   Orientation="Horizontal">
-        <Button Margin="16"
+        <Button AutomationProperties.Name="Previous slide" Margin="16"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Center"
                 Command="{x:Static materialDesign:Transitioner.MovePreviousCommand}"
@@ -34,7 +33,7 @@
           <materialDesign:PackIcon Kind="StepBackward" />
         </Button>
         <!--
-                <Button Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}"
+                <Button AutomationProperties.Name="Next slide" Style="{StaticResource MaterialDesignFloatingActionSecondaryButton}"
                     Command="{x:Static materialDesign:Transitioner.MoveNextCommand}"
                     VerticalAlignment="Top"
                     Margin="16">

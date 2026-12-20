@@ -10,11 +10,11 @@
   <GroupBox Margin="10"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
-            materialDesign:ColorZoneAssist.Background="{DynamicResource MaterialDesign.Brush.Primary.Light}"
-            materialDesign:ColorZoneAssist.Foreground="{DynamicResource MaterialDesign.Brush.Primary.Light.Foreground}"
+            materialDesign:ColorZoneAssist.Background="{DynamicResource MaterialDesign.Brush.Primary.Container}"
+            materialDesign:ColorZoneAssist.Foreground="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}"
             materialDesign:ColorZoneAssist.Mode="Custom">
     <GroupBox.Header>
-      <StackPanel Orientation="Horizontal">
+      <WrapPanel>
         <StackPanel>
           <StackPanel.Resources>
             <Style TargetType="Slider" BasedOn="{StaticResource MaterialDesign3.MaterialDesignSlider}">
@@ -23,7 +23,7 @@
               <Setter Property="VerticalAlignment" Value="Center" />
               <Setter Property="Width" Value="130" />
             </Style>
-            <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignCaptionTextBlock}">
+            <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignBodySmallTextBlock}">
               <Setter Property="HorizontalAlignment" Value="Left" />
               <Setter Property="Margin" Value="10,0" />
             </Style>
@@ -101,9 +101,9 @@
           <CheckBox x:Name="HasClearButtonCheckBox" Content="TextFieldAssist.HasClearButton" />
           <CheckBox x:Name="IsEditableCheckBox" Content="ComboBox.IsEditable" />
         </StackPanel>
-      </StackPanel>
+      </WrapPanel>
     </GroupBox.Header>
-    <StackPanel>
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
       <Grid x:Name="FieldsLineUpGrid"
             HorizontalAlignment="Left"
             IsEnabled="{Binding IsChecked, ElementName=IsEnabledCheckBox}"
@@ -111,7 +111,7 @@
         <Grid.Resources>
           <Style x:Key="StyleHeader"
                  TargetType="TextBlock"
-                 BasedOn="{StaticResource MaterialDesignCaptionTextBlock}">
+                 BasedOn="{StaticResource MaterialDesignBodySmallTextBlock}">
             <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="Margin" Value="10,0" />
             <Setter Property="Opacity" Value="0.56" />
@@ -119,7 +119,7 @@
           </Style>
           <Style x:Key="FieldHeader"
                  TargetType="TextBlock"
-                 BasedOn="{StaticResource MaterialDesignCaptionTextBlock}">
+                 BasedOn="{StaticResource MaterialDesignBodySmallTextBlock}">
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="Margin" Value="0,6" />
             <Setter Property="Opacity" Value="0.56" />
@@ -127,7 +127,7 @@
           </Style>
           <Style x:Key="NotAvailable"
                  TargetType="TextBlock"
-                 BasedOn="{StaticResource MaterialDesignCaptionTextBlock}">
+                 BasedOn="{StaticResource MaterialDesignBodySmallTextBlock}">
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="Opacity" Value="0.24" />
             <Setter Property="Text" Value="N/A" />
@@ -146,9 +146,9 @@
           <ColumnDefinition MinWidth="100" />
           <ColumnDefinition MinWidth="100" />
           <ColumnDefinition MinWidth="100" />
-          <ColumnDefinition MinWidth="100" />
-          <ColumnDefinition MinWidth="100" />
-          <ColumnDefinition MinWidth="100" />
+          <ColumnDefinition MinWidth="172" />
+          <ColumnDefinition MinWidth="152" />
+          <ColumnDefinition MinWidth="136" />
           <ColumnDefinition MinWidth="100" />
         </Grid.ColumnDefinitions>
 
@@ -276,6 +276,6 @@
                                        Style="{StaticResource MaterialDesignOutlinedAutoSuggestBox}" />
 
       </Grid>
-    </StackPanel>
+    </ScrollViewer>
   </GroupBox>
 </UserControl>

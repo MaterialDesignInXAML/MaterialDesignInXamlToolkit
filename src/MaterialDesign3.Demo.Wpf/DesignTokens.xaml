@@ -1,0 +1,40 @@
+<UserControl x:Class="MaterialDesign3Demo.DesignTokens"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MaterialDesign3Demo"
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
+  <StackPanel>
+    <TextBlock Text="Design tokens" Style="{StaticResource PageTitleTextBlock}" />
+    <TextBlock Style="{StaticResource MaterialDesignBodyLargeTextBlock}" TextWrapping="Wrap"
+               Text="Use these resource keys in XAML to share dimensions, type styles and motion timings. The palette follows the active color scheme." />
+    <local:Palette Margin="{DynamicResource MaterialDesign3.Spacing.Section}" />
+    <WrapPanel Margin="0,8,0,16">
+      <md:Card Padding="{DynamicResource MaterialDesign3.Spacing.Card}" Margin="4,8,16,8"
+               md:ElevationAssist.Elevation="{DynamicResource MaterialDesign3.Elevation.Level2}">
+        <TextBlock Style="{StaticResource MaterialDesignTitleMediumTextBlock}" Text="Level 2 card" />
+      </md:Card>
+      <Border Background="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
+              CornerRadius="{DynamicResource MaterialDesign3.Shape.Large}"
+              Padding="{DynamicResource MaterialDesign3.Spacing.Card}" Margin="4,8">
+        <TextBlock Foreground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}"
+                   Style="{StaticResource MaterialDesignTitleMediumTextBlock}" Text="Large corners" />
+      </Border>
+    </WrapPanel>
+    <ComboBox x:Name="Category" Width="200" HorizontalAlignment="Left"
+              AutomationProperties.Name="Token category" SelectionChanged="ChangeCategory" />
+    <ItemsControl x:Name="Entries" Margin="0,12,0,0">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Border Padding="12" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}">
+            <DockPanel>
+              <TextBlock Text="{Binding Value}" DockPanel.Dock="Right" Margin="12,0,0,0"
+                         Foreground="{DynamicResource MaterialDesign3.Brush.Primary}"
+                         Style="{StaticResource MaterialDesignLabelLargeTextBlock}" />
+              <TextBlock Text="{Binding Key}" TextWrapping="Wrap" />
+            </DockPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

@@ -58,7 +58,7 @@
               <SolidColorBrush Color="{Binding ExemplarHue.Color, Mode=OneTime}" />
             </Border.Background>
 
-            <Button Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:PaletteSelector}}, Path=DataContext.ApplyPrimaryCommand, Mode=OneTime}" CommandParameter="{Binding}">
+            <Button AutomationProperties.Name="{Binding Name, StringFormat=Set {0} as Primary}" Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:PaletteSelector}}, Path=DataContext.ApplyPrimaryCommand, Mode=OneTime}" CommandParameter="{Binding}">
               <StackPanel Orientation="Horizontal">
                 <TextBlock Text="Primary" />
                 <Viewbox Width="16" Height="16">
@@ -78,7 +78,7 @@
               <SolidColorBrush Color="{Binding SecondaryExemplarHue.Color, Mode=OneTime}" />
             </Border.Background>
 
-            <Button Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:PaletteSelector}}, Path=DataContext.ApplySecondaryCommand, Mode=OneTime}" CommandParameter="{Binding}">
+            <Button AutomationProperties.Name="{Binding Name, StringFormat=Set {0} as Secondary}" Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:PaletteSelector}}, Path=DataContext.ApplySecondaryCommand, Mode=OneTime}" CommandParameter="{Binding}">
               <StackPanel Orientation="Horizontal">
                 <TextBlock Text="Secondary" />
                 <Viewbox Width="16" Height="16">
@@ -97,10 +97,10 @@
   <DockPanel>
     <wpf:Card Margin="2" DockPanel.Dock="Top">
       <DockPanel>
-        <local:Palette Width="200" DockPanel.Dock="Left" />
+        <local:Palette Margin="12" DockPanel.Dock="Top" />
         <TextBlock Margin="16"
                    VerticalAlignment="Center"
-                   Text="This is your current palette. Configure your initial palette in App.xaml, but palettes can be changed at runtime."
+                   Text="Choose a primary color to generate the Material 3 palette. Switch themes to see how the same seed adapts to light and dark surfaces."
                    TextWrapping="Wrap" />
       </DockPanel>
     </wpf:Card>

@@ -1,0 +1,80 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:md3="clr-namespace:MaterialDesignThemes.Wpf.Internal"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <Style x:Key="MaterialDesignColorZone" TargetType="wpf:ColorZone">
+    <Setter Property="Mode" Value="{Binding Path=(wpf:ColorZoneAssist.Mode), RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="wpf:ColorZoneAssist.Background" Value="{DynamicResource MaterialDesign3.Brush.Surface}" />
+    <Setter Property="wpf:ColorZoneAssist.Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="wpf:ColorZone">
+          <Grid>
+            <Border x:Name="Shadow" IsHitTestVisible="False" CornerRadius="{TemplateBinding CornerRadius}"
+                    Background="{TemplateBinding Background}" md3:ElevationShadow.Elevation="{TemplateBinding wpf:ElevationAssist.Elevation}" />
+            <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter RecognizesAccessKey="True" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}" TextElement.Foreground="{TemplateBinding Foreground}" />
+            </Border>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="wpf:ElevationAssist.Elevation" Value="Dp0">
+              <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Mode" Value="Inverted">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.InverseSurface}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.InverseOnSurface}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="Light">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.LightSurface}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnLightSurface}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="Dark">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.DarkSurface}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnDarkSurface}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="PrimaryLight">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Container}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="PrimaryMid">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnPrimary}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="PrimaryDark">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.OnPrimaryFixedVariant}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.PrimaryFixed}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="SecondaryLight">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="SecondaryMid">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Secondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSecondary}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="SecondaryDark">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.OnSecondaryFixedVariant}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.SecondaryFixed}" />
+      </Trigger>
+      <Trigger Property="Mode" Value="Custom">
+        <Setter Property="Background" Value="{Binding Path=(wpf:ColorZoneAssist.Background), RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Foreground" Value="{Binding Path=(wpf:ColorZoneAssist.Foreground), RelativeSource={RelativeSource Self}}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style TargetType="wpf:ColorZone" BasedOn="{StaticResource MaterialDesignColorZone}" />
+</ResourceDictionary>

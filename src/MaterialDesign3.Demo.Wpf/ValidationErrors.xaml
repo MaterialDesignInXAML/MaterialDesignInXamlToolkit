@@ -1,0 +1,106 @@
+<UserControl x:Class="MaterialDesign3Demo.ValidationErrors"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
+  <StackPanel Margin="16,0,16,16">
+    <TextBlock Margin="0,12,0,8" Style="{StaticResource PageTitleTextBlock}" Text="Validation errors" />
+    <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}"
+               Text="Correct each field to clear its error, or fill all nine examples at once." />
+    <WrapPanel Margin="0,16,0,20">
+      <Button x:Name="FillButton" Margin="0,0,12,8" Style="{StaticResource MaterialDesignFilledButton}"
+              Content="Fill examples" Click="FillExamples" />
+      <Button x:Name="ResetButton" Margin="0,0,20,8" Style="{StaticResource MaterialDesignOutlinedButton}"
+              Content="Reset errors" Click="ResetErrors" />
+      <CheckBox x:Name="PopupErrors" Margin="0,0,0,8" VerticalAlignment="Center" Content="Show errors in a popup on focus" />
+    </WrapPanel>
+    <AdornerDecorator>
+      <StackPanel>
+        <UniformGrid x:Name="Examples" Columns="3" Margin="-12,0" SizeChanged="Examples_SizeChanged">
+          <StackPanel Margin="12,0,12,28">
+            <TextBlock Margin="0,0,0,12" FontWeight="Medium" Text="TextBox" />
+            <TextBox Style="{StaticResource MaterialDesignFilledTextBox}"
+                     md:HintAssist.Hint="Full name"
+                     md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                     md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                     Text="{Binding FullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+          </StackPanel>
+          <StackPanel Margin="12,0,12,28">
+            <TextBlock Margin="0,0,0,12" FontWeight="Medium" Text="PasswordBox" />
+            <PasswordBox Style="{StaticResource MaterialDesignOutlinedRevealPasswordBox}"
+                         md:HintAssist.Hint="Sample access code"
+                         md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                         md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                         md:PasswordBoxAssist.Password="{Binding Code, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+          </StackPanel>
+          <StackPanel Margin="12,0,12,28">
+            <TextBlock Margin="0,0,0,12" FontWeight="Medium" Text="ComboBox" />
+            <ComboBox Style="{StaticResource MaterialDesignFilledComboBox}"
+                      md:HintAssist.Hint="Session"
+                      ItemsSource="{Binding Sessions}"
+                      md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                      md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                      SelectedItem="{Binding Session, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+          </StackPanel>
+          <StackPanel Margin="12,0,12,28">
+            <TextBlock Margin="0,0,0,12" FontWeight="Medium" Text="AutoSuggestBox" />
+            <md:AutoSuggestBox Style="{StaticResource MaterialDesignOutlinedAutoSuggestBox}"
+                               md:HintAssist.Hint="City"
+                               Suggestions="{Binding CitySuggestions}" ShowSuggestionsOnFocus="True"
+                               md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                               md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                               Text="{Binding City, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+          </StackPanel>
+          <StackPanel Margin="12,0,12,28">
+            <TextBlock Margin="0,0,0,12" FontWeight="Medium" Text="DatePicker" />
+            <DatePicker Style="{StaticResource MaterialDesignFilledDatePicker}"
+                        md:HintAssist.Hint="Arrival date"
+                        md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                        md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                        SelectedDate="{Binding Arrival, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+          </StackPanel>
+          <StackPanel Margin="12,0,12,28">
+            <TextBlock Margin="0,0,0,12" FontWeight="Medium" Text="TimePicker" />
+            <md:TimePicker Style="{StaticResource MaterialDesignOutlinedTimePicker}"
+                           md:HintAssist.Hint="Arrival time"
+                           md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                           md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                           SelectedTime="{Binding Time, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+          </StackPanel>
+        </UniformGrid>
+        <UniformGrid x:Name="CardExamples" Columns="{Binding Columns, ElementName=Examples}" Margin="-12,0">
+          <md:Card Margin="12,0,12,16" Padding="16" Style="{StaticResource MaterialDesignElevatedCard}">
+            <StackPanel>
+              <TextBlock Margin="0,0,0,12" FontWeight="Medium" TextWrapping="Wrap" Text="NumericUpDown · elevated card" />
+              <md:NumericUpDown Style="{StaticResource MaterialDesignFilledNumericUpDown}"
+                                md:HintAssist.Hint="Guests"
+                                md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                                md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                                Value="{Binding Guests, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+            </StackPanel>
+          </md:Card>
+          <md:Card Margin="12,0,12,16" Padding="16" Style="{StaticResource MaterialDesignFilledCard}">
+            <StackPanel>
+              <TextBlock Margin="0,0,0,12" FontWeight="Medium" TextWrapping="Wrap" Text="DecimalUpDown · filled card" />
+              <md:DecimalUpDown Style="{StaticResource MaterialDesignOutlinedDecimalUpDown}"
+                                md:HintAssist.Hint="Budget"
+                                md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                                md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                                Value="{Binding Budget, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+            </StackPanel>
+          </md:Card>
+          <md:Card Margin="12,0,12,16" Padding="16" Style="{StaticResource MaterialDesignOutlinedCard}">
+            <StackPanel>
+              <TextBlock Margin="0,0,0,12" FontWeight="Medium" TextWrapping="Wrap" Text="Multiline TextBox · outlined card" />
+              <TextBox Style="{StaticResource MaterialDesignFilledTextBox}"
+                       md:HintAssist.Hint="Notes"
+                       AcceptsReturn="True" TextWrapping="Wrap" MaxLength="120"
+                       md:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                       md:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                       Text="{Binding Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+            </StackPanel>
+          </md:Card>
+        </UniformGrid>
+      </StackPanel>
+    </AdornerDecorator>
+  </StackPanel>
+</UserControl>

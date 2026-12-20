@@ -39,6 +39,12 @@ public partial class MainWindowViewModel : ViewModelBase
             DemoItems.First(x => x.Name == "Fields"),
             DemoItems.First(x => x.Name == "Pickers")
         ];
+        RailDemoItems =
+        [
+            .. MainDemoItems,
+            DemoItems.First(x => x.Name == "Dynamic Color Tool"),
+            DemoItems.First(x => x.Name == "Accessibility")
+        ];
         SelectedItem = DemoItems.FirstOrDefault(di => string.Equals(di.Name, startupPage, StringComparison.CurrentCultureIgnoreCase)) ?? DemoItems.First();
         _demoItemsView = CollectionViewSource.GetDefaultView(DemoItems);
         _demoItemsView.Filter = DemoItemsFilter;
@@ -98,8 +104,16 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    public void NavigateTo(string name)
+    {
+        SearchKeyword = string.Empty;
+        SelectedItem = DemoItems.First(page => page.Name == name);
+        SelectedIndex = DemoItems.IndexOf(SelectedItem);
+    }
+
     public ObservableCollection<DemoItem> DemoItems { get; }
     public ObservableCollection<DemoItem> MainDemoItems { get; }
+    public ObservableCollection<DemoItem> RailDemoItems { get; }
 
     public DemoItem? SelectedItem
     {
@@ -145,6 +159,16 @@ public partial class MainWindowViewModel : ViewModelBase
             unselectedIcon: PackIconKind.PaletteOutline);
 
         yield return new DemoItem(
+            "Color Picker",
+            typeof(ColorPickers),
+            [
+                DocumentationLink.DemoPageLink<ColorPickers>(),
+                DocumentationLink.ApiLink<ColorPicker>()
+            ],
+            selectedIcon: PackIconKind.PaletteSwatch,
+            unselectedIcon: PackIconKind.PaletteSwatchOutline);
+
+        yield return new DemoItem(
             "Color Tool",
             typeof(ColorTool),
             [
@@ -177,7 +201,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.DemoPageLink<Buttons>("Demo View"),
                 DocumentationLink.DemoPageLink<ButtonsViewModel>("Demo View Model"),
                 DocumentationLink.StyleLink("Button"),
-                DocumentationLink.StyleLink("PopupBox"),
+                DocumentationLink.StyleLink("PopupBox", true),
                 DocumentationLink.ApiLink<PopupBox>()
             ],
             selectedIcon: PackIconKind.GestureTapHold,
@@ -193,6 +217,19 @@ public partial class MainWindowViewModel : ViewModelBase
             ],
             selectedIcon: PackIconKind.ToggleSwitch,
             unselectedIcon: PackIconKind.ToggleSwitchOffOutline);
+
+        yield return new DemoItem(
+            "Desktop layout",
+            typeof(DesktopLayout),
+            [
+                DocumentationLink.DemoPageLink<DesktopLayout>(),
+                DocumentationLink.StyleLink("GridSplitter"),
+                DocumentationLink.StyleLink("StatusBar"),
+                DocumentationLink.StyleLink("Label"),
+                DocumentationLink.StyleLink("Hyperlink")
+            ],
+            selectedIcon: PackIconKind.DockTop,
+            unselectedIcon: PackIconKind.DockTop);
 
         yield return new DemoItem(
             "Rating Bar",
@@ -216,6 +253,27 @@ public partial class MainWindowViewModel : ViewModelBase
             unselectedIcon: PackIconKind.PencilOutline);
 
         yield return new DemoItem(
+            "Validation errors",
+            typeof(ValidationErrors),
+            [
+                DocumentationLink.DemoPageLink<ValidationErrors>(),
+                DocumentationLink.DemoPageLink<ValidationErrorsViewModel>("Demo View Model"),
+                DocumentationLink.StyleLink("ValidationErrorTemplate")
+            ],
+            selectedIcon: PackIconKind.TextBoxCheck,
+            unselectedIcon: PackIconKind.TextBoxCheckOutline);
+
+        yield return new DemoItem(
+            "Suggestions and scrolling",
+            typeof(SuggestionsAndScrolling),
+            [
+                DocumentationLink.DemoPageLink<SuggestionsAndScrolling>(),
+                DocumentationLink.ApiLink<AutoSuggestBox>()
+            ],
+            selectedIcon: PackIconKind.Magnify,
+            unselectedIcon: PackIconKind.Magnify);
+
+        yield return new DemoItem(
             "Fields line up",
             typeof(FieldsLineUp),
             [
@@ -229,7 +287,7 @@ public partial class MainWindowViewModel : ViewModelBase
             typeof(ComboBoxes),
             [
                 DocumentationLink.DemoPageLink<ComboBoxes>(),
-                DocumentationLink.StyleLink("ComboBox")
+                DocumentationLink.StyleLink("ComboBox", true)
             ],
             selectedIcon: PackIconKind.CheckboxMarked,
             unselectedIcon: PackIconKind.CheckboxMarkedOutline);
@@ -251,7 +309,7 @@ public partial class MainWindowViewModel : ViewModelBase
             typeof(Sliders),
             [
                 DocumentationLink.DemoPageLink<Sliders>(),
-                DocumentationLink.StyleLink("Slider")
+                DocumentationLink.StyleLink("Slider", true)
             ],
             selectedIcon: PackIconKind.TuneVariant,
             unselectedIcon: PackIconKind.TuneVariant);
@@ -264,8 +322,32 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.StyleLink("Chip"),
                 DocumentationLink.ApiLink<Chip>()
             ],
-            selectedIcon: PackIconKind.None,
-            unselectedIcon: PackIconKind.None);
+            selectedIcon: PackIconKind.LabelMultiple,
+            unselectedIcon: PackIconKind.LabelMultipleOutline);
+
+        yield return new DemoItem(
+            "Tabs",
+            typeof(Tabs),
+            [
+                DocumentationLink.DemoPageLink<Tabs>(),
+                DocumentationLink.StyleLink("TabControl", true)
+            ],
+            selectedIcon: PackIconKind.Tab,
+            unselectedIcon: PackIconKind.TabUnselected);
+
+        yield return new DemoItem(
+            "Accessibility",
+            typeof(AccessibilityChecks),
+            [DocumentationLink.DemoPageLink<AccessibilityChecks>()],
+            selectedIcon: PackIconKind.Keyboard,
+            unselectedIcon: PackIconKind.KeyboardOutline);
+
+        yield return new DemoItem(
+            "Design tokens",
+            typeof(DesignTokens),
+            [DocumentationLink.DemoPageLink<DesignTokens>()],
+            selectedIcon: PackIconKind.FormatListBulleted,
+            unselectedIcon: PackIconKind.FormatListBulleted);
 
         yield return new DemoItem(
             "Typography",
@@ -275,17 +357,14 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.StyleLink("TextBlock", true)
             ],
             selectedIcon: PackIconKind.FormatSize,
-            unselectedIcon: PackIconKind.FormatTitle)
-        {
-            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Auto
-        };
+            unselectedIcon: PackIconKind.FormatTitle);
 
         yield return new DemoItem(
             "Cards",
             typeof(Cards),
             [
                 DocumentationLink.DemoPageLink<Cards>(),
-                DocumentationLink.StyleLink("Card"),
+                DocumentationLink.StyleLink("Card", true),
                 DocumentationLink.ApiLink<Card>()
             ],
             selectedIcon: PackIconKind.Card,
@@ -333,8 +412,9 @@ public partial class MainWindowViewModel : ViewModelBase
             [
                 DocumentationLink.DemoPageLink<Lists>("Demo View"),
                 DocumentationLink.DemoPageLink<ListsAndGridsViewModel>("Demo View Model", "Domain"),
-                DocumentationLink.StyleLink("ListBox"),
-                DocumentationLink.StyleLink("ListView")
+                DocumentationLink.StyleLink("ListBox", true),
+                DocumentationLink.StyleLink("Badged", true),
+                DocumentationLink.StyleLink("Separator", true)
             ],
             selectedIcon: PackIconKind.FormatListBulletedSquare,
             unselectedIcon: PackIconKind.FormatListCheckbox);
@@ -386,7 +466,7 @@ public partial class MainWindowViewModel : ViewModelBase
             typeof(MenusAndToolBars),
             [
                 DocumentationLink.DemoPageLink<MenusAndToolBars>(),
-                DocumentationLink.StyleLink("Menu"),
+                DocumentationLink.StyleLink("Menu", true),
                 DocumentationLink.StyleLink("ToolBar")
             ],
             selectedIcon: PackIconKind.DotsHorizontalCircle,
@@ -397,10 +477,21 @@ public partial class MainWindowViewModel : ViewModelBase
             typeof(Progress),
             [
                 DocumentationLink.DemoPageLink<Progress>(),
-                DocumentationLink.StyleLink("ProgressBar")
+                DocumentationLink.StyleLink("ProgressBar", true)
             ],
             selectedIcon: PackIconKind.ProgressClock,
             unselectedIcon: PackIconKind.ProgressClock);
+
+        yield return new DemoItem(
+            "Top App Bars",
+            typeof(TopAppBars),
+            [
+                DocumentationLink.DemoPageLink<TopAppBars>(),
+                DocumentationLink.StyleLink("TopAppBar", true),
+                DocumentationLink.ApiLink<TopAppBar>()
+            ],
+            selectedIcon: PackIconKind.DockTop,
+            unselectedIcon: PackIconKind.DockTop);
 
         yield return new DemoItem(
             "Navigation Rail",
@@ -410,10 +501,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.StyleLink("NavigationRail", true),
             ],
             selectedIcon: PackIconKind.NavigationVariant,
-            unselectedIcon: PackIconKind.NavigationVariantOutline)
-        {
-            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Auto
-        };
+            unselectedIcon: PackIconKind.NavigationVariantOutline);
 
         yield return new DemoItem(
             "Navigation Bar",
@@ -423,10 +511,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.StyleLink("NavigationBar", true),
             ],
             selectedIcon: PackIconKind.NavigationVariant,
-            unselectedIcon: PackIconKind.NavigationVariantOutline)
-        {
-            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Auto
-        };
+            unselectedIcon: PackIconKind.NavigationVariantOutline);
 
         yield return new DemoItem(
             "Dialogs",
@@ -438,16 +523,14 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.ApiLink<DialogHost>()
             ],
             selectedIcon: PackIconKind.CommentAlert,
-            unselectedIcon: PackIconKind.CommentAlertOutline)
-        {
-            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Auto
-        };
+            unselectedIcon: PackIconKind.CommentAlertOutline);
 
         yield return new DemoItem(
             "Drawer",
             typeof(Drawers),
             [
                 DocumentationLink.DemoPageLink<Drawers>("Demo View"),
+                DocumentationLink.StyleLink("NavigationDrawer", true),
                 DocumentationLink.ApiLink<DrawerHost>()
             ],
             selectedIcon: PackIconKind.ExpandAll,
@@ -459,15 +542,12 @@ public partial class MainWindowViewModel : ViewModelBase
             [
                 DocumentationLink.WikiLink("Snackbar", "Snackbar"),
                 DocumentationLink.DemoPageLink<Snackbars>(),
-                DocumentationLink.StyleLink("Snackbar"),
+                DocumentationLink.StyleLink("Snackbar", true),
                 DocumentationLink.ApiLink<Snackbar>(),
                 DocumentationLink.ApiLink<ISnackbarMessageQueue>()
             ],
             selectedIcon: PackIconKind.InformationCircle,
-            unselectedIcon: PackIconKind.InformationCircleOutline)
-        {
-            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Auto
-        };
+            unselectedIcon: PackIconKind.InformationCircleOutline);
 
         yield return new DemoItem(
             "Transitions",
@@ -488,7 +568,7 @@ public partial class MainWindowViewModel : ViewModelBase
             [
                 DocumentationLink.DemoPageLink<Elevation>(),
                 DocumentationLink.StyleLink("Shadows"),
-                DocumentationLink.SpecsLink("https://material.io/design/environment/elevation.html", "Elevation")
+                DocumentationLink.SpecsLink("https://m3.material.io/styles/elevation/overview", "Elevation")
             ],
             selectedIcon: PackIconKind.BoxShadow,
             unselectedIcon: PackIconKind.BoxShadow);
@@ -497,7 +577,8 @@ public partial class MainWindowViewModel : ViewModelBase
             "ToolTips",
             typeof(ToolTips),
             [
-                DocumentationLink.DemoPageLink<PopupBox>(),
+                DocumentationLink.DemoPageLink<ToolTips>(),
+                DocumentationLink.StyleLink("ToolTip", true),
                 DocumentationLink.DemoPageLink<ToolTipsViewModel>("Demo View Model", "Domain"),
             ],
             selectedIcon: PackIconKind.Tooltip,

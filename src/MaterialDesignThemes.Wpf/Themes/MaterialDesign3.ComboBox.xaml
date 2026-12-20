@@ -1,0 +1,142 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:motion3="clr-namespace:MaterialDesignThemes.Wpf.Transitions"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:internal="clr-namespace:MaterialDesignThemes.Wpf.Internal"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ComboBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Menu.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <ControlTemplate x:Key="MaterialDesign3.DropDownTemplate" TargetType="ContentControl">
+    <Grid MinWidth="{Binding ContentMinWidth, RelativeSource={RelativeSource AncestorType=wpf:ComboBoxPopup}}"
+          Margin="{Binding ContentMargin, RelativeSource={RelativeSource AncestorType=wpf:ComboBoxPopup}}">
+      <Border Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}" CornerRadius="4"
+              Effect="{DynamicResource MaterialDesign3.Shadow.Level2}" />
+      <ContentPresenter Margin="0,8" />
+    </Grid>
+  </ControlTemplate>
+
+  <Style x:Key="MaterialDesignComboBoxItemStyle" TargetType="ComboBoxItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Grid Background="{TemplateBinding Background}">
+            <Border x:Name="StateLayer" Background="{TemplateBinding Foreground}" Opacity="0" />
+            <wpf:Ripple x:Name="Ripple" Padding="{TemplateBinding Padding}" Focusable="False"
+                        Feedback="{TemplateBinding Foreground}"
+                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
+              <ContentPresenter />
+            </wpf:Ripple>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+              <Setter TargetName="StateLayer" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Focus}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="StateLayer" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Hover}" />
+            </Trigger>
+            <Trigger SourceName="Ripple" Property="motion3:MaterialDesign3StateManager.IsRippling" Value="True">
+              <Setter TargetName="StateLayer" Property="Opacity" Value="0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="StateLayer" Property="Opacity" Value="0" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container}" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}" />
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+        <Setter Property="Opacity" Value="{StaticResource MaterialDesign3.State.DisabledContent}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignComboBoxItemSelectedCollapsedStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource MaterialDesignComboBoxItemStyle}">
+    <Style.Triggers>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Visibility" Value="Collapsed" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignComboBox" TargetType="ComboBox" BasedOn="{internal:TextFieldStyle MaterialDesignComboBoxBase, MaterialDesign3.FieldValidation}">
+    <!-- Keep the shared editable field, validation and clear-button logic on the MD3 palette. -->
+    <Style.Resources>
+      <SolidColorBrush x:Key="MaterialDesign.Brush.Primary" Color="{DynamicResource MaterialDesign3.Color.Primary}" />
+      <SolidColorBrush x:Key="MaterialDesign.Brush.Error" Color="{DynamicResource MaterialDesign3.Color.Error}" />
+      <SolidColorBrush x:Key="MaterialDesign.Brush.Foreground" Color="{DynamicResource MaterialDesign3.Color.OnSurface}" />
+      <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.DropDown.Background" Color="{DynamicResource MaterialDesign3.Color.SurfaceContainer}" />
+      <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.HoverBackground" Color="{DynamicResource MaterialDesign3.Color.SurfaceContainer}" />
+      <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.HoverBorder" Color="{DynamicResource MaterialDesign3.Color.OnSurface}" />
+      <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.OutlineInactiveBorder" Color="{DynamicResource MaterialDesign3.Color.OnSurface}" Opacity="0.12" />
+      <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.Disabled" Color="{DynamicResource MaterialDesign3.Color.OnSurface}" Opacity="0.38" />
+    </Style.Resources>
+    <Setter Property="wpf:HintAssist.HelperTextFontSize" Value="12" />
+    <Setter Property="wpf:ComboBoxAssist.DropDownTemplate" Value="{StaticResource MaterialDesign3.DropDownTemplate}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignComboBoxItemStyle}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Outline}" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+    <Setter Property="wpf:HintAssist.Foreground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+    <Setter Property="wpf:TextFieldAssist.UnderlineBrush" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+    <Style.Triggers>
+      <Trigger Property="wpf:ComboBoxAssist.ShowSelectedItem" Value="False">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignComboBoxItemSelectedCollapsedStyle}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignFloatingHintComboBox"
+         TargetType="{x:Type ComboBox}"
+         BasedOn="{StaticResource MaterialDesignComboBox}">
+    <Setter Property="wpf:HintAssist.IsFloating" Value="True" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="wpf:HintAssist.FloatingScale" Value="0.75" />
+    <Setter Property="Padding" Value="0,16,0,4" />
+  </Style>
+
+  <Style x:Key="MaterialDesignFilledComboBox"
+         TargetType="{x:Type ComboBox}"
+         BasedOn="{StaticResource MaterialDesignFloatingHintComboBox}">
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.SurfaceContainerHighest}" />
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Padding" Value="16,21,12,5" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="wpf:TextFieldAssist.HasFilledTextField" Value="True" />
+    <Setter Property="wpf:TextFieldAssist.TextFieldCornerRadius" Value="4,4,0,0" />
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="MaterialDesignOutlinedComboBox"
+         TargetType="ComboBox"
+         BasedOn="{StaticResource MaterialDesignFloatingHintComboBox}">
+    <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Outline}" />
+    <Setter Property="BorderThickness" Value="{x:Static wpf:Constants.DefaultOutlinedBorderInactiveThickness}" />
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Padding" Value="15,15,11,15" />
+    <Setter Property="wpf:TextFieldAssist.HasOutlinedTextField" Value="True" />
+    <Setter Property="wpf:TextFieldAssist.TextFieldCornerRadius" Value="4" />
+  </Style>
+</ResourceDictionary>

@@ -14,6 +14,15 @@ public partial class Buttons
     private void ButtonBase_OnClick(object sender, RoutedEventArgs e)
         => Debug.WriteLine("Just checking we haven't suppressed the button.");
 
+    private void SplitAction_OnClick(object sender, RoutedEventArgs e)
+        => SplitActionResult.Text = $"Selected action: {((System.Windows.Controls.Button)sender).Content}";
+
+    private void ToolbarAction_OnClick(object sender, RoutedEventArgs e)
+    {
+        var button = (System.Windows.Controls.Button)sender;
+        ToolbarActionResult.Text = $"Selected action: {button.ToolTip ?? button.Content}";
+    }
+
     private void PopupBox_OnOpened(object sender, RoutedEventArgs e)
         => Debug.WriteLine("Just making sure the popup has opened.");
 

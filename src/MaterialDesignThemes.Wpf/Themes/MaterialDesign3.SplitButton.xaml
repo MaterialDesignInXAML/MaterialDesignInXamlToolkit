@@ -1,0 +1,268 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.PopupBox.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <!-- The trailing button already supplies its own ripple, state layer and disabled appearance. -->
+  <ControlTemplate x:Key="MaterialDesign3.SplitButtonPopup" TargetType="{x:Type wpf:PopupBox}">
+    <ControlTemplate.Resources>
+      <converters:ElevationMarginConverter x:Key="PopupMargin" />
+    </ControlTemplate.Resources>
+    <Grid>
+      <ToggleButton x:Name="PART_Toggle"
+                    Content="{TemplateBinding ToggleContent}"
+                    Focusable="False"
+                    IsChecked="{Binding IsPopupOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                    Style="{x:Null}">
+        <ToggleButton.Template>
+          <ControlTemplate TargetType="{x:Type ToggleButton}">
+            <ContentPresenter />
+          </ControlTemplate>
+        </ToggleButton.Template>
+      </ToggleButton>
+      <wpf:PopupEx x:Name="PART_Popup"
+                   AllowsTransparency="True"
+                   CustomPopupPlacementCallback="{Binding PopupPlacementMethod, RelativeSource={RelativeSource TemplatedParent}}"
+                   IsOpen="{Binding IsPopupOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                   Placement="Custom"
+                   PlacementTarget="{TemplateBinding PlacementTarget}"
+                   PopupAnimation="{TemplateBinding PopupAnimation}">
+        <wpf:Card Margin="{TemplateBinding PopupElevation, Converter={StaticResource PopupMargin}}"
+                  Padding="0,8"
+                  wpf:ElevationAssist.Elevation="{TemplateBinding PopupElevation}"
+                  Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainer}"
+                  Content="{TemplateBinding PopupContent}"
+                  Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}"
+                  UniformCornerRadius="{TemplateBinding PopupUniformCornerRadius}">
+          <wpf:Card.Resources>
+            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignPopupBoxButton}" />
+            <Style TargetType="Separator" BasedOn="{StaticResource MaterialDesign3.MenuSeparator}" />
+          </wpf:Card.Resources>
+        </wpf:Card>
+      </wpf:PopupEx>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger Property="wpf:TransitionAssist.DisableTransitions" Value="True">
+        <Setter TargetName="PART_Popup" Property="PopupAnimation" Value="None" />
+      </Trigger>
+      <DataTrigger Binding="{Binding Path=(SystemParameters.ClientAreaAnimation), Mode=OneWay}" Value="False">
+        <Setter TargetName="PART_Popup" Property="PopupAnimation" Value="None" />
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <Style x:Key="MaterialDesignSplitButton" TargetType="{x:Type wpf:SplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignFilledButton}" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="16,0,12,0" />
+    <Setter Property="PopupElevation" Value="{StaticResource MaterialDesign3.Elevation.Level2}" />
+    <Setter Property="PopupUniformCornerRadius" Value="4" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="wpf:ButtonAssist.CornerRadius" Value="{StaticResource MaterialDesign3.Shape.Button}" />
+    <Setter Property="SplitContentTemplate">
+      <Setter.Value>
+        <DataTemplate>
+          <wpf:PackIcon x:Name="Chevron" Width="22" Height="22" Kind="ChevronDown" />
+          <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsPopupOpen, RelativeSource={RelativeSource AncestorType=wpf:PopupBox}}" Value="True">
+              <Setter TargetName="Chevron" Property="Kind" Value="ChevronUp" />
+            </DataTrigger>
+          </DataTemplate.Triggers>
+        </DataTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type wpf:SplitButton}">
+          <ControlTemplate.Resources>
+            <converters:CornerRadiusCloneConverter x:Key="Leading" FixedTopRight="4" FixedBottomRight="4" />
+            <converters:CornerRadiusCloneConverter x:Key="Trailing" FixedTopLeft="4" FixedBottomLeft="4" />
+            <converters:CornerRadiusCloneConverter x:Key="LeadingActive" FixedTopRight="12" FixedBottomRight="12" />
+            <converters:CornerRadiusCloneConverter x:Key="TrailingActive" FixedTopLeft="12" FixedBottomLeft="12" />
+          </ControlTemplate.Resources>
+          <Grid x:Name="OuterGrid">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="2" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="PART_LeftButton"
+                    Height="{TemplateBinding Height}"
+                    Padding="{TemplateBinding Padding}"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                    wpf:ButtonAssist.CornerRadius="{TemplateBinding wpf:ButtonAssist.CornerRadius, Converter={StaticResource Leading}}"
+                    Command="{TemplateBinding Command}"
+                    CommandParameter="{TemplateBinding CommandParameter}"
+                    CommandTarget="{TemplateBinding CommandTarget}"
+                    Content="{TemplateBinding Content}"
+                    ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                    FontSize="{TemplateBinding FontSize}"
+                    FontWeight="{TemplateBinding FontWeight}"
+                    Style="{TemplateBinding ButtonStyle}" />
+            <wpf:PopupBox x:Name="PART_PopupBox"
+                          Grid.Column="2"
+                          IsTabStop="False"
+                          PlacementMode="{TemplateBinding PopupPlacementMode}"
+                          PlacementTarget="{Binding ElementName=OuterGrid}"
+                          PopupElevation="{TemplateBinding PopupElevation}"
+                          PopupUniformCornerRadius="{TemplateBinding PopupUniformCornerRadius}"
+                          Template="{StaticResource MaterialDesign3.SplitButtonPopup}">
+              <wpf:PopupBox.ToggleContent>
+                <Button x:Name="PART_RightButton"
+                        MinWidth="48"
+                        Height="{TemplateBinding Height}"
+                        Padding="13,0"
+                        wpf:ButtonAssist.CornerRadius="{TemplateBinding wpf:ButtonAssist.CornerRadius, Converter={StaticResource Trailing}}"
+                        AutomationProperties.Name="More options"
+                        Content="{TemplateBinding SplitContent}"
+                        ContentStringFormat="{TemplateBinding SplitContentStringFormat}"
+                        ContentTemplate="{TemplateBinding SplitContentTemplate}"
+                        ContentTemplateSelector="{TemplateBinding SplitContentTemplateSelector}"
+                        Style="{TemplateBinding ButtonStyle}" />
+              </wpf:PopupBox.ToggleContent>
+              <wpf:PopupBox.PopupContent>
+                <ContentControl Content="{TemplateBinding PopupContent}"
+                                ContentStringFormat="{TemplateBinding PopupContentStringFormat}"
+                                ContentTemplate="{TemplateBinding PopupContentTemplate}"
+                                ContentTemplateSelector="{TemplateBinding PopupContentTemplateSelector}"
+                                Focusable="False"
+                                Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}" />
+              </wpf:PopupBox.PopupContent>
+            </wpf:PopupBox>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger SourceName="PART_LeftButton" Property="IsMouseOver" Value="True">
+              <Setter TargetName="PART_LeftButton" Property="wpf:ButtonAssist.CornerRadius"
+                      Value="{Binding Path=(wpf:ButtonAssist.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource LeadingActive}}" />
+            </Trigger>
+            <Trigger SourceName="PART_LeftButton" Property="IsPressed" Value="True">
+              <Setter TargetName="PART_LeftButton" Property="wpf:ButtonAssist.CornerRadius"
+                      Value="{Binding Path=(wpf:ButtonAssist.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource LeadingActive}}" />
+            </Trigger>
+            <Trigger SourceName="PART_RightButton" Property="IsMouseOver" Value="True">
+              <Setter TargetName="PART_RightButton" Property="wpf:ButtonAssist.CornerRadius"
+                      Value="{Binding Path=(wpf:ButtonAssist.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource TrailingActive}}" />
+            </Trigger>
+            <Trigger SourceName="PART_RightButton" Property="IsPressed" Value="True">
+              <Setter TargetName="PART_RightButton" Property="wpf:ButtonAssist.CornerRadius"
+                      Value="{Binding Path=(wpf:ButtonAssist.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource TrailingActive}}" />
+            </Trigger>
+            <Trigger SourceName="PART_PopupBox" Property="IsPopupOpen" Value="True">
+              <Setter TargetName="PART_RightButton" Property="wpf:ButtonAssist.CornerRadius" Value="{StaticResource MaterialDesign3.Shape.Button}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="MaterialDesignFilledSplitButton" TargetType="{x:Type wpf:SplitButton}" BasedOn="{StaticResource MaterialDesignSplitButton}" />
+
+  <Style x:Key="MaterialDesignFilledTonalSplitButton" TargetType="{x:Type wpf:SplitButton}" BasedOn="{StaticResource MaterialDesignSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignFilledTonalButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignElevatedSplitButton" TargetType="{x:Type wpf:SplitButton}" BasedOn="{StaticResource MaterialDesignSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignElevatedButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignOutlinedSplitButton" TargetType="{x:Type wpf:SplitButton}" BasedOn="{StaticResource MaterialDesignSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignOutlinedButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignRaisedSplitButton" TargetType="{x:Type wpf:SplitButton}" BasedOn="{StaticResource MaterialDesignFilledSplitButton}" />
+  <Style x:Key="MaterialDesignPaperSplitButton" TargetType="{x:Type wpf:SplitButton}" BasedOn="{StaticResource MaterialDesignElevatedSplitButton}" />
+  <Style x:Key="MaterialDesignFlatSplitButton" TargetType="{x:Type wpf:SplitButton}" BasedOn="{StaticResource MaterialDesignFilledTonalSplitButton}" />
+
+  <!-- Keep both segments on the same MD3 button style, including filled backgrounds for flat split buttons. -->
+  <Style x:Key="MaterialDesignRaisedLightSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignRaisedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedLightButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignRaisedDarkSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignRaisedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedDarkButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignRaisedSecondarySplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignRaisedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedSecondaryButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignRaisedSecondaryLightSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignRaisedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedSecondaryLightButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignRaisedSecondaryDarkSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignRaisedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedSecondaryDarkButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignFlatLightSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignFlatSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedLightButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignFlatDarkSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignFlatSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedDarkButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignFlatSecondarySplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignFlatSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedSecondaryButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignFlatSecondaryLightSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignFlatSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedSecondaryLightButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignFlatSecondaryDarkSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignFlatSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignRaisedSecondaryDarkButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignOutlinedLightSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignOutlinedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignOutlinedLightButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignOutlinedDarkSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignOutlinedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignOutlinedDarkButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignOutlinedSecondarySplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignOutlinedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignOutlinedSecondaryButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignOutlinedSecondaryLightSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignOutlinedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignOutlinedSecondaryLightButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignOutlinedSecondaryDarkSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignOutlinedSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignOutlinedSecondaryDarkButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignPaperLightSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignPaperSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignPaperLightButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignPaperDarkSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignPaperSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignPaperDarkButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignPaperSecondarySplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignPaperSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignPaperSecondaryButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignPaperSecondaryLightSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignPaperSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignPaperSecondaryLightButton}" />
+  </Style>
+
+  <Style x:Key="MaterialDesignPaperSecondaryDarkSplitButton" TargetType="wpf:SplitButton" BasedOn="{StaticResource MaterialDesignPaperSplitButton}">
+    <Setter Property="ButtonStyle" Value="{StaticResource MaterialDesignPaperSecondaryDarkButton}" />
+  </Style>
+</ResourceDictionary>

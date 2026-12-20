@@ -8,26 +8,29 @@
              d:DesignHeight="800"
              d:DesignWidth="600"
              mc:Ignorable="d">
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBlock.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ToggleButton.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-  </UserControl.Resources>
   <StackPanel>
-    <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}" Text="Colour Zones" />
+    <TextBlock Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}" Text="Colour Zones" />
+    <WrapPanel Margin="0,16,0,8">
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="Standard">Standard</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="Inverted">Inverted</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="Light">Light</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="Dark">Dark</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="PrimaryLight">Primary Light</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="PrimaryMid">Primary Mid</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="PrimaryDark">Primary Dark</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="SecondaryLight">Secondary Light</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="SecondaryMid">Secondary Mid</materialDesign:ColorZone>
+      <materialDesign:ColorZone Margin="0,0,8,8" Padding="16,12" CornerRadius="12" Mode="SecondaryDark">Secondary Dark</materialDesign:ColorZone>
+    </WrapPanel>
 
     <TextBlock MaxWidth="800"
                Margin="0,16,0,0"
                HorizontalAlignment="Left"
-               Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+               Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                Text="The ColorZone control allows you to easily define striking blocks of colour to give your application extra clarity and style, whilst still remaining within the bounds of your Material Design palette."
                TextWrapping="Wrap" />
     <TextBlock Margin="0,16,0,2"
-               Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+               Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                Text="Invert the basic paper/body colours." />
 
     <smtx:XamlDisplay UniqueKey="color_zones_inverted">
@@ -42,33 +45,33 @@
             </ListBox>
           </materialDesign:PopupBox>
 
-          <StackPanel Orientation="Horizontal">
-            <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+          <WrapPanel>
+            <ToggleButton AutomationProperties.Name="Toggle menu" Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
 
             <TextBlock Margin="16,0,0,0"
                        VerticalAlignment="Center"
                        Text="Material Design In XAML Toolkit" />
-          </StackPanel>
+          </WrapPanel>
         </DockPanel>
       </materialDesign:ColorZone>
     </smtx:XamlDisplay>
     <TextBlock Margin="0,16,0,2"
-               Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+               Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                Text="Use primary light background and foreground colours." />
 
     <smtx:XamlDisplay UniqueKey="color_zones_primary_light">
       <materialDesign:ColorZone Padding="16" Mode="PrimaryLight">
-        <StackPanel Orientation="Horizontal">
-          <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+        <WrapPanel>
+          <ToggleButton AutomationProperties.Name="Toggle menu" Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
 
           <TextBlock Margin="16,0,0,0"
                      VerticalAlignment="Center"
                      Text="Material Design In XAML Toolkit" />
-        </StackPanel>
+        </WrapPanel>
       </materialDesign:ColorZone>
     </smtx:XamlDisplay>
     <TextBlock Margin="0,16,0,2"
-               Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+               Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                Text="Use primary mid colours, and nest colour zones!" />
 
     <smtx:XamlDisplay UniqueKey="color_zones_primary_mid">
@@ -78,13 +81,13 @@
                         DockPanel.Dock="Right"
                         Style="{StaticResource MaterialDesignSwitchSecondaryToggleButton}" />
 
-          <StackPanel materialDesign:RippleAssist.IsCentered="True" Orientation="Horizontal">
-            <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+          <WrapPanel materialDesign:RippleAssist.IsCentered="True">
+            <ToggleButton AutomationProperties.Name="Toggle menu" Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
 
             <ComboBox Margin="8,0,0,0"
                       materialDesign:ColorZoneAssist.Mode="Standard"
-                      materialDesign:TextFieldAssist.UnderlineBrush="{DynamicResource MaterialDesign.Brush.Background}"
-                      BorderBrush="{DynamicResource MaterialDesign.Brush.Background}"
+                      materialDesign:TextFieldAssist.UnderlineBrush="{DynamicResource MaterialDesign3.Brush.OnPrimary}"
+                      BorderBrush="{DynamicResource MaterialDesign3.Brush.OnPrimary}"
                       BorderThickness="0"
                       SelectedIndex="0">
               <ComboBoxItem Content="Android" />
@@ -105,7 +108,7 @@
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Button Style="{StaticResource MaterialDesignToolButton}">
+                <Button AutomationProperties.Name="Search" Style="{StaticResource MaterialDesignToolButton}">
                   <materialDesign:PackIcon Kind="Search" Opacity=".56" />
                 </Button>
 
@@ -117,25 +120,24 @@
                          materialDesign:TextFieldAssist.DecorationVisibility="Hidden"
                          BorderThickness="0" />
 
-                <Button Grid.Column="2" Style="{StaticResource MaterialDesignToolButton}">
-                  <materialDesign:PackIcon Margin="8,0,0,0"
-                                           Kind="Microphone"
+                <Button Grid.Column="2" AutomationProperties.Name="Voice search" Style="{StaticResource MaterialDesignToolButton}">
+                  <materialDesign:PackIcon Kind="Microphone"
                                            Opacity=".56" />
                 </Button>
               </Grid>
             </materialDesign:ColorZone>
 
             <Button Margin="8,0,0,0"
-                    Panel.ZIndex="0"
+                    Panel.ZIndex="0" AutomationProperties.Name="Send"
                     Style="{StaticResource MaterialDesignToolForegroundButton}">
               <materialDesign:PackIcon Kind="Send" />
             </Button>
-          </StackPanel>
+          </WrapPanel>
         </DockPanel>
       </materialDesign:ColorZone>
     </smtx:XamlDisplay>
     <TextBlock Margin="0,16,0,2"
-               Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+               Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                Text="Add in a corner radius and shadow." />
 
     <smtx:XamlDisplay Padding="10" UniqueKey="color_zones_primary_dark">
@@ -144,43 +146,43 @@
                                 ClipToBounds="False"
                                 CornerRadius="10"
                                 Mode="PrimaryDark">
-        <StackPanel Orientation="Horizontal">
-          <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+        <WrapPanel>
+          <ToggleButton AutomationProperties.Name="Toggle menu" Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
 
           <TextBlock Margin="16,0,0,0"
                      VerticalAlignment="Center"
                      Text="Material Design In XAML Toolkit" />
-        </StackPanel>
+        </WrapPanel>
       </materialDesign:ColorZone>
     </smtx:XamlDisplay>
     <TextBlock Margin="0,16,0,2"
-               Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+               Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
                Text="Use secondary mid background and foreground colours." />
 
     <smtx:XamlDisplay UniqueKey="color_zones_secondary_mid">
       <materialDesign:ColorZone Padding="16" Mode="SecondaryMid">
-        <StackPanel Orientation="Horizontal">
-          <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+        <WrapPanel>
+          <ToggleButton AutomationProperties.Name="Toggle menu" Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
 
           <TextBlock Margin="16,0,0,0"
                      VerticalAlignment="Center"
                      Text="Material Design In XAML Toolkit" />
-        </StackPanel>
+        </WrapPanel>
       </materialDesign:ColorZone>
     </smtx:XamlDisplay>
     <TextBlock Margin="0,16,0,2"
-               Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
-               Text="Use custom background and foreground colours. Disabled ClipToBounds" />
+               Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
+               TextWrapping="Wrap" Text="Use custom background and foreground colours. Disabled ClipToBounds" />
 
     <smtx:XamlDisplay UniqueKey="color_zones_custom">
       <materialDesign:ColorZone Padding="16"
-                                Background="Black"
+                                materialDesign:ColorZoneAssist.Background="{DynamicResource MaterialDesign.Brush.Tertiary.Container}"
                                 ClipToBounds="False"
-                                Foreground="White"
-                                Mode="Custom">
+                                materialDesign:ColorZoneAssist.Foreground="{DynamicResource MaterialDesign.Brush.Tertiary.Container.Foreground}"
+                                materialDesign:ColorZoneAssist.Mode="Custom">
 
-        <StackPanel Orientation="Horizontal">
-          <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+        <WrapPanel>
+          <ToggleButton AutomationProperties.Name="Toggle menu" Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
 
           <TextBlock Margin="16,0"
                      VerticalAlignment="Center"
@@ -189,7 +191,7 @@
           <materialDesign:Badged VerticalAlignment="Center" Badge="123">
             <Button Content="Some action" />
           </materialDesign:Badged>
-        </StackPanel>
+        </WrapPanel>
       </materialDesign:ColorZone>
     </smtx:XamlDisplay>
   </StackPanel>

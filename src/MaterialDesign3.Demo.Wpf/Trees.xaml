@@ -11,16 +11,6 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
 
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.PopupBox.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBlock.xaml" />
-      </ResourceDictionary.MergedDictionaries>
-    </ResourceDictionary>
-  </UserControl.Resources>
-
   <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
     <Grid>
       <Grid.ColumnDefinitions>
@@ -35,7 +25,7 @@
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <TextBlock Style="{StaticResource MaterialDesignHeadline6TextBlock}" Text="Basic Tree View:" />
+      <TextBlock Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Text="Basic Tree View:" />
 
       <smtx:XamlDisplay Grid.Row="1"
                         Grid.Column="0"
@@ -64,7 +54,7 @@
             <TreeViewItem Header="Strawberry" />
           </TreeViewItem>
 
-          <TreeViewItem Header="OS" IsExpanded="True">
+          <TreeViewItem Header="OS" IsExpanded="True" IsSelected="True">
             <TreeViewItem Header="Amiga" />
             <TreeViewItem>
               <TreeViewItem.Header>
@@ -111,7 +101,7 @@
 
       <TextBlock Grid.Column="1"
                  Margin="32,0,0,0"
-                 Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                 Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
                  Text="MVVM/Binding:" />
 
       <smtx:XamlDisplay Grid.Row="1"
@@ -175,7 +165,7 @@
         </Grid>
       </smtx:XamlDisplay>
 
-      <TextBlock Style="{StaticResource MaterialDesignHeadline6TextBlock}" Text="Multi-Select Tree View:"
+      <TextBlock Style="{StaticResource MaterialDesignTitleLargeTextBlock}" Text="Multi-Select Tree View:"
                  Grid.Column="2"/>
       <smtx:XamlDisplay Grid.Row="1"
                         Grid.Column="2"
@@ -194,11 +184,13 @@
 
           </materialDesign:TreeListView>
           <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
-            <Button Command="{Binding AddListTreeItemCommand}"
+            <Button AutomationProperties.Name="Add an item" Command="{Binding AddListTreeItemCommand}"
+                    Style="{StaticResource MaterialDesignFilledIconButton}"
                     ToolTip="Add an item"
                     Content="{materialDesign:PackIcon Kind=Add}"/>
 
-            <Button Command="{Binding RemoveListTreeItemCommand}"
+            <Button AutomationProperties.Name="Remove selected items" Command="{Binding RemoveListTreeItemCommand}"
+                    Style="{StaticResource MaterialDesignFilledIconButton}"
                     ToolTip="Remove selected item(s)"
                     Content="{materialDesign:PackIcon Kind=Remove}"/>
 
@@ -207,14 +199,15 @@
       </smtx:XamlDisplay>
 
       <TextBlock Grid.Row="2"
-                 Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                 Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
                  Text="Additional node content, syntax 1:" />
 
       <smtx:XamlDisplay Grid.Row="3" UniqueKey="trees_4">
         <TreeView>
           <materialDesign:TreeViewAssist.AdditionalTemplate>
             <DataTemplate>
-              <materialDesign:ColorZone CornerRadius="6" Mode="PrimaryLight">
+              <materialDesign:ColorZone CornerRadius="6" Mode="Custom" materialDesign:ColorZoneAssist.Background="{DynamicResource MaterialDesign.Brush.Primary.Container}"
+                                        materialDesign:ColorZoneAssist.Foreground="{DynamicResource MaterialDesign.Brush.Primary.Container.Foreground}">
                 <TextBlock Margin="8,1,8,1"
                            FontSize="10"
                            FontStyle="Italic"
@@ -246,7 +239,7 @@
       <TextBlock Grid.Row="2"
                  Grid.Column="1"
                  Margin="32,0,0,0"
-                 Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                 Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
                  Text="Additional node content, syntax 2:" />
 
       <smtx:XamlDisplay Grid.Row="3"
@@ -261,9 +254,11 @@
                   <materialDesign:ColorZone Margin="2"
                                             materialDesign:ElevationAssist.Elevation="Dp2"
                                             CornerRadius="6"
-                                            Mode="SecondaryMid">
+                                            Mode="Custom"
+                                            materialDesign:ColorZoneAssist.Background="{DynamicResource MaterialDesign.Brush.Secondary.Container}"
+                                            materialDesign:ColorZoneAssist.Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}">
                     <DockPanel LastChildFill="True">
-                      <Button Margin="8,-6,8,-6"
+                      <Button AutomationProperties.Name="Search" Margin="8,-6,8,-6"
                               Content="{materialDesign:PackIcon Kind=Search}"
                               DockPanel.Dock="Right"
                               Style="{StaticResource MaterialDesignToolForegroundButton}" />
@@ -296,7 +291,7 @@
       <TextBlock Grid.Row="2"
                  Grid.Column="2"
                  Margin="32,0,0,0"
-                 Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                 Style="{StaticResource MaterialDesignTitleLargeTextBlock}"
                  Text="Additional node content, showcase:" />
 
       <smtx:XamlDisplay Grid.Row="3"
@@ -321,7 +316,7 @@
                                             CornerRadius="6"
                                             Mode="Standard">
                     <DockPanel LastChildFill="True">
-                      <Button Margin="8,-6,8,-6"
+                      <Button AutomationProperties.Name="Search" Margin="8,-6,8,-6"
                               Content="{materialDesign:PackIcon Kind=Search}"
                               DockPanel.Dock="Right"
                               Style="{StaticResource MaterialDesignToolForegroundButton}" />

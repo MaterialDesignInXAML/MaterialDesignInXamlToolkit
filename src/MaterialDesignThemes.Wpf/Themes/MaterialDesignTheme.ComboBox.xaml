@@ -294,8 +294,12 @@
       <converters:BooleanToDashStyleConverter x:Key="BooleanToDashStyleConverter" TrueValue="{x:Static DashStyles.Solid}" />
     </ControlTemplate.Resources>
     <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition MinHeight="{Binding MinHeight, RelativeSource={RelativeSource TemplatedParent}}" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
       <AdornerDecorator>
-        <Border x:Name="OuterBorder"
+        <internal:FieldOutline x:Name="OuterBorder"
                 wpf:BottomDashedLineAdorner.IsAttached="False"
                 wpf:BottomDashedLineAdorner.Brush="{TemplateBinding BorderBrush}"
                 wpf:BottomDashedLineAdorner.Thickness="{TemplateBinding BorderThickness}"
@@ -389,6 +393,7 @@
                        Visibility="Collapsed" />
 
               <wpf:SmartHint x:Name="Hint"
+                             internal:InternalTextFieldAssist.IsMaterialDesign3="{TemplateBinding internal:InternalTextFieldAssist.IsMaterialDesign3}"
                              Grid.Column="1"
                              Grid.ColumnSpan="3"
                              VerticalAlignment="Center"
@@ -498,7 +503,7 @@
               </Button>
             </Grid>
           </Grid>
-        </Border>
+        </internal:FieldOutline>
       </AdornerDecorator>
 
       <wpf:Underline x:Name="Underline"
@@ -522,7 +527,7 @@
                    Grid.Column="0"
                    wpf:ColorZoneAssist.Mode="{Binding Path=(wpf:ColorZoneAssist.Mode), RelativeSource={RelativeSource TemplatedParent}}"
                    AllowsTransparency="True"
-                   ClassicContentTemplate="{StaticResource PopupContentClassicTemplate}"
+                   ClassicContentTemplate="{TemplateBinding wpf:ComboBoxAssist.DropDownTemplate}"
                    ContentMargin="6,0,6,6"
                    ContentMinWidth="{Binding Path=ActualWidth, ElementName=OuterBorder}"
                    CustomPopupPlacementCallbackOverride="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(wpf:ComboBoxAssist.CustomPopupPlacementCallback)}"
@@ -564,6 +569,11 @@
           </ScrollViewer>
         </ContentControl>
       </wpf:ComboBoxPopup>
+      <internal:FieldErrorText x:Name="FieldError" Grid.Row="1"
+                               Background="{TemplateBinding wpf:ValidationAssist.Background}"
+                               FontSize="{TemplateBinding wpf:ValidationAssist.FontSize}"
+                               HorizontalAlignment="{TemplateBinding wpf:ValidationAssist.HorizontalAlignment}"
+                               Style="{TemplateBinding internal:FieldErrorText.MessageStyle}" />
     </Grid>
     <ControlTemplate.Triggers>
 
@@ -578,6 +588,25 @@
           <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="False" />
         </MultiTrigger.Conditions>
         <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+      </MultiTrigger>
+
+      <!-- The editable text box is collapsed when the selection presenter is visible. -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
+          <Condition Property="IsEditable" Value="False" />
+          <Condition Property="wpf:TextFieldAssist.HasOutlinedTextField" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="Hint" Property="FloatingTarget" Value="{Binding ElementName=contentPresenter}" />
+      </MultiTrigger>
+
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
+          <Condition Property="wpf:TextFieldAssist.HasFilledTextField" Value="True" />
+          <Condition SourceName="Hint" Property="IsHintInFloatingPosition" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="Hint" Property="Margin" Value="0,-16,0,0" />
       </MultiTrigger>
 
       <!-- Outlined combo box -->
@@ -753,6 +782,15 @@
         <Setter TargetName="HintWrapper" Property="Opacity" Value="1" />
       </MultiTrigger>
 
+      <Trigger Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True">
+        <Setter TargetName="HelperTextTextBlock" Property="Canvas.Top" Value="4" />
+        <Setter TargetName="HelperTextTextBlock" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=HelperTextWrapper}" />
+        <Setter TargetName="HelperTextTextBlock" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.OnSurfaceVariant}" />
+        <Setter TargetName="HelperTextTextBlock" Property="LineHeight" Value="16" />
+        <Setter TargetName="HelperTextTextBlock" Property="LineStackingStrategy" Value="BlockLineHeight" />
+        <Setter TargetName="HelperTextTextBlock" Property="TextWrapping" Value="Wrap" />
+        <Setter TargetName="HelperTextTextBlock" Property="Opacity" Value="1" />
+      </Trigger>
       <!-- Validation.HasError -->
       <Trigger Property="Validation.HasError" Value="True">
         <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.Error}" />
@@ -774,6 +812,17 @@
             </MultiBinding>
           </Setter.Value>
         </Setter>
+      </MultiTrigger>
+
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="internal:InternalTextFieldAssist.IsMaterialDesign3" Value="True" />
+          <Condition Property="Validation.HasError" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="HelperTextTextBlock" Property="Visibility" Value="Collapsed" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
+        <Setter TargetName="Underline" Property="Background" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
+        <Setter TargetName="Hint" Property="Foreground" Value="{DynamicResource MaterialDesign3.Brush.Error}" />
       </MultiTrigger>
 
       <!-- PART_Popup.IsOpen -->
@@ -885,7 +934,7 @@
     </ControlTemplate.Triggers>
   </ControlTemplate>
 
-  <Style x:Key="MaterialDesignComboBox" TargetType="{x:Type ComboBox}">
+  <Style x:Key="MaterialDesignComboBoxBase" TargetType="{x:Type ComboBox}">
     <Setter Property="AutomationProperties.Name" Value="{Binding Path=(wpf:HintAssist.Hint), RelativeSource={RelativeSource Self}, Converter={x:Static convertersInternal:AutomationPropertiesNameConverter.Instance}}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.ComboBox.Border}" />
@@ -895,6 +944,7 @@
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialDesignComboBoxItemStyle}" />
+    <Setter Property="wpf:ComboBoxAssist.DropDownTemplate" Value="{StaticResource PopupContentClassicTemplate}" />
     <!-- Virtualization -->
     <Setter Property="ItemsPanel">
       <Setter.Value>
@@ -930,6 +980,8 @@
       </Trigger>
     </Style.Triggers>
   </Style>
+
+  <Style x:Key="MaterialDesignComboBox" TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBoxBase}" />
 
   <Style x:Key="MaterialDesignFloatingHintComboBox"
          TargetType="{x:Type ComboBox}"

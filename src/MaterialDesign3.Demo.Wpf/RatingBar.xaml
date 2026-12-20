@@ -10,9 +10,9 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
   <StackPanel>
-    <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}" Text="Rating bar" />
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Rating bar" />
 
-    <StackPanel Margin="0,16,0,0" Orientation="Horizontal">
+    <WrapPanel Margin="0,16,0,0">
       <smtx:XamlDisplay Margin="5,0,0,5"
                         VerticalContentAlignment="Top"
                         UniqueKey="buttons_58">
@@ -21,11 +21,11 @@
                                   Value="3" />
       </smtx:XamlDisplay>
 
-      <TextBlock Margin="10,2,0,0"
+      <TextBlock Margin="8,12,12,0"
                  VerticalAlignment="Top"
                  Text="{Binding ElementName=BasicRatingBar, Path=Value, StringFormat=Rating: {0}}" />
 
-      <smtx:XamlDisplay Margin="24,0,0,5" UniqueKey="buttons_59">
+      <smtx:XamlDisplay Margin="12,0,0,5" UniqueKey="buttons_59">
         <materialDesign:RatingBar x:Name="CustomRatingBar"
                                   Max="3"
                                   Orientation="Vertical"
@@ -39,14 +39,14 @@
                 <TextBlock HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            FontSize="8"
-                           Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
+                           Foreground="{DynamicResource MaterialDesign3.Brush.OnPrimary}"
                            Text="{Binding}" />
               </Grid>
             </DataTemplate>
           </materialDesign:RatingBar.ValueItemTemplate>
         </materialDesign:RatingBar>
       </smtx:XamlDisplay>
-      <TextBlock Margin="10,2,0,0"
+      <TextBlock Margin="8,12,12,0"
                  VerticalAlignment="Top"
                  Text="{Binding ElementName=CustomRatingBar, Path=Value, StringFormat=Rating: {0}}" />
 
@@ -58,10 +58,21 @@
                                   Value="4" />
       </smtx:XamlDisplay>
 
-      <TextBlock Margin="10,2,0,0"
+      <TextBlock Margin="8,12,12,0"
                  VerticalAlignment="Top"
-                 Text="{Binding ElementName=ReadOnlyRatingBar, Path=Value, StringFormat=Readonly Rating: {0}}" />
-    </StackPanel>
+                 Text="{Binding ElementName=ReadOnlyRatingBar, Path=Value, StringFormat=Read-only: {0}}" />
+    </WrapPanel>
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Half stars" />
+    <TextBlock Text="Move across a star to preview a rating, then click to select it." TextWrapping="Wrap" />
+    <WrapPanel Margin="0,8,0,0">
+      <smtx:XamlDisplay UniqueKey="rating_half_stars">
+        <materialDesign:RatingBar x:Name="HalfStars" IsPreviewValueEnabled="True"
+                                  Min="0" Max="5" ValueIncrements="0.5" Value="3.5" />
+      </smtx:XamlDisplay>
+      <TextBlock VerticalAlignment="Center" Text="{Binding Value, ElementName=HalfStars, StringFormat={}{0:0.#} / 5}" />
+    </WrapPanel>
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Disabled" />
+    <materialDesign:RatingBar IsEnabled="False" Value="3" />
   </StackPanel>
 </UserControl>
 

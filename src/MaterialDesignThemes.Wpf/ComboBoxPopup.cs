@@ -195,7 +195,7 @@ public class ComboBoxPopup : Popup
     protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
-        if (e.Property == ChildProperty &&
+        if ((e.Property == ChildProperty || e.Property == ClassicContentTemplateProperty) &&
             Child is ContentControl contentControl &&
             !ReferenceEquals(contentControl.Template, ClassicContentTemplate))
         {

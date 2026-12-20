@@ -13,6 +13,7 @@
     <AssemblyVersion>$(MDIXColorsVersion)</AssemblyVersion>
     
     <!-- Package Properties -->
+    <PackageVersion Condition="'$(MDIXColorsPackageVersion)' != ''">$(MDIXColorsPackageVersion)</PackageVersion>
     <PackageId>MaterialDesignColors</PackageId>
     <Title>Material Design Colors XAML Resources</Title>
     <PackageDescription>ResourceDictionary instances containing standard Google Material Design swatches, for inclusion in a XAML application.</PackageDescription>

@@ -1,0 +1,100 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:motion3="clr-namespace:MaterialDesignThemes.Wpf.Transitions"
+                    xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Tokens.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <Style x:Key="MaterialDesignRipple" TargetType="wpf:Ripple">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="ClipToBounds" Value="{Binding RelativeSource={RelativeSource Self}, Path=(wpf:RippleAssist.ClipToBounds)}" />
+    <Setter Property="Feedback" Value="{Binding RelativeSource={RelativeSource Self}, Path=(wpf:RippleAssist.Feedback)}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="RecognizesAccessKey" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type wpf:Ripple}">
+          <Grid Background="{TemplateBinding Background}">
+            <VisualStateManager.CustomVisualStateManager>
+              <motion3:MaterialDesign3StateManager />
+            </VisualStateManager.CustomVisualStateManager>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition To="MousePressed">
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="ScaleTransform" Storyboard.TargetProperty="ScaleX" From="0" To="1" EasingFunction="{x:Static motion3:MaterialDesign3Easing.Decelerate}" Duration="{StaticResource MaterialDesign3.Motion.Medium2}" />
+                      <DoubleAnimation Storyboard.TargetName="ScaleTransform" Storyboard.TargetProperty="ScaleY" From="0" To="1" EasingFunction="{x:Static motion3:MaterialDesign3Easing.Decelerate}" Duration="{StaticResource MaterialDesign3.Motion.Medium2}" />
+                      <DoubleAnimation Storyboard.TargetName="ClickEllipse" Storyboard.TargetProperty="Opacity" To="{StaticResource MaterialDesign3.State.Pressed}" Duration="{StaticResource MaterialDesign3.Motion.Short1}" />
+                    </Storyboard>
+                  </VisualTransition>
+                  <VisualTransition From="MousePressed">
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="ScaleTransform" Storyboard.TargetProperty="ScaleX" To="1" EasingFunction="{x:Static motion3:MaterialDesign3Easing.Decelerate}" Duration="{StaticResource MaterialDesign3.Motion.Short3}" />
+                      <DoubleAnimation Storyboard.TargetName="ScaleTransform" Storyboard.TargetProperty="ScaleY" To="1" EasingFunction="{x:Static motion3:MaterialDesign3Easing.Decelerate}" Duration="{StaticResource MaterialDesign3.Motion.Short3}" />
+                      <DoubleAnimation Storyboard.TargetName="ClickEllipse" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource MaterialDesign3.Motion.Short3}" />
+                    </Storyboard>
+                  </VisualTransition>
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="MouseOut" />
+                <VisualState x:Name="MousePressed" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Canvas HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    IsHitTestVisible="False">
+              <Ellipse x:Name="ClickEllipse"
+                       Canvas.Left="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=RippleX}"
+                       Canvas.Top="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=RippleY}"
+                       Width="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=RippleSize}"
+                       Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=RippleSize}"
+                       Fill="{TemplateBinding Feedback}"
+                       Opacity="0"
+                       RenderTransformOrigin=".5,.5">
+                <Ellipse.RenderTransform>
+                  <ScaleTransform x:Name="ScaleTransform" />
+                </Ellipse.RenderTransform>
+              </Ellipse>
+              <Canvas.Style>
+                <Style TargetType="Canvas">
+                  <Setter Property="ZIndex" Value="0" />
+                  <Style.Triggers>
+                    <Trigger Property="wpf:RippleAssist.RippleOnTop" Value="True">
+                      <Setter Property="ZIndex" Value="2" />
+                    </Trigger>
+                  </Style.Triggers>
+                </Style>
+              </Canvas.Style>
+            </Canvas>
+            <ContentPresenter Margin="{TemplateBinding Padding}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Panel.ZIndex="1"
+                              Content="{TemplateBinding Content}"
+                              ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                              RecognizesAccessKey="{TemplateBinding RecognizesAccessKey}"
+                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="motion3:MaterialDesign3StateManager.IsRippling" Value="True">
+              <Setter TargetName="ClickEllipse" Property="Opacity" Value="{StaticResource MaterialDesign3.State.Pressed}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Style.Triggers>
+      <Trigger Property="wpf:RippleAssist.Feedback" Value="{x:Null}">
+        <Setter Property="Feedback" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style TargetType="wpf:Ripple" BasedOn="{StaticResource MaterialDesignRipple}" />
+</ResourceDictionary>

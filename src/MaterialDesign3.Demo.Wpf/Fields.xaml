@@ -15,12 +15,12 @@
              mc:Ignorable="d">
 
   <UserControl.Resources>
-    <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource MaterialDesignTextBox}">
+    <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
       <Setter Property="Margin" Value="0,8" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <Style TargetType="{x:Type PasswordBox}" BasedOn="{StaticResource MaterialDesignPasswordBox}">
+    <Style TargetType="{x:Type PasswordBox}" BasedOn="{StaticResource {x:Type PasswordBox}}">
       <Setter Property="Margin" Value="0,8" />
     </Style>
 
@@ -38,507 +38,587 @@
   </UserControl.Resources>
 
   <StackPanel Margin="16,0,16,16">
-    <Grid VerticalAlignment="Top">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="155" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="190" />
-        <ColumnDefinition Width="*" />
-      </Grid.ColumnDefinitions>
-
-      <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-      </Grid.RowDefinitions>
-
-      <TextBlock Grid.Row="0"
-                 Grid.Column="0"
-                 Grid.ColumnSpan="2"
-                 Style="{StaticResource MaterialDesignHeadline5TextBlock}"
-                 Text="Common Fields" />
-
-      <materialDesign:PackIcon Grid.Row="1"
-                               Grid.Column="0"
-                               Foreground="{Binding ElementName=NameTextBox, Path=BorderBrush}"
-                               Kind="Account" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="1"
-                        UniqueKey="fields_1">
-        <TextBox x:Name="NameTextBox"
-                 materialDesign:HintAssist.HelperText="Helper text longer than error"
-                 materialDesign:HintAssist.Hint="Name">
-
-          <TextBox.Text>
-            <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
-              <Binding.ValidationRules>
-                <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
-              </Binding.ValidationRules>
-            </Binding>
-          </TextBox.Text>
-        </TextBox>
-      </smtx:XamlDisplay>
-
-      <materialDesign:PackIcon Grid.Row="2"
-                               Grid.Column="0"
-                               Foreground="{Binding ElementName=PhoneTextBox, Path=BorderBrush}"
-                               Kind="Phone" />
-
-      <smtx:XamlDisplay Grid.Row="2"
-                        Grid.Column="1"
-                        UniqueKey="fields_4">
-        <TextBox x:Name="PhoneTextBox"
-                 materialDesign:TransitionAssist.DisableTransitions="True"
-                 MaxLength="12" />
-      </smtx:XamlDisplay>
-
-      <materialDesign:PackIcon Grid.Row="3"
-                               Grid.Column="0"
-                               Foreground="{Binding ElementName=CommentTextBox, Path=BorderBrush}"
-                               Kind="Comment" />
-
-      <smtx:XamlDisplay Grid.Row="3"
-                        Grid.Column="1"
-                        UniqueKey="fields_6">
-        <TextBox x:Name="CommentTextBox"
-                 materialDesign:HintAssist.HelperText="Bigger Helper Text"
-                 materialDesign:HintAssist.HelperTextFontSize="16"
-                 materialDesign:HintAssist.Hint="Comment" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="4"
-                        Grid.Column="1"
-                        UniqueKey="fields_8">
-        <TextBox VerticalAlignment="Center"
-                 materialDesign:HintAssist.Hint="Floating Hint"
-                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
-      </smtx:XamlDisplay>
-
-      <materialDesign:PackIcon Grid.Row="1"
-                               Grid.Column="2"
-                               HorizontalAlignment="Right"
-                               Foreground="{Binding ElementName=PasswordBox, Path=BorderBrush}"
-                               Kind="Key" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="3"
-                        UniqueKey="fields_7">
-        <PasswordBox x:Name="PasswordBox"
-                     materialDesign:HintAssist.HelperText="At least 8 characters"
-                     materialDesign:HintAssist.Hint="Password"
-                     materialDesign:TextFieldAssist.HasClearButton="True" />
-      </smtx:XamlDisplay>
-
-      <materialDesign:PackIcon Grid.Row="2"
-                               Grid.Column="2"
-                               Margin="0,12,0,0"
-                               Foreground="{Binding ElementName=FloatingPasswordBox, Path=BorderBrush}"
-                               Kind="Key" />
-
-      <smtx:XamlDisplay Grid.Row="2"
-                        Grid.Column="3"
-                        Margin="0,12,0,0"
-                        UniqueKey="fields_18">
-        <PasswordBox x:Name="FloatingPasswordBox"
-                     materialDesign:HintAssist.Foreground="Green"
-                     materialDesign:HintAssist.Hint="Floating Password"
-                     materialDesign:TextFieldAssist.UnderlineBrush="Green"
-                     Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="3"
-                        Grid.Column="3"
-                        Padding="0,16,0,0"
-                        UniqueKey="fields_19">
-        <TextBox materialDesign:HintAssist.FloatingScale="0.50"
-                 materialDesign:HintAssist.Hint="Large Font"
-                 materialDesign:TextFieldAssist.TextBoxViewMargin="1 0 1 0"
-                 FontSize="24"
-                 Style="{StaticResource MaterialDesignFloatingHintTextBox}"
-                 Text="Some Text" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="4"
-                        Grid.Column="3"
-                        UniqueKey="fields_2">
-          <TextBox materialDesign:TextFieldAssist.SelectAllOnTripleClick="False"
-                   Style="{StaticResource MaterialDesignTextBox}"
-                   Text="Triple click does not select all text" />
-        </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="5"
-                        Grid.Column="3"
-                        UniqueKey="fields_13">
-        <TextBox MinWidth="72"
-                 materialDesign:HintAssist.Hint="I'm Disabled"
-                 IsEnabled="False" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="6"
-                        Grid.Column="3"
-                        UniqueKey="fields_15">
-        <PasswordBox MinWidth="72"
-                     IsEnabled="False"
-                     Password="01234" />
-      </smtx:XamlDisplay>
-
-      <TextBlock Grid.Row="0"
-                 Grid.Column="4"
-                 Margin="32,0,0,0"
-                 Style="{StaticResource MaterialDesignHeadline5TextBlock}"
-                 Text="Multi-line" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.RowSpan="2"
-                        Grid.Column="4"
-                        Margin="32,0,0,0"
-                        UniqueKey="fields_3">
-        <TextBox Height="80"
-                 MinWidth="280"
-                 VerticalAlignment="Stretch"
-                 materialDesign:HintAssist.Hint="Multiline text"
-                 AcceptsReturn="True"
-                 SpellCheck.IsEnabled="True"
-                 Text="Multiline. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. The quick brown fox jumps over the lazy dog. War and peace. Keep going. Go on. For how long? Not long. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-                 TextWrapping="Wrap"
-                 VerticalScrollBarVisibility="Auto" />
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="3"
-                        Grid.RowSpan="2"
-                        Grid.Column="4"
-                        Margin="32,0,0,0"
-                        UniqueKey="fields_32">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition />
-          </Grid.RowDefinitions>
-
-          <CheckBox x:Name="RichTextBoxIsReadOnlyCheckBox"
-                    Content="Rich Text Box: IsReadOnly"
-                    IsChecked="True" />
-
-          <RichTextBox Grid.Row="1"
-                       Height="80"
-                       MinWidth="280"
-                       materialDesign:HintAssist.Hint="Multiline text"
-                       AcceptsReturn="True"
-                       IsDocumentEnabled="True"
-                       IsReadOnly="{Binding IsChecked, ElementName=RichTextBoxIsReadOnlyCheckBox}"
-                       SpellCheck.IsEnabled="True"
-                       VerticalScrollBarVisibility="Auto">
-            <FlowDocument>
-              <Paragraph>
-                <Run FontWeight="Bold">Rich Text Box.</Run>
-                <LineBreak />
-                <Run FontStyle="Italic">With formatting support</Run>
-                <LineBreak />
-                <Hyperlink Cursor="Hand"
-                           NavigateUri="https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit"
-                           RequestNavigate="Hyperlink_OnRequestNavigate">
-                  Material Design in XAML
-                </Hyperlink>
-              </Paragraph>
-            </FlowDocument>
-          </RichTextBox>
-        </Grid>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="5"
-                        Grid.Column="1"
-                        Margin="0,8"
-                        UniqueKey="fields_16">
-        <TextBox VerticalAlignment="Center"
-                 materialDesign:TextFieldAssist.HasClearButton="True"
-                 materialDesign:TextFieldAssist.PrefixText="$"
-                 materialDesign:TextFieldAssist.SuffixText="mm"
-                 Style="{StaticResource MaterialDesignFloatingHintTextBox}"
-                 Text="Good stuff">
-          <materialDesign:HintAssist.Hint>
-            <StackPanel Margin="-2,0,0,0" Orientation="Horizontal">
-              <materialDesign:PackIcon Kind="AccessPoint" />
-              <TextBlock Text="WiFi" />
-            </StackPanel>
-          </materialDesign:HintAssist.Hint>
-        </TextBox>
-      </smtx:XamlDisplay>
-    </Grid>
-
-    <Grid Margin="0,48,0,0">
-      <Grid.RowDefinitions>
-        <RowDefinition />
-        <RowDefinition />
-      </Grid.RowDefinitions>
-
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
-
-      <Grid.Resources>
-        <Style TargetType="{x:Type smtx:XamlDisplay}" BasedOn="{StaticResource {x:Type smtx:XamlDisplay}}">
-          <Setter Property="Margin" Value="0,0,16,0" />
-          <Setter Property="VerticalAlignment" Value="Top" />
-          <Setter Property="Width" Value="200" />
-        </Style>
-
-        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
-          <Setter Property="IsChecked" Value="True" />
-          <Setter Property="Margin" Value="0,8" />
-        </Style>
-      </Grid.Resources>
-
-      <TextBlock Grid.ColumnSpan="2"
-                 Style="{StaticResource MaterialDesignHeadline5TextBlock}"
-                 Text="Filled fields" />
-
-      <TextBlock Grid.Row="0"
-                 Grid.Column="2"
-                 Grid.ColumnSpan="2"
-                 Style="{StaticResource MaterialDesignHeadline5TextBlock}"
-                 Text="Outlined fields" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="0"
-                        UniqueKey="fields_25">
-        <StackPanel>
-          <CheckBox x:Name="MaterialDesignFilledTextBoxEnabledComboBox" Content="Enabled" />
-
-          <TextBox MaxWidth="400"
-                   VerticalAlignment="Top"
-                   materialDesign:HintAssist.Hint="Floating hint in a box"
-                   AcceptsReturn="True"
-                   IsEnabled="{Binding Path=IsChecked, ElementName=MaterialDesignFilledTextBoxEnabledComboBox}"
+    <DockPanel Margin="0,12,0,8">
+      <Button DockPanel.Dock="Right" Style="{StaticResource MaterialDesignTextButton}"
+              Content="Validation errors" Click="OpenValidationErrors" />
+      <TextBlock VerticalAlignment="Center" Style="{StaticResource PageTitleTextBlock}" Text="Text fields" />
+    </DockPanel>
+    <CheckBox x:Name="PopupErrors" Margin="0,0,0,16" Content="Show email errors in a popup on focus" />
+    <AdornerDecorator>
+      <UniformGrid Columns="2" Margin="-12,0,-12,8" SizeChanged="FieldExamples_SizeChanged">
+        <StackPanel Margin="12,0">
+          <TextBlock Margin="0,0,0,16" FontWeight="Medium" Text="Filled" />
+          <TextBox Margin="0,0,0,32"
+                   materialDesign:HintAssist.HelperText="Visible to your team"
+                   materialDesign:HintAssist.Hint="Display name"
+                   MaxLength="32"
                    Style="{StaticResource MaterialDesignFilledTextBox}"
-                   TextWrapping="Wrap" />
+                   Text="Alex Morgan" />
+          <TextBox Margin="0,0,0,32"
+                   materialDesign:HintAssist.HelperText="Used for notifications"
+                   materialDesign:HintAssist.Hint="Email address"
+                   materialDesign:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                   materialDesign:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                   Style="{StaticResource MaterialDesignFilledTextBox}">
+            <TextBox.Text>
+              <Binding Path="FilledEmail" UpdateSourceTrigger="PropertyChanged">
+                <Binding.ValidationRules>
+                  <domain:NotEmptyValidationRule ValidatesOnTargetUpdated="True"
+                                                 Message="Enter an email address where you can receive notifications about changes to your account." />
+                </Binding.ValidationRules>
+              </Binding>
+            </TextBox.Text>
+          </TextBox>
+          <TextBox Margin="0,0,0,20"
+                   IsEnabled="False"
+                   materialDesign:HintAssist.Hint="Account type"
+                   Style="{StaticResource MaterialDesignFilledTextBox}"
+                   Text="Team member" />
         </StackPanel>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="1"
-                        UniqueKey="fields_28">
-        <StackPanel>
-          <CheckBox x:Name="MaterialDesignFilledPasswordFieldPasswordBoxEnabledComboBox" Content="Enabled" />
-
-          <PasswordBox VerticalAlignment="Top"
-                       materialDesign:HintAssist.Hint="Password"
-                       IsEnabled="{Binding Path=IsChecked, ElementName=MaterialDesignFilledPasswordFieldPasswordBoxEnabledComboBox}"
-                       Style="{StaticResource MaterialDesignFilledPasswordBox}" />
-        </StackPanel>
-      </smtx:XamlDisplay>
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="2"
-                        UniqueKey="fields_26">
-
-        <StackPanel>
-          <CheckBox x:Name="MaterialDesignOutlinedTextBoxEnabledComboBox" Content="Enabled" />
-
-          <TextBox Height="100"
-                   VerticalAlignment="Top"
-                   materialDesign:HintAssist.Hint="This is a text area"
-                   AcceptsReturn="True"
-                   IsEnabled="{Binding Path=IsChecked, ElementName=MaterialDesignOutlinedTextBoxEnabledComboBox}"
+        <StackPanel Margin="12,0">
+          <TextBlock Margin="0,0,0,16" FontWeight="Medium" Text="Outlined" />
+          <TextBox Margin="0,0,0,32"
+                   materialDesign:HintAssist.HelperText="Visible to your team"
+                   materialDesign:HintAssist.Hint="Display name"
+                   MaxLength="32"
                    Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                   TextWrapping="Wrap"
-                   VerticalScrollBarVisibility="Auto" />
-        </StackPanel>
-      </smtx:XamlDisplay>
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="3"
-                        UniqueKey="fields_29">
-        <StackPanel>
-          <CheckBox x:Name="MaterialDesignOutlinedPasswordFieldTextCountComboBox" Content="View Text Input Count" />
-
-          <TextBox Height="100"
-                   VerticalAlignment="Top"
-                   materialDesign:HintAssist.Hint="This is a limited text area"
-                   materialDesign:TextFieldAssist.CharacterCounterVisibility="{Binding Path=IsChecked, ElementName=MaterialDesignOutlinedPasswordFieldTextCountComboBox, Converter={x:Static materialDesignConverters:BooleanToVisibilityConverter.CollapsedInstance}}"
-                   MaxLength="40"
+                   Text="Alex Morgan" />
+          <TextBox Margin="0,0,0,32"
+                   materialDesign:HintAssist.HelperText="Used for notifications"
+                   materialDesign:HintAssist.Hint="Email address"
+                   x:Name="OutlinedEmailField"
+                   materialDesign:ValidationAssist.UsePopup="{Binding IsChecked, ElementName=PopupErrors}"
+                   materialDesign:ValidationAssist.OnlyShowOnFocus="{Binding IsChecked, ElementName=PopupErrors}"
+                   Style="{StaticResource MaterialDesignOutlinedTextBox}">
+            <TextBox.Text>
+              <Binding Path="OutlinedEmail" UpdateSourceTrigger="PropertyChanged">
+                <Binding.ValidationRules>
+                  <domain:NotEmptyValidationRule ValidatesOnTargetUpdated="True"
+                                                 Message="Enter an email address where you can receive notifications about changes to your account." />
+                </Binding.ValidationRules>
+              </Binding>
+            </TextBox.Text>
+          </TextBox>
+          <TextBox Margin="0,0,0,20"
+                   IsEnabled="False"
+                   materialDesign:HintAssist.Hint="Account type"
                    Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                   TextWrapping="Wrap"
-                   VerticalScrollBarVisibility="Auto" />
+                   Text="Team member" />
         </StackPanel>
-      </smtx:XamlDisplay>
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="4"
-                        UniqueKey="fields_30">
-        <StackPanel>
-          <CheckBox x:Name="MaterialDesignOutlinedPasswordFieldPasswordBoxEnabledComboBox" Content="Enabled" />
+      </UniformGrid>
+    </AdornerDecorator>
 
-          <PasswordBox VerticalAlignment="Top"
-                       materialDesign:HintAssist.Hint="Password"
-                       IsEnabled="{Binding Path=IsChecked, ElementName=MaterialDesignOutlinedPasswordFieldPasswordBoxEnabledComboBox}"
-                       Style="{StaticResource MaterialDesignOutlinedPasswordBox}" />
-        </StackPanel>
-      </smtx:XamlDisplay>
-    </Grid>
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                  materialDesign:ScrollViewerAssist.BubbleVerticalScroll="True" Padding="0,0,0,24">
+      <Grid VerticalAlignment="Top">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="155" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="190" />
+          <ColumnDefinition Width="440" />
+        </Grid.ColumnDefinitions>
 
-    <Grid Margin="0,48,0,0"
-          HorizontalAlignment="Left"
-          VerticalAlignment="Top">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-      <Grid.RowDefinitions>
-        <RowDefinition />
-        <RowDefinition />
-      </Grid.RowDefinitions>
-      <TextBlock Style="{StaticResource MaterialDesignSubtitle1TextBlock}" Text="DataTemplate" />
+        <TextBlock Grid.Row="0"
+                   Grid.Column="0"
+                   Grid.ColumnSpan="2"
+                   Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
+                   Text="Common Fields" />
 
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="0"
-                        UniqueKey="fields_20">
-        <ContentControl Content="{Binding TestObject}">
-          <ContentControl.ContentTemplate>
-            <DataTemplate DataType="domain:FieldsTestObject">
-              <StackPanel Orientation="Horizontal">
-                <TextBox Margin="0,0,0,0"
-                         VerticalAlignment="Bottom"
-                         materialDesign:HintAssist.Hint="Name"
-                         Text="{Binding Name}" />
+        <materialDesign:PackIcon Grid.Row="1"
+                                 Grid.Column="0"
+                                 Foreground="{Binding ElementName=NameTextBox, Path=BorderBrush}"
+                                 Kind="Account" />
 
-                <TextBox Margin="8,0,0,0"
-                         VerticalAlignment="Bottom"
-                         materialDesign:HintAssist.Hint="Content"
-                         Text="{Binding Content}" />
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="1"
+                          UniqueKey="fields_1">
+          <TextBox x:Name="NameTextBox"
+                   materialDesign:HintAssist.HelperText="Use your full name"
+                   materialDesign:HintAssist.Hint="Name">
 
-                <TextBox Margin="8,0,0,0"
-                         VerticalAlignment="Bottom"
-                         materialDesign:HintAssist.Hint="Name"
-                         Style="{StaticResource MaterialDesignFloatingHintTextBox}"
-                         Text="{Binding Name}" />
-                <TextBox Margin="8,0,0,0"
-                         VerticalAlignment="Bottom"
-                         materialDesign:HintAssist.Hint="Content"
-                         Style="{StaticResource MaterialDesignFloatingHintTextBox}"
-                         Text="{Binding Content}" />
-              </StackPanel>
-            </DataTemplate>
-          </ContentControl.ContentTemplate>
-        </ContentControl>
-      </smtx:XamlDisplay>
-      <TextBlock Grid.Row="0"
-                 Grid.Column="1"
-                 Margin="32,0,0,0"
-                 Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
-                 Text="DataTemplateSelector" />
-
-      <smtx:XamlDisplay Grid.Row="1"
-                        Grid.Column="1"
-                        Margin="32,0,0,0"
-                        HorizontalAlignment="Left"
-                        UniqueKey="fields_21">
-        <ContentControl Content="{Binding TestObject}">
-          <ContentControl.ContentTemplateSelector>
-            <domain1:SimpleDataTemplateSelector>
-              <domain1:SimpleDataTemplateSelector.FixedTemplate>
-                <DataTemplate DataType="domain:FieldsTestObject">
-                  <StackPanel Orientation="Horizontal">
-                    <TextBox Margin="0,0,0,0"
-                             VerticalAlignment="Bottom"
-                             materialDesign:HintAssist.Hint="Name"
-                             Text="{Binding Name}" />
-
-                    <TextBox Margin="8,0,0,0"
-                             VerticalAlignment="Bottom"
-                             materialDesign:HintAssist.Hint="Content"
-                             Text="{Binding Content}" />
-
-                    <TextBox Margin="8,0,0,0"
-                             VerticalAlignment="Bottom"
-                             materialDesign:HintAssist.Hint="Name"
-                             Style="{StaticResource MaterialDesignFloatingHintTextBox}"
-                             Text="{Binding Name}" />
-
-                    <TextBox Margin="8,0,0,0"
-                             VerticalAlignment="Bottom"
-                             materialDesign:HintAssist.Hint="Content"
-                             Style="{StaticResource MaterialDesignFloatingHintTextBox}"
-                             Text="{Binding Content}" />
-                  </StackPanel>
-                </DataTemplate>
-              </domain1:SimpleDataTemplateSelector.FixedTemplate>
-            </domain1:SimpleDataTemplateSelector>
-          </ContentControl.ContentTemplateSelector>
-        </ContentControl>
-      </smtx:XamlDisplay>
-      <TextBlock Grid.Row="0"
-                 Grid.Column="2"
-                 Margin="32,0,0,0"
-                 Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
-                 Text="Validation" />
-
-      <StackPanel Grid.Row="1"
-                  Grid.Column="2"
-                  Margin="32,0,0,0"
-                  Orientation="Horizontal">
-        <smtx:XamlDisplay Width="120" UniqueKey="fields_validation_1">
-          <TextBox Width="20"
-                   HorizontalAlignment="Left"
-                   materialDesign:ValidationAssist.UsePopup="True"
-                   ToolTip="Use a popup which can escape the bounds of the control where space is limited">
             <TextBox.Text>
               <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
                 <Binding.ValidationRules>
-                  <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
+                  <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" Message="Enter your name." />
                 </Binding.ValidationRules>
               </Binding>
             </TextBox.Text>
           </TextBox>
         </smtx:XamlDisplay>
-        <smtx:XamlDisplay Width="120" UniqueKey="fields_validation_2">
-          <TextBox Width="20"
-                   HorizontalAlignment="Right"
-                   materialDesign:ValidationAssist.PopupPlacement="Left"
-                   materialDesign:ValidationAssist.UsePopup="True"
-                   ToolTip="Use a popup which can escape the bounds of the control where space is limited it can be placed in alternative positions">
-            <TextBox.Text>
-              <Binding Path="Name2" UpdateSourceTrigger="PropertyChanged">
-                <Binding.ValidationRules>
-                  <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
-                </Binding.ValidationRules>
-              </Binding>
-            </TextBox.Text>
-          </TextBox>
-        </smtx:XamlDisplay>
-        <smtx:XamlDisplay Width="120" UniqueKey="fields_validation_3">
-          <TextBox materialDesign:ValidationAssist.HorizontalAlignment="Right">
-            <TextBox.Text>
-              <Binding Path="Name2" UpdateSourceTrigger="PropertyChanged">
-                <Binding.ValidationRules>
-                  <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" />
-                </Binding.ValidationRules>
-              </Binding>
-            </TextBox.Text>
-          </TextBox>
-        </smtx:XamlDisplay>
-      </StackPanel>
-    </Grid>
 
-    <TextBlock Style="{StaticResource MaterialDesignSubtitle1TextBlock}" Text="Custom Background" Margin="0,20,0,0" />
+        <materialDesign:PackIcon Grid.Row="2"
+                                 Grid.Column="0"
+                                 Foreground="{Binding ElementName=PhoneTextBox, Path=BorderBrush}"
+                                 Kind="Phone" />
 
-    <WrapPanel Margin="0,0,0,32" Background="Chocolate">
+        <smtx:XamlDisplay Grid.Row="2"
+                          Grid.Column="1"
+                          UniqueKey="fields_4">
+          <TextBox x:Name="PhoneTextBox"
+                   materialDesign:TransitionAssist.DisableTransitions="True"
+                   MaxLength="12" />
+        </smtx:XamlDisplay>
+
+        <materialDesign:PackIcon Grid.Row="3"
+                                 Grid.Column="0"
+                                 Foreground="{Binding ElementName=CommentTextBox, Path=BorderBrush}"
+                                 Kind="Comment" />
+
+        <smtx:XamlDisplay Grid.Row="3"
+                          Grid.Column="1"
+                          UniqueKey="fields_6">
+          <TextBox x:Name="CommentTextBox"
+                   materialDesign:HintAssist.HelperText="Bigger Helper Text"
+                   materialDesign:HintAssist.HelperTextFontSize="16"
+                   materialDesign:HintAssist.Hint="Comment" />
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="4"
+                          Grid.Column="1"
+                          UniqueKey="fields_8">
+          <TextBox VerticalAlignment="Center"
+                   materialDesign:HintAssist.Hint="Floating Hint"
+                   Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
+        </smtx:XamlDisplay>
+
+        <materialDesign:PackIcon Grid.Row="1"
+                                 Grid.Column="2"
+                                 HorizontalAlignment="Right"
+                                 Foreground="{Binding ElementName=PasswordBox, Path=BorderBrush}"
+                                 Kind="Key" />
+
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="3"
+                          UniqueKey="fields_7">
+          <PasswordBox x:Name="PasswordBox"
+                       materialDesign:HintAssist.HelperText="At least 8 characters"
+                       materialDesign:HintAssist.Hint="Password"
+                       materialDesign:TextFieldAssist.HasClearButton="True" />
+        </smtx:XamlDisplay>
+
+        <materialDesign:PackIcon Grid.Row="2"
+                                 Grid.Column="2"
+                                 Margin="0,12,0,0"
+                                 Foreground="{Binding ElementName=FloatingPasswordBox, Path=BorderBrush}"
+                                 Kind="Key" />
+
+        <smtx:XamlDisplay Grid.Row="2"
+                          Grid.Column="3"
+                          Margin="0,12,0,0"
+                          UniqueKey="fields_18">
+          <PasswordBox x:Name="FloatingPasswordBox"
+                       materialDesign:HintAssist.Foreground="{DynamicResource MaterialDesign3.Brush.Secondary}"
+                       materialDesign:HintAssist.Hint="Floating Password"
+                       materialDesign:TextFieldAssist.UnderlineBrush="{DynamicResource MaterialDesign3.Brush.Secondary}"
+                       Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" />
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="3"
+                          Grid.Column="3"
+                          Padding="0,16,0,0"
+                          UniqueKey="fields_19">
+          <TextBox materialDesign:HintAssist.FloatingScale="0.50"
+                   materialDesign:HintAssist.Hint="Large Font"
+                   materialDesign:TextFieldAssist.TextBoxViewMargin="1 0 1 0"
+                   FontSize="24"
+                   Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                   Text="Some Text" />
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="4"
+                          Grid.Column="3"
+                          UniqueKey="fields_2">
+            <TextBox materialDesign:TextFieldAssist.SelectAllOnTripleClick="False"
+                     Style="{StaticResource MaterialDesignTextBox}"
+                     Text="Triple click does not select all text" />
+          </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="5"
+                          Grid.Column="3"
+                          UniqueKey="fields_13">
+          <TextBox MinWidth="72"
+                   materialDesign:HintAssist.Hint="I'm Disabled"
+                   IsEnabled="False" />
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="6"
+                          Grid.Column="3"
+                          UniqueKey="fields_15">
+          <PasswordBox MinWidth="72"
+                       IsEnabled="False"
+                       Password="01234" />
+        </smtx:XamlDisplay>
+
+        <TextBlock Grid.Row="0"
+                   Grid.Column="4"
+                   Margin="32,0,0,0"
+                   Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
+                   Text="Multi-line" />
+
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.RowSpan="2"
+                          Grid.Column="4"
+                          Margin="32,0,0,0"
+                          UniqueKey="fields_3">
+          <TextBox Height="80"
+                   MinWidth="280"
+                   VerticalAlignment="Stretch"
+                   materialDesign:HintAssist.Hint="Multiline text"
+                   AcceptsReturn="True"
+                   SpellCheck.IsEnabled="True"
+                   Text="Multiline. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. The quick brown fox jumps over the lazy dog. War and peace. Keep going. Go on. For how long? Not long. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto" />
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="3"
+                          Grid.RowSpan="2"
+                          Grid.Column="4"
+                          Margin="32,0,0,0"
+                          UniqueKey="fields_32">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <CheckBox x:Name="RichTextBoxIsReadOnlyCheckBox"
+                      Content="Rich Text Box: IsReadOnly"
+                      IsChecked="True" />
+
+            <RichTextBox Grid.Row="1"
+                         Height="80"
+                         MinWidth="280"
+                         materialDesign:HintAssist.Hint="Multiline text"
+                         AcceptsReturn="True"
+                         IsDocumentEnabled="True"
+                         IsReadOnly="{Binding IsChecked, ElementName=RichTextBoxIsReadOnlyCheckBox}"
+                         SpellCheck.IsEnabled="True"
+                         VerticalScrollBarVisibility="Auto">
+              <FlowDocument>
+                <Paragraph>
+                  <Run FontWeight="Bold">Rich Text Box.</Run>
+                  <LineBreak />
+                  <Run FontStyle="Italic">With formatting support</Run>
+                  <LineBreak />
+                  <Hyperlink Cursor="Hand"
+                             NavigateUri="https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit"
+                             RequestNavigate="Hyperlink_OnRequestNavigate">
+                    Material Design in XAML
+                  </Hyperlink>
+                </Paragraph>
+              </FlowDocument>
+            </RichTextBox>
+          </Grid>
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="5"
+                          Grid.Column="1"
+                          Margin="0,8"
+                          UniqueKey="fields_16">
+          <TextBox VerticalAlignment="Center"
+                   materialDesign:TextFieldAssist.HasClearButton="True"
+                   materialDesign:TextFieldAssist.PrefixText="$"
+                   materialDesign:TextFieldAssist.SuffixText="mm"
+                   Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                   Text="Good stuff">
+            <materialDesign:HintAssist.Hint>
+              <StackPanel Margin="-2,0,0,0" Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="AccessPoint" />
+                <TextBlock Text="WiFi" />
+              </StackPanel>
+            </materialDesign:HintAssist.Hint>
+          </TextBox>
+        </smtx:XamlDisplay>
+      </Grid>
+    </ScrollViewer>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                  materialDesign:ScrollViewerAssist.BubbleVerticalScroll="True" Padding="0,0,0,24">
+      <Grid Margin="0,48,0,0">
+        <Grid.RowDefinitions>
+          <RowDefinition />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.Resources>
+          <Style TargetType="{x:Type smtx:XamlDisplay}" BasedOn="{StaticResource {x:Type smtx:XamlDisplay}}">
+            <Setter Property="Margin" Value="0,0,16,0" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Width" Value="200" />
+          </Style>
+
+          <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="IsChecked" Value="True" />
+            <Setter Property="Margin" Value="0,8" />
+          </Style>
+        </Grid.Resources>
+
+        <TextBlock Grid.ColumnSpan="2"
+                   Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
+                   Text="Filled fields" />
+
+        <TextBlock Grid.Row="0"
+                   Grid.Column="2"
+                   Grid.ColumnSpan="2"
+                   Style="{StaticResource MaterialDesignHeadlineSmallTextBlock}"
+                   Text="Outlined fields" />
+
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="0"
+                          UniqueKey="fields_25">
+          <StackPanel>
+            <CheckBox x:Name="MaterialDesignFilledTextBoxEnabledComboBox" Content="Enabled" />
+
+            <TextBox MaxWidth="400"
+                     VerticalAlignment="Top"
+                     materialDesign:HintAssist.Hint="Floating hint in a box"
+                     AcceptsReturn="True"
+                     IsEnabled="{Binding Path=IsChecked, ElementName=MaterialDesignFilledTextBoxEnabledComboBox}"
+                     Style="{StaticResource MaterialDesignFilledTextBox}"
+                     TextWrapping="Wrap" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="1"
+                          UniqueKey="fields_28">
+          <StackPanel>
+            <CheckBox x:Name="MaterialDesignFilledPasswordFieldPasswordBoxEnabledComboBox" Content="Enabled" />
+
+            <PasswordBox VerticalAlignment="Top"
+                         materialDesign:HintAssist.Hint="Password"
+                         IsEnabled="{Binding Path=IsChecked, ElementName=MaterialDesignFilledPasswordFieldPasswordBoxEnabledComboBox}"
+                         Style="{StaticResource MaterialDesignFilledPasswordBox}" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="2"
+                          UniqueKey="fields_26">
+
+          <StackPanel>
+            <CheckBox x:Name="MaterialDesignOutlinedTextBoxEnabledComboBox" Content="Enabled" />
+
+            <TextBox Height="100"
+                     VerticalAlignment="Top"
+                     materialDesign:HintAssist.Hint="This is a text area"
+                     AcceptsReturn="True"
+                     IsEnabled="{Binding Path=IsChecked, ElementName=MaterialDesignOutlinedTextBoxEnabledComboBox}"
+                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="3"
+                          UniqueKey="fields_29">
+          <StackPanel>
+            <CheckBox x:Name="MaterialDesignOutlinedPasswordFieldTextCountComboBox" AutomationProperties.Name="View text input count">
+              <TextBlock Text="View Text Input Count" TextWrapping="Wrap" />
+            </CheckBox>
+
+            <TextBox Height="100"
+                     VerticalAlignment="Top"
+                     materialDesign:HintAssist.Hint="This is a limited text area"
+                     materialDesign:TextFieldAssist.CharacterCounterVisibility="{Binding Path=IsChecked, ElementName=MaterialDesignOutlinedPasswordFieldTextCountComboBox, Converter={x:Static materialDesignConverters:BooleanToVisibilityConverter.CollapsedInstance}}"
+                     MaxLength="40"
+                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="4"
+                          UniqueKey="fields_30">
+          <StackPanel>
+            <CheckBox x:Name="MaterialDesignOutlinedPasswordFieldPasswordBoxEnabledComboBox" Content="Enabled" />
+
+            <PasswordBox VerticalAlignment="Top"
+                         materialDesign:HintAssist.Hint="Password"
+                         IsEnabled="{Binding Path=IsChecked, ElementName=MaterialDesignOutlinedPasswordFieldPasswordBoxEnabledComboBox}"
+                         Style="{StaticResource MaterialDesignOutlinedPasswordBox}" />
+          </StackPanel>
+        </smtx:XamlDisplay>
+      </Grid>
+    </ScrollViewer>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                  materialDesign:ScrollViewerAssist.BubbleVerticalScroll="True" Padding="0,0,0,24">
+      <Grid Margin="0,48,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+          <RowDefinition />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource MaterialDesignTitleMediumTextBlock}" Text="DataTemplate" />
+
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="0"
+                          UniqueKey="fields_20">
+          <ContentControl Content="{Binding TestObject}">
+            <ContentControl.ContentTemplate>
+              <DataTemplate DataType="domain:FieldsTestObject">
+                <StackPanel Orientation="Horizontal">
+                  <TextBox Margin="0,0,0,0"
+                           VerticalAlignment="Bottom"
+                           materialDesign:HintAssist.Hint="Name"
+                           Text="{Binding Name}" />
+
+                  <TextBox Margin="8,0,0,0"
+                           VerticalAlignment="Bottom"
+                           materialDesign:HintAssist.Hint="Content"
+                           Text="{Binding Content}" />
+
+                  <TextBox Margin="8,0,0,0"
+                           VerticalAlignment="Bottom"
+                           materialDesign:HintAssist.Hint="Name"
+                           Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                           Text="{Binding Name}" />
+                  <TextBox Margin="8,0,0,0"
+                           VerticalAlignment="Bottom"
+                           materialDesign:HintAssist.Hint="Content"
+                           Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                           Text="{Binding Content}" />
+                </StackPanel>
+              </DataTemplate>
+            </ContentControl.ContentTemplate>
+          </ContentControl>
+        </smtx:XamlDisplay>
+        <TextBlock Grid.Row="0"
+                   Grid.Column="1"
+                   Margin="32,0,0,0"
+                   Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
+                   Text="DataTemplateSelector" />
+
+        <smtx:XamlDisplay Grid.Row="1"
+                          Grid.Column="1"
+                          Margin="32,0,0,0"
+                          HorizontalAlignment="Left"
+                          UniqueKey="fields_21">
+          <ContentControl Content="{Binding TestObject}">
+            <ContentControl.ContentTemplateSelector>
+              <domain1:SimpleDataTemplateSelector>
+                <domain1:SimpleDataTemplateSelector.FixedTemplate>
+                  <DataTemplate DataType="domain:FieldsTestObject">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBox Margin="0,0,0,0"
+                               VerticalAlignment="Bottom"
+                               materialDesign:HintAssist.Hint="Name"
+                               Text="{Binding Name}" />
+
+                      <TextBox Margin="8,0,0,0"
+                               VerticalAlignment="Bottom"
+                               materialDesign:HintAssist.Hint="Content"
+                               Text="{Binding Content}" />
+
+                      <TextBox Margin="8,0,0,0"
+                               VerticalAlignment="Bottom"
+                               materialDesign:HintAssist.Hint="Name"
+                               Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                               Text="{Binding Name}" />
+
+                      <TextBox Margin="8,0,0,0"
+                               VerticalAlignment="Bottom"
+                               materialDesign:HintAssist.Hint="Content"
+                               Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                               Text="{Binding Content}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </domain1:SimpleDataTemplateSelector.FixedTemplate>
+              </domain1:SimpleDataTemplateSelector>
+            </ContentControl.ContentTemplateSelector>
+          </ContentControl>
+        </smtx:XamlDisplay>
+        <TextBlock Grid.Row="0"
+                   Grid.Column="2"
+                   Margin="32,0,0,0"
+                   Style="{StaticResource MaterialDesignTitleMediumTextBlock}"
+                   Text="Validation" />
+
+        <StackPanel Grid.Row="1"
+                    Grid.Column="2"
+                    Margin="32,0,0,0"
+                    Orientation="Horizontal">
+          <smtx:XamlDisplay Width="120" UniqueKey="fields_validation_1">
+            <TextBox Width="20"
+                     HorizontalAlignment="Left"
+                     materialDesign:ValidationAssist.UsePopup="True"
+                     ToolTip="Use a popup which can escape the bounds of the control where space is limited">
+              <TextBox.Text>
+                <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
+                  <Binding.ValidationRules>
+                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" Message="Enter your name." />
+                  </Binding.ValidationRules>
+                </Binding>
+              </TextBox.Text>
+            </TextBox>
+          </smtx:XamlDisplay>
+          <smtx:XamlDisplay Width="120" UniqueKey="fields_validation_2">
+            <TextBox Width="20"
+                     HorizontalAlignment="Right"
+                     materialDesign:ValidationAssist.PopupPlacement="Left"
+                     materialDesign:ValidationAssist.UsePopup="True"
+                     ToolTip="Use a popup which can escape the bounds of the control where space is limited it can be placed in alternative positions">
+              <TextBox.Text>
+                <Binding Path="Name2" UpdateSourceTrigger="PropertyChanged">
+                  <Binding.ValidationRules>
+                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" Message="Enter your name." />
+                  </Binding.ValidationRules>
+                </Binding>
+              </TextBox.Text>
+            </TextBox>
+          </smtx:XamlDisplay>
+          <smtx:XamlDisplay Width="120" UniqueKey="fields_validation_3">
+            <TextBox materialDesign:ValidationAssist.HorizontalAlignment="Right">
+              <TextBox.Text>
+                <Binding Path="Name2" UpdateSourceTrigger="PropertyChanged">
+                  <Binding.ValidationRules>
+                    <domain1:NotEmptyValidationRule ValidatesOnTargetUpdated="True" Message="Enter your name." />
+                  </Binding.ValidationRules>
+                </Binding>
+              </TextBox.Text>
+            </TextBox>
+          </smtx:XamlDisplay>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+
+    <TextBlock Style="{StaticResource MaterialDesignTitleMediumTextBlock}" Text="Custom Background" Margin="0,20,0,0" />
+
+    <WrapPanel Margin="0,0,0,32" Background="{DynamicResource MaterialDesign3.Brush.SurfaceContainerHighest}">
       <smtx:XamlDisplay Margin="16"
                         UniqueKey="fields_custom_background_1">
         <TextBox Width="200"
                  Style="{StaticResource MaterialDesignOutlinedTextBox}"
                  materialDesign:HintAssist.Hint="Hint text"
-                 materialDesign:HintAssist.HintPaddingBrush="Chocolate" />
-        <!-- Set HintAssist.HintPaddingBrush to match the custom background to get correct coloring of the hint padding (when floated) -->
+                 Text="Sample value" />
       </smtx:XamlDisplay>
     </WrapPanel>
     

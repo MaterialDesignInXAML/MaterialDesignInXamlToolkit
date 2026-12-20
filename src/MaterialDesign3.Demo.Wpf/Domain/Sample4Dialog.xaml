@@ -7,30 +7,14 @@
              xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf;assembly=MaterialDesignThemes.Wpf"
              d:DataContext="{d:DesignInstance Type=domain:DialogsViewModel}"
              mc:Ignorable="d">
-  <Grid Margin="16">
-    <Grid.RowDefinitions>
-      <RowDefinition />
-      <RowDefinition />
-    </Grid.RowDefinitions>
-    <TextBox Grid.Row="0"
-             Margin="0,6,0,0"
-             wpf:HintAssist.Hint="Name"
-             FontSize="18"
-             Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
-    <StackPanel Grid.Row="1"
-                Margin="0,16,0,0"
-                Orientation="Horizontal">
-      <Button Command="{Binding AcceptSample4DialogCommand}"
-              IsDefault="True"
-              Style="{StaticResource MaterialDesignFlatButton}">
-        ACCEPT
-      </Button>
-      <Button Margin="8,0,0,0"
-              Command="{Binding CancelSample4DialogCommand}"
-              IsCancel="True"
-              Style="{StaticResource MaterialDesignFlatButton}">
-        CANCEL
-      </Button>
+  <StackPanel Width="280">
+    <TextBlock Text="Enter a name" Style="{StaticResource MaterialDesignDialogHeadline}" />
+    <TextBox wpf:HintAssist.Hint="Name" Style="{StaticResource DialogTextBox}" />
+    <StackPanel Style="{StaticResource MaterialDesignDialogActions}">
+      <Button Command="{Binding CancelSample4DialogCommand}" Content="Cancel"
+              IsCancel="True" Style="{StaticResource MaterialDesignTextButton}" />
+      <Button Margin="8,0,0,0" Command="{Binding AcceptSample4DialogCommand}" Content="Accept"
+              IsDefault="True" Style="{StaticResource MaterialDesignTextButton}" />
     </StackPanel>
-  </Grid>
+  </StackPanel>
 </UserControl>

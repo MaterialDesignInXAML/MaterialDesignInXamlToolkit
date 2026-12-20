@@ -380,7 +380,7 @@ public class RatingBar : Control
 
         public object? Convert(object?[]? values, Type targetType, object? parameter, CultureInfo culture)
         {
-            if (values?.Length == 5
+            if (values?.Length is 5 or 6
                 && values[0] is SolidColorBrush brush
                 && values[1] is Orientation orientation
                 && values[2] is bool invertDirection
@@ -391,7 +391,10 @@ public class RatingBar : Control
                     return brush;
 
                 var originalColor = brush.Color;
-                var semiTransparent = Color.FromArgb(SemiTransparent, brush.Color.R, brush.Color.G, brush.Color.B);
+                // MD3 supplies the unselected color. The original five-input template uses primary at 26%.
+                var semiTransparent = values.Length == 6 && values[5] is SolidColorBrush unselected
+                    ? unselected.Color
+                    : Color.FromArgb(SemiTransparent, brush.Color.R, brush.Color.G, brush.Color.B);
 
                 if (value > buttonValue - 1.0)
                 {

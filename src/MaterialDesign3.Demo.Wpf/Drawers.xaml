@@ -10,72 +10,69 @@
              d:DesignWidth="300"
              mc:Ignorable="d">
   <DockPanel>
-    <StackPanel Margin="8,4,8,0"
-                DockPanel.Dock="Top"
-                Orientation="Horizontal">
-      <TextBlock VerticalAlignment="Center" Text="Black Overlay Background" />
-
-      <ToggleButton x:Name="BackgroundToggle" Margin="8,0,16,0" />
-
-      <TextBlock VerticalAlignment="Center" Text="Primary Overlay Background" />
-
-      <StackPanel Orientation="Horizontal" Margin="30,0,0,0">
-        <TextBlock VerticalAlignment="Center" Text="materialDesign:TransitionAssist.DisableTransitions" />
-        <ToggleButton x:Name="TransitionToggle" Margin="8,0,0,0" />
-      </StackPanel>
-
-      <TextBlock Margin="30,0,16,0"
-                 VerticalAlignment="Center"
-                 Text="Open Mode" />
-      <ComboBox SelectedValue="{Binding OpenMode, ElementName=DrawerHost}" SelectedValuePath="Content">
-        <ComboBoxItem Content="{x:Static materialDesign:DrawerHostOpenMode.Modal}" />
-        <ComboBoxItem Content="{x:Static materialDesign:DrawerHostOpenMode.Standard}" />
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource PageTitleTextBlock}" Text="Navigation drawer" />
+    <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" TextWrapping="Wrap"
+               Text="Use the left arrow to open the navigation drawer. Switch to Standard to keep the drawer beside the content." />
+    <WrapPanel DockPanel.Dock="Top">
+      <TextBlock VerticalAlignment="Center" Text="Primary overlay" />
+      <ToggleButton x:Name="BackgroundToggle" Margin="8,0,24,0" AutomationProperties.Name="Primary overlay" />
+      <TextBlock VerticalAlignment="Center" Text="Disable transitions" />
+      <ToggleButton x:Name="TransitionToggle" Margin="8,0,24,0" AutomationProperties.Name="Disable transitions" />
+      <TextBlock Margin="0,0,12,0" VerticalAlignment="Center" Text="Open mode" />
+      <ComboBox SelectedValue="{Binding OpenMode, ElementName=DrawerHost}" SelectedValuePath="Tag">
+        <ComboBoxItem Content="Modal" Tag="{x:Static materialDesign:DrawerHostOpenMode.Modal}" />
+        <ComboBoxItem Content="Standard" Tag="{x:Static materialDesign:DrawerHostOpenMode.Standard}" />
       </ComboBox>
-    </StackPanel>
+    </WrapPanel>
 
     <smtx:XamlDisplay MaxHeight="{x:Static system:Double.MaxValue}"
                       Margin="5"
                       UniqueKey="drawers_1">
       <materialDesign:DrawerHost x:Name="DrawerHost"
-                                 Width="480"
-                                 Height="480"
-                                 Margin="32"
-                                 materialDesign:TransitionAssist.DisableTransitions="{Binding ElementName=TransitionToggle, Path=IsChecked}"
-                                 HorizontalAlignment="Center"
-                                 VerticalAlignment="Center"
-                                 BorderBrush="{DynamicResource MaterialDesign.Brush.TextBox.HoverBackground}"
-                                 BorderThickness="2"
-                                 BottomDrawerBackground="{DynamicResource MaterialDesign.Brush.Secondary.Light}"
+                                 OpenMode="Modal"
+                                 MaxWidth="720"
+                                 Height="396"
+                                 Margin="0,16,0,0"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Top"
+                                 BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}"
+                                 BorderThickness="1"
+                                 BottomDrawerBackground="{DynamicResource MaterialDesign.Brush.Secondary.Container}"
                                  BottomDrawerCornerRadius="20 20 0 0">
 
         <materialDesign:DrawerHost.Style>
           <Style TargetType="materialDesign:DrawerHost" BasedOn="{StaticResource {x:Type materialDesign:DrawerHost}}">
             <Style.Triggers>
+              <DataTrigger Binding="{Binding IsChecked, ElementName=TransitionToggle}" Value="True">
+                <Setter Property="materialDesign:TransitionAssist.DisableTransitions" Value="True" />
+              </DataTrigger>
               <DataTrigger Binding="{Binding IsChecked, ElementName=BackgroundToggle}" Value="True">
-                <Setter Property="OverlayBackground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
+                <Setter Property="OverlayBackground" Value="{DynamicResource MaterialDesign3.Brush.Primary}" />
               </DataTrigger>
             </Style.Triggers>
           </Style>
         </materialDesign:DrawerHost.Style>
 
         <materialDesign:DrawerHost.LeftDrawerContent>
-          <StackPanel Margin="16">
-            <TextBlock Margin="4"
-                       HorizontalAlignment="Center"
-                       Text="LEFT FIELD" />
-
-            <Button Margin="4"
-                    HorizontalAlignment="Center"
-                    Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}"
-                    CommandParameter="{x:Static Dock.Left}"
-                    Content="CLOSE THIS"
-                    Style="{StaticResource MaterialDesignFlatButton}" />
-
-            <Button Margin="4"
-                    HorizontalAlignment="Center"
-                    Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}"
-                    Content="CLOSE ALL"
-                    Style="{StaticResource MaterialDesignFlatButton}" />
+          <StackPanel Width="360" TextElement.Foreground="{DynamicResource MaterialDesign3.Brush.OnSurface}">
+            <DockPanel Margin="28,12,12,12">
+              <Button DockPanel.Dock="Right" AutomationProperties.Name="Close drawer"
+                      Style="{StaticResource MaterialDesignIconButton}"
+                      Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}" CommandParameter="{x:Static Dock.Left}">
+                <materialDesign:PackIcon Kind="Close" />
+              </Button>
+              <TextBlock VerticalAlignment="Center" Text="Mail" FontSize="22" />
+            </DockPanel>
+            <ListBox SelectedIndex="0" Style="{StaticResource MaterialDesign3.NavigationDrawerListBox}" Background="Transparent">
+              <ListBoxItem Content="Inbox" materialDesign:BadgedAssist.Badge="12"
+                           materialDesign:NavigationDrawerAssist.SelectedIcon="Inbox" materialDesign:NavigationDrawerAssist.UnselectedIcon="InboxOutline" />
+              <ListBoxItem Content="Starred" materialDesign:NavigationDrawerAssist.SelectedIcon="Star"
+                           materialDesign:NavigationDrawerAssist.UnselectedIcon="StarOutline" />
+              <ListBoxItem Content="Sent" materialDesign:NavigationDrawerAssist.SelectedIcon="Send"
+                           materialDesign:NavigationDrawerAssist.UnselectedIcon="SendOutline" />
+              <ListBoxItem Content="Trash" materialDesign:NavigationDrawerAssist.SelectedIcon="Delete"
+                           materialDesign:NavigationDrawerAssist.UnselectedIcon="DeleteOutline" />
+            </ListBox>
           </StackPanel>
         </materialDesign:DrawerHost.LeftDrawerContent>
 
@@ -90,14 +87,14 @@
             <Button Margin="4"
                     VerticalAlignment="Center"
                     Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}"
-                    Content="CLOSE ALL"
+                    Content="Close all"
                     Style="{StaticResource MaterialDesignFlatButton}" />
 
             <Button Margin="4"
                     VerticalAlignment="Center"
                     Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}"
                     CommandParameter="{x:Static Dock.Top}"
-                    Content="CLOSE THIS"
+                    Content="Close"
                     Style="{StaticResource MaterialDesignFlatButton}" />
           </StackPanel>
         </materialDesign:DrawerHost.TopDrawerContent>
@@ -112,13 +109,13 @@
                     HorizontalAlignment="Center"
                     Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}"
                     CommandParameter="{x:Static Dock.Right}"
-                    Content="CLOSE THIS"
+                    Content="Close"
                     Style="{StaticResource MaterialDesignFlatButton}" />
 
             <Button Margin="4"
                     HorizontalAlignment="Center"
                     Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}"
-                    Content="CLOSE ALL"
+                    Content="Close all"
                     Style="{StaticResource MaterialDesignFlatButton}" />
           </StackPanel>
         </materialDesign:DrawerHost.RightDrawerContent>
@@ -129,25 +126,28 @@
                       Orientation="Horizontal">
             <TextBlock Margin="4"
                        VerticalAlignment="Center"
-                       Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Foreground}"
+                       Foreground="{DynamicResource MaterialDesign.Brush.Secondary.Container.Foreground}"
                        Text="BOTTOM BRACKET" />
 
             <Button Margin="4"
                     VerticalAlignment="Center"
                     Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}"
-                    Content="CLOSE ALL"
+                    Content="Close all"
                     Style="{StaticResource MaterialDesignFlatButton}" />
 
             <Button Margin="4"
                     VerticalAlignment="Center"
                     Command="{x:Static materialDesign:DrawerHost.CloseDrawerCommand}"
                     CommandParameter="{x:Static Dock.Bottom}"
-                    Content="CLOSE THIS"
+                    Content="Close"
                     Style="{StaticResource MaterialDesignFlatButton}" />
           </StackPanel>
         </materialDesign:DrawerHost.BottomDrawerContent>
 
         <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Grid.Resources>
+            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFilledIconButton}" />
+          </Grid.Resources>
           <Grid.RowDefinitions>
             <RowDefinition />
             <RowDefinition />
@@ -164,36 +164,36 @@
                   Grid.Column="0"
                   Margin="4"
                   Command="{x:Static materialDesign:DrawerHost.OpenDrawerCommand}"
-                  CommandParameter="{x:Static Dock.Left}"
+                  AutomationProperties.Name="Open left drawer" CommandParameter="{x:Static Dock.Left}"
                   Content="{materialDesign:PackIcon Kind=ArrowLeft}" />
 
           <Button Grid.Row="0"
                   Grid.Column="1"
                   Margin="4"
                   Command="{x:Static materialDesign:DrawerHost.OpenDrawerCommand}"
-                  CommandParameter="{x:Static Dock.Top}"
+                  AutomationProperties.Name="Open top drawer" CommandParameter="{x:Static Dock.Top}"
                   Content="{materialDesign:PackIcon Kind=ArrowUp}" />
 
           <Button Grid.Row="1"
                   Grid.Column="2"
                   Margin="4"
                   Command="{x:Static materialDesign:DrawerHost.OpenDrawerCommand}"
-                  CommandParameter="{x:Static Dock.Right}"
+                  AutomationProperties.Name="Open right drawer" CommandParameter="{x:Static Dock.Right}"
                   Content="{materialDesign:PackIcon Kind=ArrowRight}" />
 
           <Button Grid.Row="2"
                   Grid.Column="1"
                   Margin="4"
                   Command="{x:Static materialDesign:DrawerHost.OpenDrawerCommand}"
-                  CommandParameter="{x:Static Dock.Bottom}"
+                  AutomationProperties.Name="Open bottom drawer" CommandParameter="{x:Static Dock.Bottom}"
                   Content="{materialDesign:PackIcon Kind=ArrowDown}" />
 
           <Button Grid.Row="1"
                   Grid.Column="1"
                   Margin="4"
                   Command="{x:Static materialDesign:DrawerHost.OpenDrawerCommand}"
-                  Content="{materialDesign:PackIcon Kind=ArrowAll}"
-                  Style="{StaticResource MaterialDesignRaisedSecondaryButton}" />
+                  AutomationProperties.Name="Open all drawers" Content="{materialDesign:PackIcon Kind=ArrowAll}"
+                  Style="{StaticResource MaterialDesignFilledTonalIconButton}" />
         </Grid>
 
       </materialDesign:DrawerHost>

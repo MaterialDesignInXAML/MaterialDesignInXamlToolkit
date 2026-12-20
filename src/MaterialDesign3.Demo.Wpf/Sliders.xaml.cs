@@ -9,4 +9,10 @@ public partial class Sliders
         DataContext = new SlidersViewModel();
         InitializeComponent();
     }
+
+    private void OnExamplesSizeChanged(object sender, System.Windows.SizeChangedEventArgs e)
+    {
+        var examples = (System.Windows.Controls.Primitives.UniformGrid)sender;
+        examples.Columns = e.NewSize.Width < 760 ? 1 : 2;
+    }
 }

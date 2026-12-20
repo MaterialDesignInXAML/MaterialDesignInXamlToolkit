@@ -1,0 +1,43 @@
+<UserControl x:Class="MaterialDesign3Demo.ColorPickers"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:smtx="clr-namespace:ShowMeTheXAML;assembly=ShowMeTheXAML">
+  <StackPanel>
+    <TextBlock Style="{StaticResource PageTitleTextBlock}" Text="Color picker" />
+    <TextBlock TextWrapping="Wrap" Margin="0,8,0,16"
+               Text="Choose a hue, then click or drag in the color field. Use the arrow keys to adjust saturation and brightness. Hold Shift for larger steps." />
+    <WrapPanel>
+      <smtx:XamlDisplay UniqueKey="color_picker_interactive">
+        <materialDesign:ColorPicker x:Name="Picker" Width="348" Height="264" Color="#6750A4" />
+      </smtx:XamlDisplay>
+      <StackPanel Width="224" Margin="0,0,0,16">
+        <Border Height="88" CornerRadius="12" BorderThickness="1" BorderBrush="{DynamicResource MaterialDesign3.Brush.OutlineVariant}">
+          <Border.Background>
+            <SolidColorBrush Color="{Binding Color, ElementName=Picker}" />
+          </Border.Background>
+        </Border>
+        <TextBox Margin="0,16" materialDesign:HintAssist.Hint="Selected color"
+                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                 Text="{Binding Color, ElementName=Picker, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+        <ComboBox materialDesign:HintAssist.Hint="Hue slider position"
+                  Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                  SelectedValuePath="Content" SelectedValue="{Binding HueSliderPosition, ElementName=Picker, Mode=TwoWay}">
+          <ComboBoxItem Content="{x:Static Dock.Bottom}" />
+          <ComboBoxItem Content="{x:Static Dock.Top}" />
+          <ComboBoxItem Content="{x:Static Dock.Left}" />
+          <ComboBoxItem Content="{x:Static Dock.Right}" />
+        </ComboBox>
+      </StackPanel>
+    </WrapPanel>
+    <TextBlock Style="{StaticResource PageSectionTitleTextBlock}" Text="Vertical and disabled" />
+    <WrapPanel>
+      <smtx:XamlDisplay UniqueKey="color_picker_vertical">
+        <materialDesign:ColorPicker Width="280" Height="176" HueSliderPosition="Right" Color="#00897B" />
+      </smtx:XamlDisplay>
+      <smtx:XamlDisplay UniqueKey="color_picker_disabled">
+        <materialDesign:ColorPicker Width="280" Height="176" IsEnabled="False" Color="{Binding Color, ElementName=Picker, Mode=OneWay}" />
+      </smtx:XamlDisplay>
+    </WrapPanel>
+  </StackPanel>
+</UserControl>
