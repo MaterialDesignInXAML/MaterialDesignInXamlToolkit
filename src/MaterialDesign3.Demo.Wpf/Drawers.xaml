@@ -145,6 +145,9 @@
         </materialDesign:DrawerHost.BottomDrawerContent>
 
         <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Grid.Resources>
+            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFilledIconButton}" />
+          </Grid.Resources>
           <Grid.RowDefinitions>
             <RowDefinition />
             <RowDefinition />
@@ -190,7 +193,7 @@
                   Margin="4"
                   Command="{x:Static materialDesign:DrawerHost.OpenDrawerCommand}"
                   AutomationProperties.Name="Open all drawers" Content="{materialDesign:PackIcon Kind=ArrowAll}"
-                  Style="{StaticResource MaterialDesignRaisedSecondaryButton}" />
+                  Style="{StaticResource MaterialDesignFilledTonalIconButton}" />
         </Grid>
 
       </materialDesign:DrawerHost>

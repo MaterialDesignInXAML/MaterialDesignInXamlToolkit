@@ -185,10 +185,12 @@
           </materialDesign:TreeListView>
           <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
             <Button AutomationProperties.Name="Add an item" Command="{Binding AddListTreeItemCommand}"
+                    Style="{StaticResource MaterialDesignFilledIconButton}"
                     ToolTip="Add an item"
                     Content="{materialDesign:PackIcon Kind=Add}"/>
 
             <Button AutomationProperties.Name="Remove selected items" Command="{Binding RemoveListTreeItemCommand}"
+                    Style="{StaticResource MaterialDesignFilledIconButton}"
                     ToolTip="Remove selected item(s)"
                     Content="{materialDesign:PackIcon Kind=Remove}"/>
 

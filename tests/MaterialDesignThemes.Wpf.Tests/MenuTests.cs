@@ -15,11 +15,13 @@ public class MenuTests
         panel.Resources.MergedDictionaries.Add(styles);
         var combo = new ComboBox { Items = { "One", "Two" } };
         var popup = new PopupBox { TabIndex = 4 };
+        var labeledPopup = new PopupBox { ToggleContent = "More actions" };
         System.Windows.Automation.AutomationProperties.SetName(popup, "More actions");
         var action = new Button { Style = (Style)styles["MaterialDesignPopupBoxButton"] };
         var item = new MenuItem { Header = "Open", IsCheckable = true };
         panel.Children.Add(combo);
         panel.Children.Add(popup);
+        panel.Children.Add(labeledPopup);
         panel.Children.Add(action);
         panel.Children.Add(item);
         var menu = new ContextMenu { Style = (Style)styles[typeof(ContextMenu)] };
@@ -56,6 +58,12 @@ public class MenuTests
             panel.Children.Remove(option);
 
             var toggle = (ToggleButton)popup.Template.FindName(PopupBox.TogglePartName, popup);
+            var stateLayer = (Border)toggle.Template.FindName("stateLayer", toggle);
+            await Assert.That(toggle.RenderSize).IsEqualTo(new Size(48, 48));
+            await Assert.That(stateLayer.RenderSize).IsEqualTo(new Size(40, 40));
+            await Assert.That(stateLayer.CornerRadius).IsEqualTo(new CornerRadius(20));
+            var labeledToggle = (ToggleButton)labeledPopup.Template.FindName(PopupBox.TogglePartName, labeledPopup);
+            await Assert.That(labeledToggle.ActualWidth).IsGreaterThan(48d);
             await Assert.That(toggle.TabIndex).IsEqualTo(4);
             await Assert.That(System.Windows.Automation.AutomationProperties.GetName(toggle)).IsEqualTo("More actions");
             await Assert.That(popup.PopupElevation).IsEqualTo(Elevation.Dp3);

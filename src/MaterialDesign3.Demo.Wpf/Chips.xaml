@@ -75,7 +75,7 @@
     <TextBlock Style="{StaticResource ChipsHeadline}" Text="Suggestion chips" />
     <smtx:XamlDisplay UniqueKey="chips_md3_Suggestion">
       <WrapPanel>
-        <materialDesign:Chip Content="Sounds good!"
+        <materialDesign:Chip Content="Sounds good!" Icon="{materialDesign:PackIcon Kind=ThumbUpOutline}"
             Click="Suggestion_OnClick" Style="{StaticResource MaterialDesignSuggestionChip}" />
         <materialDesign:Chip Content="What time?"
             Click="Suggestion_OnClick" Style="{StaticResource MaterialDesignSuggestionChip}" />

@@ -98,7 +98,7 @@
           </GroupBox.Header>
 
           <StackPanel Orientation="Vertical">
-            <Button AutomationProperties.Name="Reload" HorizontalAlignment="Stretch"
+            <Button AutomationProperties.Name="Reload" Style="{StaticResource MaterialDesignFilledIconButton}"
                     Command="{Binding ResetToDefaultsCommand}"
                     Content="{materialDesign:PackIcon Kind=Reload}" />
 

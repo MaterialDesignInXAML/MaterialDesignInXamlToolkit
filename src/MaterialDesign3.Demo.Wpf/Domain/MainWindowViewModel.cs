@@ -322,8 +322,8 @@ public partial class MainWindowViewModel : ViewModelBase
                 DocumentationLink.StyleLink("Chip"),
                 DocumentationLink.ApiLink<Chip>()
             ],
-            selectedIcon: PackIconKind.None,
-            unselectedIcon: PackIconKind.None);
+            selectedIcon: PackIconKind.LabelMultiple,
+            unselectedIcon: PackIconKind.LabelMultipleOutline);
 
         yield return new DemoItem(
             "Tabs",

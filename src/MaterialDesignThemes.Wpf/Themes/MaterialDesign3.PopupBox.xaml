@@ -41,7 +41,10 @@
             <converters:ElevationRadiusConverter x:Key="RtlElevationRadiusConverter" Multiplier="1" />
           </ControlTemplate.Resources>
           <Grid>
+            <!-- The default 24 DIP icon already has 4 DIP margins on each side.
+                 Keep it inside the 40 DIP state layer while letting labeled toggles grow. -->
             <ToggleButton x:Name="PART_Toggle"
+                          Padding="4,0"
                           AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
                           Background="{TemplateBinding Background}"
                           BorderBrush="{TemplateBinding BorderBrush}"
