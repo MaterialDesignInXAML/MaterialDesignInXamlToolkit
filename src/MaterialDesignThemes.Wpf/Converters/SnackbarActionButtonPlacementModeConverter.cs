@@ -8,9 +8,11 @@ public class SnackbarActionButtonPlacementModeConverter : IMultiValueConverter
     public static readonly SnackbarActionButtonPlacementModeConverter Instance = new();
     public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
     {
-        var mode = (SnackbarActionButtonPlacementMode)values[0];
-        var inlineMaxHeight = (double)values[1];
-        var actualHeight = (double)values[2];
+        if (values is not [SnackbarActionButtonPlacementMode mode, double inlineMaxHeight, double actualHeight])
+        {
+            return DependencyProperty.UnsetValue;
+        }
+
         return mode switch
         {
             SnackbarActionButtonPlacementMode.Auto when actualHeight <= inlineMaxHeight => Dock.Right,
