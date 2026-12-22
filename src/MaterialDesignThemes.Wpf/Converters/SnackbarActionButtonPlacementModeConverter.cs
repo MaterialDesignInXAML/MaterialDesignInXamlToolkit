@@ -8,7 +8,7 @@ public class SnackbarActionButtonPlacementModeConverter : IMultiValueConverter
     public static readonly SnackbarActionButtonPlacementModeConverter Instance = new();
     public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
     {
-        if (values is not [SnackbarActionButtonPlacementMode mode, double inlineMaxHeight, double actualHeight])
+        if (values is not [SnackbarActionButtonPlacementMode mode, double inlineMaxHeight, double actualHeight, ..])
         {
             return DependencyProperty.UnsetValue;
         }
