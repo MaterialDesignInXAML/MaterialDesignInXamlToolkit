@@ -7,6 +7,32 @@ public class TabControlTests : TestBase
 {
     [Test]
     [DoesNotRequireInteraction]
+    [Description("Issue 3670")]
+    public async Task OnLoad_TabHeaderIconMatchesLabelForeground()
+    {
+        IVisualElement<TabControl> tabControl = await LoadXaml<TabControl>(@"
+<TabControl>
+  <TabItem>
+    <TabItem.Header>
+      <StackPanel Orientation=""Horizontal"">
+        <materialDesign:PackIcon Kind=""Bin"" />
+        <TextBlock Text=""Tab 1"" />
+      </StackPanel>
+    </TabItem.Header>
+  </TabItem>
+  <TabItem Header=""Tab 2"" />
+</TabControl>");
+
+        IVisualElement<Wpf.PackIcon> icon = await tabControl.GetElement<Wpf.PackIcon>("/TabItem[0]/PackIcon[0]");
+        IVisualElement<TextBlock> label = await tabControl.GetElement<TextBlock>("/TabItem[0]/TextBlock[0]");
+        Color? foreground = await label.GetForegroundColor();
+
+        await Assert.That(foreground).IsNotNull();
+        await Assert.That(await icon.GetForegroundColor()).IsEqualTo(foreground);
+    }
+
+    [Test]
+    [DoesNotRequireInteraction]
     [Description("Issue 2602")]
     public async Task OnLoad_ThemeBrushesSet()
     {
