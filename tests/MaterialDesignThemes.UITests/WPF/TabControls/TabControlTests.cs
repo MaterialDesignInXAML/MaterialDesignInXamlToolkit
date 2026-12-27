@@ -33,6 +33,44 @@ public class TabControlTests : TestBase
 
     [Test]
     [DoesNotRequireInteraction]
+    [Description("Issue 3670")]
+    public async Task OnLoad_UserImplicitPackIconStyle_AppliesInHeaderAndContent()
+    {
+        IVisualElement<Grid> grid = await LoadXaml<Grid>("""
+            <Grid>
+              <Grid.Resources>
+                <Style TargetType="materialDesign:PackIcon" BasedOn="{StaticResource {x:Type materialDesign:PackIcon}}">
+                  <Setter Property="Width" Value="40" />
+                  <Setter Property="Height" Value="40" />
+                </Style>
+              </Grid.Resources>
+              <TabControl>
+                <TabItem>
+                  <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                      <materialDesign:PackIcon Kind="Bin" />
+                      <TextBlock Text="Tab 1" />
+                    </StackPanel>
+                  </TabItem.Header>
+                  <Label>
+                    <materialDesign:PackIcon Kind="Bin" />
+                  </Label>
+                </TabItem>
+              </TabControl>
+            </Grid>
+            """);
+
+        IVisualElement<Wpf.PackIcon> headerIcon = await grid.GetElement<Wpf.PackIcon>("/TabItem[0]/PackIcon[0]");
+        IVisualElement<Wpf.PackIcon> contentIcon = await grid.GetElement<Wpf.PackIcon>("/Label[0]/PackIcon[0]");
+
+        double headerWidth = await headerIcon.GetActualWidth();
+        double contentWidth = await contentIcon.GetActualWidth();
+
+        await Assert.That((headerWidth, contentWidth)).IsEqualTo((40d, 40d));
+    }
+
+    [Test]
+    [DoesNotRequireInteraction]
     [Description("Issue 2602")]
     public async Task OnLoad_ThemeBrushesSet()
     {
