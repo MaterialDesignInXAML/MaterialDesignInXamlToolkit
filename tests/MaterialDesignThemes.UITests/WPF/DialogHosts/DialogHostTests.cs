@@ -522,22 +522,13 @@ public class DialogHostTests : TestBase
             await Assert.That(await item.GetIsVisible()).IsTrue();
             await Assert.That(await item.GetActualHeight()).IsGreaterThan(0);
         });
-
-        // Use the nested popup's screen coordinates rather than translating through the main window.
-        Point itemCenter = await item.RemoteExecute(GetItemScreenCenter);
-        await item.SendInput(MouseInput.MoveAbsolute((int)itemCenter.X, (int)itemCenter.Y));
-        await Wait.For(async () => await Assert.That(await item.GetIsMouseOver()).IsTrue());
-        await item.SendInput(MouseInput.LeftDown());
-        await item.SendInput(MouseInput.LeftUp());
+        await item.LeftClick();
 
         await Wait.For(async () =>
         {
             var index = await comboBox.GetSelectedIndex();
             await Assert.That(index).IsEqualTo(1);
         });
-
-        static Point GetItemScreenCenter(ComboBoxItem item)
-            => item.PointToScreen(new Point(item.ActualWidth / 2, item.ActualHeight / 2));
     }
 
     [Test]
