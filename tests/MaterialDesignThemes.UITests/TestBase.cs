@@ -9,6 +9,7 @@ using TUnit.Core.Interfaces;
 [assembly: GenerateHelpers(typeof(DecimalUpDown))]
 [assembly: GenerateHelpers(typeof(DialogHost))]
 [assembly: GenerateHelpers(typeof(DrawerHost))]
+[assembly: GenerateHelpers(typeof(LongUpDown))]
 [assembly: GenerateHelpers(typeof(NumericUpDown))]
 [assembly: GenerateHelpers(typeof(PopupBox))]
 [assembly: GenerateHelpers(typeof(ComboBoxPopup))]
