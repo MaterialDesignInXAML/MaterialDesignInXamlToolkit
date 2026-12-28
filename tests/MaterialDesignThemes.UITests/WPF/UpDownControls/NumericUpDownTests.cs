@@ -1,4 +1,4 @@
-using System.Windows.Data;
+﻿using System.Windows.Data;
 using MaterialDesignThemes.UITests.Samples.UpDownControls;
 
 namespace MaterialDesignThemes.UITests.WPF.UpDownControls;
@@ -312,5 +312,47 @@ public class NumericUpDownTests : TestBase
         {
             return ((BoundNumericUpDownViewModel)numericUpDown.DataContext).Value;
         }
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task EnterKey_WithValueAboveMaximum_ShowsCoercedValueAndSelectsAllText()
+    {
+        var numericUpDown = await LoadXaml<NumericUpDown>("""
+        <materialDesign:NumericUpDown Value="1" Maximum="10" />
+        """);
+        var textBox = await numericUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await textBox.MoveKeyboardFocus();
+        await textBox.SetText("99");
+        await textBox.SendInput(new KeyboardInput(Key.Enter));
+
+        await Wait.For(async () =>
+        {
+            await Assert.That(await numericUpDown.GetValue()).IsEqualTo(10);
+            await Assert.That(await textBox.GetText()).IsEqualTo("10");
+            await Assert.That(await textBox.GetSelectedText()).IsEqualTo("10");
+        });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task EnterKey_WithInvalidText_RestoresValueText()
+    {
+        var numericUpDown = await LoadXaml<NumericUpDown>("""
+        <materialDesign:NumericUpDown Value="5" />
+        """);
+        var textBox = await numericUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await textBox.MoveKeyboardFocus();
+        await textBox.SetText("abc");
+        await textBox.SendInput(new KeyboardInput(Key.Enter));
+
+        await Wait.For(async () =>
+        {
+            await Assert.That(await numericUpDown.GetValue()).IsEqualTo(5);
+            await Assert.That(await textBox.GetText()).IsEqualTo("5");
+            await Assert.That(await textBox.GetSelectedText()).IsEqualTo("5");
+        });
     }
 }

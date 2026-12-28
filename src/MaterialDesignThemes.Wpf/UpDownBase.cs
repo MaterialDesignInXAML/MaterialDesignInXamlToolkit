@@ -234,7 +234,9 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
 
     }
 
-    private void OnTextBoxLostFocus(object sender, EventArgs e)
+    private void OnTextBoxLostFocus(object sender, EventArgs e) => CommitValue();
+
+    private void CommitValue()
     {
         if (_textBoxField is { } textBoxField)
         {
@@ -280,6 +282,14 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
         {
             OnDecrease();
             e.Handled = true;
+        }
+        else if (e.Key == Key.Enter && _textBoxField is { } textBox)
+        {
+            // Value already tracks the text as it is typed; Enter confirms it by replacing the text with the
+            // (possibly coerced) value and selecting it so the next value can be typed straight away.
+            // Not marked handled so a default button still receives the Enter key.
+            CommitValue();
+            textBox.SelectAll();
         }
         base.OnPreviewKeyDown(e);
     }
