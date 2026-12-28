@@ -394,4 +394,20 @@ public class NumericUpDownTests : TestBase
             await Assert.That(await numericUpDown.GetValue()).IsEqualTo(2);
         });
     }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task IsEditable_WhenFalse_HidesClearButton()
+    {
+        var numericUpDown = await LoadXaml<NumericUpDown>("""
+        <materialDesign:NumericUpDown Value="1" IsEditable="False" materialDesign:TextFieldAssist.HasClearButton="True" />
+        """);
+        var clearButton = await numericUpDown.GetElement<Button>("PART_ClearButton");
+
+        await Assert.That(await clearButton.GetVisibility()).IsEqualTo(Visibility.Collapsed);
+
+        await numericUpDown.SetProperty(UpDownBase.IsEditableProperty, true);
+
+        await Wait.For(async () => { await Assert.That(await clearButton.GetVisibility()).IsEqualTo(Visibility.Visible); });
+    }
 }
