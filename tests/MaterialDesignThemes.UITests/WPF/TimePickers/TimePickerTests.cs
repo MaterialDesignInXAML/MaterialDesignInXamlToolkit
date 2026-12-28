@@ -586,6 +586,31 @@ public class TimePickerTests : TestBase
         await Assert.That(await textBox.GetIsFocused()).IsTrue();
         await Assert.That(await timePickerTextBox.GetIsFocused()).IsFalse();
     }
+
+    [Test]
+    [DoesNotRequireInteraction]
+    public async Task TimePicker_ReapplyingStyleWhileLoaded_DoesNotThrow()
+    {
+        // Arrange
+        var stackPanel = await LoadXaml<StackPanel>("""
+            <StackPanel>
+              <materialDesign:TimePicker />
+            </StackPanel>
+            """);
+        var timePicker = await stackPanel.GetElement<TimePicker>("/TimePicker");
+
+        static void ReapplyStyle(TimePicker timePicker)
+        {
+            Style style = timePicker.Style;
+            timePicker.Style = null;
+            timePicker.Style = style;
+            timePicker.UpdateLayout();
+        }
+
+        // Act & Assert
+        await timePicker.RemoteExecute(ReapplyStyle);
+        await Assert.That(await timePicker.GetIsLoaded()).IsTrue();
+    }
 }
 
 public class OnlyTenOClockValidationRule : ValidationRule

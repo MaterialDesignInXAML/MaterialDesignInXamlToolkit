@@ -122,14 +122,6 @@
                                      Duration="0" />
                   </Storyboard>
                 </VisualState>
-                <VisualState x:Name="Indeterminate">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="IndeterminateCheck"
-                                     Storyboard.TargetProperty="(UIElement.Opacity)"
-                                     To="1"
-                                     Duration="0" />
-                  </Storyboard>
-                </VisualState>
               </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
             <Grid x:Name="OffGrid"
