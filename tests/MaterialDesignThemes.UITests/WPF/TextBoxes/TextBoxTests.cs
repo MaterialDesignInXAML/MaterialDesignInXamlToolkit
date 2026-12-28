@@ -1,6 +1,8 @@
 ﻿using System.Globalization;
 using System.Windows.Media;
 using MaterialDesignThemes.UITests.Samples.Validation;
+using MaterialDesignThemes.Wpf.Behaviors;
+using Microsoft.Xaml.Behaviors;
 
 namespace MaterialDesignThemes.UITests.WPF.TextBoxes;
 
@@ -97,7 +99,7 @@ public class TextBoxTests : TestBase
         await textBox.SetText("");
 
         //Assert
-        await Wait.For(async () => { await Assert.That(await textBox.GetActualHeight()).IsEqualTo(initialHeight); });
+        await Wait.For(async () => await Assert.That(await textBox.GetActualHeight()).IsEqualTo(initialHeight));
         Rect rect = await textBox.GetCoordinates();
         await Assert.That(rect).IsEqualTo(initialRect);
     }
@@ -595,7 +597,7 @@ public class TextBoxTests : TestBase
 
     [Test]
     [Description("Issue 4108")]
-    public async Task SelectAllOnFocus_ClickingClearButtonWhileUnfocused_ClearsText()
+    public async Task SelectAllOnFocusBehavior_ClickingClearButtonWhileUnfocused_ClearsText()
     {
         var stackPanel = await LoadXaml<StackPanel>("""
         <StackPanel>
@@ -604,10 +606,13 @@ public class TextBoxTests : TestBase
                    Width="200"
                    Style="{StaticResource MaterialDesignOutlinedTextBox}"
                    Text="Some text"
-                   materialDesign:TextFieldAssist.HasClearButton="True"
-                   materialDesign:TextFieldAssist.SelectAllOnFocus="True" />
+                   materialDesign:TextFieldAssist.HasClearButton="True">
+            <i:Interaction.Behaviors>
+              <behaviors:SelectAllOnFocusBehavior />
+            </i:Interaction.Behaviors>
+          </TextBox>
         </StackPanel>
-        """);
+        """, ("i", typeof(Interaction)), ("behaviors", typeof(SelectAllOnFocusBehavior)));
         var otherTextBox = await stackPanel.GetElement<TextBox>("/TextBox");
         var target = await stackPanel.GetElement<TextBox>("Target");
         var clearButton = await target.GetElement<Button>("PART_ClearButton");
@@ -616,6 +621,98 @@ public class TextBoxTests : TestBase
         await clearButton.LeftClick();
 
         await Wait.For(async () => { await Assert.That(await target.GetText()).IsNullOrEmpty(); });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocusBehavior_WhenTabbingIn_SelectsAllText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <TextBox x:Name="Target" Width="200" Text="Some text">
+            <i:Interaction.Behaviors>
+              <behaviors:SelectAllOnFocusBehavior />
+            </i:Interaction.Behaviors>
+          </TextBox>
+        </StackPanel>
+        """, ("i", typeof(Interaction)), ("behaviors", typeof(SelectAllOnFocusBehavior)));
+        var otherTextBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var target = await stackPanel.GetElement<TextBox>("Target");
+
+        await otherTextBox.MoveKeyboardFocus();
+        await otherTextBox.SendInput(new KeyboardInput(Key.Tab));
+
+        await Wait.For(async () => { await Assert.That(await target.GetSelectedText()).IsEqualTo("Some text"); });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocusBehavior_WhenClickingIn_SelectsAllText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <TextBox x:Name="Target" Width="200" Text="Some text">
+            <i:Interaction.Behaviors>
+              <behaviors:SelectAllOnFocusBehavior />
+            </i:Interaction.Behaviors>
+          </TextBox>
+        </StackPanel>
+        """, ("i", typeof(Interaction)), ("behaviors", typeof(SelectAllOnFocusBehavior)));
+        var otherTextBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var target = await stackPanel.GetElement<TextBox>("Target");
+
+        await otherTextBox.MoveKeyboardFocus();
+        await target.LeftClick();
+
+        await Wait.For(async () => { await Assert.That(await target.GetSelectedText()).IsEqualTo("Some text"); });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocusBehavior_WhenMouseMovesSlightlyDuringClick_SelectsAllText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <TextBox x:Name="Target" Width="200" Text="Some text">
+            <i:Interaction.Behaviors>
+              <behaviors:SelectAllOnFocusBehavior />
+            </i:Interaction.Behaviors>
+          </TextBox>
+        </StackPanel>
+        """, ("i", typeof(Interaction)), ("behaviors", typeof(SelectAllOnFocusBehavior)));
+        var otherTextBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var target = await stackPanel.GetElement<TextBox>("Target");
+
+        await otherTextBox.MoveKeyboardFocus();
+        await target.MoveCursorTo(Position.Center);
+        await target.SendInput(MouseInput.LeftDown());
+        await target.SendInput(MouseInput.MoveRelative(xOffset: 2));
+        await target.SendInput(MouseInput.LeftUp());
+
+        await Wait.For(async () => { await Assert.That(await target.GetSelectedText()).IsEqualTo("Some text"); });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocusBehavior_WhenNotAttached_ClickingInDoesNotSelectText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <TextBox x:Name="Target" Width="200" Text="Some text" />
+        </StackPanel>
+        """);
+        var otherTextBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var target = await stackPanel.GetElement<TextBox>("Target");
+
+        await otherTextBox.MoveKeyboardFocus();
+        await target.LeftClick();
+
+        await Wait.For(async () => { await Assert.That(await target.GetIsKeyboardFocused()).IsTrue(); });
+        await Assert.That(await target.GetSelectedText()).IsNullOrEmpty();
     }
 }
 
