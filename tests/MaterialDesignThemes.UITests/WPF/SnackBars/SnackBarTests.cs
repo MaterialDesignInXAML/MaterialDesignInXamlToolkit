@@ -15,9 +15,7 @@ public class SnackBarTests : TestBase
         IVisualElement<Button> actionButton = await message.GetElement<Button>("PART_ActionButton");
 
         await Assert.That(await textBlock.GetText()).IsEqualTo("Saved");
-        await Assert.That(await actionButton.RemoteExecute(GetDock)).IsEqualTo(Dock.Right);
-
-        static Dock GetDock(Button button) => DockPanel.GetDock(button);
+        await Assert.That(await actionButton.GetProperty<Dock>(DockPanel.DockProperty)).IsEqualTo(Dock.Right);
     }
 
     [Test]
