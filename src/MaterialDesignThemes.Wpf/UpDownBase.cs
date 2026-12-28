@@ -70,6 +70,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
 #endif
 
     private bool _isTextChanging;
+    private bool _isSettingTextFromValue;
 
     #region DependencyProperties
 
@@ -142,7 +143,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
 
         if (!upDownBase._isTextChanging && upDownBase._textBoxField is { } textBox)
         {
-            textBox.Text = upDownBase.FormatValue((T)e.NewValue);
+            upDownBase.SetTextFromValue(textBox, (T)e.NewValue);
         }
 
         upDownBase.UpdateDecreaseButtonEnabled();
@@ -245,7 +246,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
             && (e.Property != HexDigitsProperty || upDownBase.UseHexadecimal)
             && upDownBase._textBoxField is { } textBox)
         {
-            textBox.Text = upDownBase.FormatValue(upDownBase.Value);
+            upDownBase.SetTextFromValue(textBox, upDownBase.Value);
         }
     }
 
@@ -253,12 +254,73 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
 
     private bool UseHexadecimal => IsHexadecimal && SupportsHexadecimal;
 
-    private string? FormatValue(T value)
-        => UseHexadecimal && value is IFormattable formattable
-            ? formattable.ToString($"X{HexDigits}", CultureInfo.InvariantCulture)
-            : Convert.ToString(value, CultureInfo.CurrentCulture);
+    #endregion
+
+    #region DependencyProperty : DecimalPlaces
+
+    /// <summary>
+    /// Gets or sets the number of decimal places shown in the text area, padding with trailing zeros as needed.
+    /// Valid values are 0 through 29, inclusive.
+    /// This only affects how the value is displayed; <see cref="Value"/> is never rounded.
+    /// When <see langword="null"/> (the default), the value is shown without fixed formatting.
+    /// Ignored for integer types such as <see cref="NumericUpDown"/> and <see cref="LongUpDown"/>.
+    /// </summary>
+    public int? DecimalPlaces
+    {
+        get => (int?)GetValue(DecimalPlacesProperty);
+        set => SetValue(DecimalPlacesProperty, value);
+    }
+
+    public static readonly DependencyProperty DecimalPlacesProperty =
+        DependencyProperty.Register(nameof(DecimalPlaces), typeof(int?), SelfType,
+            new PropertyMetadata(null, OnDecimalPlacesChanged),
+            value => value is null or int and >= 0 and <= 29);
+
+    private static void OnDecimalPlacesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var upDownBase = ToUpDownBase(d);
+        if (upDownBase._textBoxField is { } textBox)
+        {
+            upDownBase.SetTextFromValue(textBox, upDownBase.Value);
+        }
+    }
+
+    // Integer types can't parse a fractional part back from the text ("12.00"), so DecimalPlaces only applies to
+    // types that can hold one.
+    private static readonly bool SupportsDecimalPlaces =
+        typeof(T) == typeof(decimal) || typeof(T) == typeof(double) || typeof(T) == typeof(float);
 
     #endregion
+
+    private string? FormatValue(T value)
+    {
+        if (value is IFormattable formattable)
+        {
+            if (UseHexadecimal)
+            {
+                return formattable.ToString($"X{HexDigits}", CultureInfo.InvariantCulture);
+            }
+            if (SupportsDecimalPlaces && DecimalPlaces is int decimalPlaces)
+            {
+                return formattable.ToString($"F{decimalPlaces}", CultureInfo.CurrentCulture);
+            }
+        }
+        return Convert.ToString(value, CultureInfo.CurrentCulture);
+    }
+
+    private void SetTextFromValue(TextBox textBox, T value)
+    {
+        // The formatted text can be less precise than Value (see DecimalPlaces), so it must not be parsed back into Value.
+        _isSettingTextFromValue = true;
+        try
+        {
+            textBox.Text = FormatValue(value);
+        }
+        finally
+        {
+            _isSettingTextFromValue = false;
+        }
+    }
 
     #endregion DependencyProperties
 
@@ -307,7 +369,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
         {
             _textBoxField.TextChanged += OnTextBoxTextChanged;
             _textBoxField.LostFocus += OnTextBoxLostFocus;
-            _textBoxField.Text = FormatValue(Value);
+            SetTextFromValue(_textBoxField, Value);
         }
 
     }
@@ -318,13 +380,13 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     {
         if (_textBoxField is { } textBoxField)
         {
-            textBoxField.Text = FormatValue(Value);
+            SetTextFromValue(textBoxField, Value);
         }
     }
 
     private void OnTextBoxTextChanged(object sender, EventArgs e)
     {
-        if (_textBoxField is { } textBoxField)
+        if (!_isSettingTextFromValue && _textBoxField is { } textBoxField)
         {
             NumberStyles? numberStyles = UseHexadecimal ? NumberStyles.HexNumber : null;
             CultureInfo culture = numberStyles.HasValue ? CultureInfo.InvariantCulture : CultureInfo.CurrentCulture;
