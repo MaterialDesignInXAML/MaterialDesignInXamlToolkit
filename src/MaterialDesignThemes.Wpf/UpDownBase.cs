@@ -22,8 +22,10 @@ public class UpDownBase<T> : UpDownBase
     private static T Clamp(T value, T min, T max) => T.Clamp(value, min, max);
     private static T Add(T value1, T value2) => value1 + value2;
     private static T Subtract(T value1, T value2) => value1 - value2;
-    private static bool TryParse(string text, IFormatProvider? formatProvider, [MaybeNullWhen(false)] out T value)
-        => T.TryParse(text, formatProvider, out value);
+    private static bool TryParse(string text, NumberStyles? numberStyles, IFormatProvider? formatProvider, [MaybeNullWhen(false)] out T value)
+        => numberStyles is { } styles
+            ? T.TryParse(text, styles, formatProvider, out value)
+            : T.TryParse(text, formatProvider, out value);
     private static int Compare(T value1, T value2) => value1.CompareTo(value2);
 #else
 public class UpDownBase<T, TArithmetic> : UpDownBase
@@ -41,8 +43,28 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     private static T Clamp(T value, T min, T max) => _arithmetic.Max(_arithmetic.Min(value, max), min);
     private static T Add(T value1, T value2) => _arithmetic.Add(value1, value2);
     private static T Subtract(T value1, T value2) => _arithmetic.Subtract(value1, value2);
-    private static bool TryParse(string text, IFormatProvider? formatProvider, [NotNullWhen(true)] out T value)
-        => _arithmetic.TryParse(text, formatProvider, out value);
+    private static bool TryParse(string text, NumberStyles? numberStyles, IFormatProvider? formatProvider, [NotNullWhen(true)] out T value)
+    {
+        if (numberStyles is not { } styles)
+        {
+            return _arithmetic.TryParse(text, formatProvider, out value);
+        }
+
+        object? result = Type.GetTypeCode(typeof(T)) switch
+        {
+            TypeCode.Byte => byte.TryParse(text, styles, formatProvider, out var v) ? v : null,
+            TypeCode.Int32 => int.TryParse(text, styles, formatProvider, out var v) ? v : null,
+            TypeCode.Int64 => long.TryParse(text, styles, formatProvider, out var v) ? v : null,
+            _ => null
+        };
+        if (result is T parsed)
+        {
+            value = parsed;
+            return true;
+        }
+        value = default!;
+        return false;
+    }
 
     private static int Compare(T value1, T value2) => _arithmetic.Compare(value1, value2);
 #endif
@@ -120,7 +142,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
 
         if (!upDownBase._isTextChanging && upDownBase._textBoxField is { } textBox)
         {
-            textBox.Text = Convert.ToString(e.NewValue, CultureInfo.CurrentCulture);
+            textBox.Text = upDownBase.FormatValue((T)e.NewValue);
         }
 
         upDownBase.UpdateDecreaseButtonEnabled();
@@ -182,6 +204,62 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
 
     #endregion
 
+    #region DependencyProperty : IsHexadecimal
+
+    /// <summary>
+    /// Gets or sets whether the value is shown and typed as hexadecimal (for example <c>FF</c> for 255).
+    /// Negative values are shown in two's complement. Only applies to <see cref="byte"/>, <see cref="int"/>
+    /// (<see cref="NumericUpDown"/>) and <see cref="long"/> (<see cref="LongUpDown"/>) values; ignored for other types.
+    /// </summary>
+    public bool IsHexadecimal
+    {
+        get => (bool)GetValue(IsHexadecimalProperty);
+        set => SetValue(IsHexadecimalProperty, value);
+    }
+
+    public static readonly DependencyProperty IsHexadecimalProperty =
+        DependencyProperty.Register(nameof(IsHexadecimal), typeof(bool), SelfType, new PropertyMetadata(false, OnIsHexadecimalChanged));
+
+    /// <summary>
+    /// Gets or sets the minimum number of hexadecimal digits shown when <see cref="IsHexadecimal"/> is in effect,
+    /// padding with leading zeros (for example <c>00FF</c> for 255 with 4 digits). Values that need more digits are
+    /// never truncated. When <see langword="null"/> (the default), the fewest digits needed are shown.
+    /// Typed text is padded when it is next reformatted, such as when the text area loses focus.
+    /// </summary>
+    public int? HexDigits
+    {
+        get => (int?)GetValue(HexDigitsProperty);
+        set => SetValue(HexDigitsProperty, value);
+    }
+
+    // Capped at 99, the largest precision .NET Framework supports for the "X" format.
+    public static readonly DependencyProperty HexDigitsProperty =
+        DependencyProperty.Register(nameof(HexDigits), typeof(int?), SelfType,
+            new PropertyMetadata(null, OnIsHexadecimalChanged),
+            value => value is null or int and >= 0 and <= 99);
+
+    private static void OnIsHexadecimalChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var upDownBase = ToUpDownBase(d);
+        if (SupportsHexadecimal
+            && (e.Property != HexDigitsProperty || upDownBase.UseHexadecimal)
+            && upDownBase._textBoxField is { } textBox)
+        {
+            textBox.Text = upDownBase.FormatValue(upDownBase.Value);
+        }
+    }
+
+    private static readonly bool SupportsHexadecimal = typeof(T) == typeof(byte) || typeof(T) == typeof(int) || typeof(T) == typeof(long);
+
+    private bool UseHexadecimal => IsHexadecimal && SupportsHexadecimal;
+
+    private string? FormatValue(T value)
+        => UseHexadecimal && value is IFormattable formattable
+            ? formattable.ToString($"X{HexDigits}", CultureInfo.InvariantCulture)
+            : Convert.ToString(value, CultureInfo.CurrentCulture);
+
+    #endregion
+
     #endregion DependencyProperties
 
     #region Event : ValueChangedEvent
@@ -229,7 +307,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
         {
             _textBoxField.TextChanged += OnTextBoxTextChanged;
             _textBoxField.LostFocus += OnTextBoxLostFocus;
-            _textBoxField.Text = Convert.ToString(Value, CultureInfo.CurrentCulture);
+            _textBoxField.Text = FormatValue(Value);
         }
 
     }
@@ -240,7 +318,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     {
         if (_textBoxField is { } textBoxField)
         {
-            textBoxField.Text = Convert.ToString(Value, CultureInfo.CurrentCulture);
+            textBoxField.Text = FormatValue(Value);
         }
     }
 
@@ -248,9 +326,12 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     {
         if (_textBoxField is { } textBoxField)
         {
+            NumberStyles? numberStyles = UseHexadecimal ? NumberStyles.HexNumber : null;
+            CultureInfo culture = numberStyles.HasValue ? CultureInfo.InvariantCulture : CultureInfo.CurrentCulture;
+
             // Skip when the text just mirrors Value: writing it back would push a coerced value to a TwoWay binding source
             // and overwrite a pending source update (e.g. one raised from a background thread).
-            if (TryParse(textBoxField.Text, CultureInfo.CurrentCulture, out T? value)
+            if (TryParse(textBoxField.Text, numberStyles, culture, out T? value)
                 && Compare(ClampValue(value), Value) != 0)
             {
                 _isTextChanging = true;
