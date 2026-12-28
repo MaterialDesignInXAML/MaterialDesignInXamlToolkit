@@ -35,6 +35,8 @@
     <PackageVersion Include="System.Private.Uri" Version="4.3.2" />
     <PackageVersion Include="System.ValueTuple" Version="4.6.2" />
     <PackageVersion Include="System.Text.RegularExpressions" Version="4.3.1" />
+    <!-- Pin TUnit's transitive dependency for GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89. -->
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="TUnit" Version="1.72.10" />
     <PackageVersion Include="VirtualizingWrapPanel" Version="2.5.4" />
     <PackageVersion Include="XAMLTest" Version="1.3.2" />
