@@ -187,6 +187,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
 
     /// <summary>
     /// Gets or sets the number of decimal places shown in the text area, padding with trailing zeros as needed.
+    /// Valid values are 0 through 29, inclusive.
     /// This only affects how the value is displayed; <see cref="Value"/> is never rounded.
     /// When <see langword="null"/> (the default), the value is shown without fixed formatting.
     /// Ignored for integer types such as <see cref="NumericUpDown"/> and <see cref="LongUpDown"/>.
@@ -200,7 +201,7 @@ public class UpDownBase<T, TArithmetic> : UpDownBase
     public static readonly DependencyProperty DecimalPlacesProperty =
         DependencyProperty.Register(nameof(DecimalPlaces), typeof(int?), SelfType,
             new PropertyMetadata(null, OnDecimalPlacesChanged),
-            value => value is null or int and >= 0 and <= 99);
+            value => value is null or int and >= 0 and <= 29);
 
     private static void OnDecimalPlacesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
