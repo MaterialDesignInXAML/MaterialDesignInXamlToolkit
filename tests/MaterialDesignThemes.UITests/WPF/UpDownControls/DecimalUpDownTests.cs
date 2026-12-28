@@ -304,4 +304,21 @@ public class DecimalUpDownTests: TestBase
             await Assert.That(await textBox.GetText()).IsEqualTo(4.25m.ToString("F3", CultureInfo.CurrentCulture));
         });
     }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task DecimalPlaces_WhenEnterPressed_DoesNotRoundValue()
+    {
+        var decimalUpDown = await LoadXaml<DecimalUpDown>("""
+        <materialDesign:DecimalUpDown DecimalPlaces="2" />
+        """);
+        var textBox = await decimalUpDown.GetElement<TextBox>("PART_TextBox");
+
+        await textBox.MoveKeyboardFocus();
+        await textBox.SetText(1.2345m.ToString(CultureInfo.CurrentCulture));
+        await textBox.SendInput(new KeyboardInput(Key.Enter));
+
+        await Wait.For(async () => { await Assert.That(await textBox.GetText()).IsEqualTo(1.2345m.ToString("F2", CultureInfo.CurrentCulture)); });
+        await Assert.That(await decimalUpDown.GetValue()).IsEqualTo(1.2345m);
+    }
 }
