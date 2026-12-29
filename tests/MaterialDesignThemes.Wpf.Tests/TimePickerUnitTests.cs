@@ -42,6 +42,56 @@ public class TimePickerUnitTests
     }
 
     [Test]
+    public async Task WithSeconds_SetAfterSelectedTime_KeepsSeconds()
+    {
+        var selectedTime = new DateTime(2000, 1, 1, 3, 5, 9);
+        // The same order as SelectedTime="..." WithSeconds="True" in XAML
+        TimePicker timePicker = new()
+        {
+            Language = XmlLanguage.GetLanguage("en-US"),
+            Is24Hours = true,
+            SelectedTime = selectedTime,
+            WithSeconds = true
+        };
+        timePicker.ApplyDefaultStyle();
+
+        await Assert.That(timePicker.Text).IsEqualTo("3:05:09");
+
+        var textBox = timePicker.FindVisualChild<TextBox>(TimePicker.TextBoxPartName);
+        textBox.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+
+        await Assert.That(timePicker.SelectedTime).IsEqualTo(selectedTime);
+    }
+
+    [Test]
+    public async Task WithSeconds_ChangedAfterTemplateApplied_UpdatesText()
+    {
+        TimePicker timePicker = CreateElement();
+        timePicker.Language = XmlLanguage.GetLanguage("en-US");
+        timePicker.Is24Hours = true;
+        timePicker.SelectedTime = new DateTime(2000, 1, 1, 3, 5, 0);
+
+        timePicker.WithSeconds = true;
+        await Assert.That(timePicker.Text).IsEqualTo("3:05:00");
+
+        timePicker.WithSeconds = false;
+        await Assert.That(timePicker.Text).IsEqualTo("3:05");
+    }
+
+    [Test]
+    public async Task SelectedTimeFormat_SetAfterSelectedTime_UpdatesText()
+    {
+        TimePicker timePicker = CreateElement();
+        timePicker.Language = XmlLanguage.GetLanguage("en-US");
+        timePicker.Is24Hours = true;
+        timePicker.SelectedTime = new DateTime(2000, 1, 1, 3, 5, 0);
+
+        timePicker.SelectedTimeFormat = DatePickerFormat.Long;
+
+        await Assert.That(timePicker.Text).IsEqualTo("03:05");
+    }
+
+    [Test]
     [MethodDataSource(nameof(GetParseLocalizedTimeStringData))]
     public async Task CanParseLocalizedTimeString(CultureInfo culture, DatePickerFormat format, bool is24Hour, bool withSeconds,
         string timeString, DateTime expectedTime)

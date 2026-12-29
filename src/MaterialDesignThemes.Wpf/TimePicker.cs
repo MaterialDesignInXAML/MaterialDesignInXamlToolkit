@@ -93,9 +93,7 @@ public class TimePicker : Control
     private static void SelectedTimePropertyChangedCallback(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs)
     {
         var timePicker = (TimePicker)dependencyObject;
-        timePicker._isManuallyMutatingText = true;
-        timePicker.SetCurrentValue(TextProperty, timePicker.DateTimeToString(timePicker.SelectedTime));
-        timePicker._isManuallyMutatingText = false;
+        timePicker.UpdateTextFromSelectedTime();
         timePicker._lastValidTime = timePicker.SelectedTime;
 
         OnSelectedTimeChanged(timePicker, dependencyPropertyChangedEventArgs);
@@ -132,12 +130,21 @@ public class TimePicker : Control
     }
 
     public static readonly DependencyProperty SelectedTimeFormatProperty = DependencyProperty.Register(
-        nameof(SelectedTimeFormat), typeof(DatePickerFormat), typeof(TimePicker), new PropertyMetadata(DatePickerFormat.Short));
+        nameof(SelectedTimeFormat), typeof(DatePickerFormat), typeof(TimePicker), new PropertyMetadata(DatePickerFormat.Short, SelectedTimeFormatChanged));
 
     public DatePickerFormat SelectedTimeFormat
     {
         get => (DatePickerFormat)GetValue(SelectedTimeFormatProperty);
         set => SetValue(SelectedTimeFormatProperty, value);
+    }
+
+    private static void SelectedTimeFormatChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs e)
+    {
+        var timePicker = (TimePicker)dependencyObject;
+        if (timePicker.SelectedTime is not null)
+        {
+            timePicker.UpdateTextFromSelectedTime();
+        }
     }
 
     public static readonly DependencyProperty IsDropDownOpenProperty = DependencyProperty.Register(
@@ -156,9 +163,7 @@ public class TimePicker : Control
     private static void Is24HoursChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs e)
     {
         var timePicker = (TimePicker)dependencyObject;
-        timePicker._isManuallyMutatingText = true;
-        timePicker.SetCurrentValue(TextProperty, timePicker.DateTimeToString(timePicker.SelectedTime));
-        timePicker._isManuallyMutatingText = false;
+        timePicker.UpdateTextFromSelectedTime();
     }
 
     public bool Is24Hours
@@ -267,6 +272,11 @@ public class TimePicker : Control
         {
             // update the clock's behavior as needed when the WithSeconds value changes
             picker._clock.DisplayAutomation = picker.WithSeconds ? ClockDisplayAutomation.ToSeconds : ClockDisplayAutomation.ToMinutesOnly;
+
+            if (picker.SelectedTime is not null)
+            {
+                picker.UpdateTextFromSelectedTime();
+            }
         }
     }
 
@@ -417,6 +427,13 @@ public class TimePicker : Control
         {
             SetSelectedTime(true);
         }
+    }
+
+    private void UpdateTextFromSelectedTime()
+    {
+        _isManuallyMutatingText = true;
+        SetCurrentValue(TextProperty, DateTimeToString(SelectedTime));
+        _isManuallyMutatingText = false;
     }
 
     private void UpdateTextBoxText(string? text)
