@@ -83,6 +83,12 @@ public partial class Theme
 
     public ColorAdjustment? ColorAdjustment { get; set; }
 
+    /// <summary>
+    /// How long theme brushes take to fade to their new color when the theme changes.
+    /// The brushes are only unfrozen while fading. The default of <see cref="TimeSpan.Zero"/> switches them instantly.
+    /// </summary>
+    public TimeSpan TransitionDuration { get; set; }
+
     public ColorPair SecondaryLight { get; set; }
     public ColorPair SecondaryMid { get; set; }
     public ColorPair SecondaryDark { get; set; }

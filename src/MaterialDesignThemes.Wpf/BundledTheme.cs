@@ -57,6 +57,20 @@ public class BundledTheme : ResourceDictionary, IMaterialDesignThemeDictionary
         }
     }
 
+    private TimeSpan _transitionDuration;
+    /// <inheritdoc cref="Theme.TransitionDuration"/>
+    public TimeSpan TransitionDuration
+    {
+        get => _transitionDuration;
+        set
+        {
+            if (SetField(ref _transitionDuration, value))
+            {
+                SetTheme();
+            }
+        }
+    }
+
     private void SetTheme()
     {
         if (BaseTheme is not BaseTheme baseTheme ||
@@ -79,6 +93,7 @@ public class BundledTheme : ResourceDictionary, IMaterialDesignThemeDictionary
 
         Theme theme = Theme.Create(baseTheme, colorPrimary, colorSecondary);
         theme.ColorAdjustment = ColorAdjustment;
+        theme.TransitionDuration = TransitionDuration;
 
         ApplyTheme(theme);
     }

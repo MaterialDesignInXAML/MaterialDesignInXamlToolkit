@@ -78,6 +78,23 @@
                   SelectedItem="{Binding ColorSelectionValue}" />
       </Grid>
     </wpf:PopupBox>
+
+    <TextBlock Margin="50,0,0,0"
+               VerticalAlignment="Center"
+               Text="Transition Duration" />
+
+    <Slider Width="150"
+            Margin="8,0"
+            VerticalAlignment="Center"
+            AutomationProperties.Name="Transition Duration"
+            IsSnapToTickEnabled="True"
+            LargeChange="100"
+            Maximum="2000"
+            SmallChange="50"
+            TickFrequency="50"
+            Value="{Binding TransitionMilliseconds}" />
+
+    <TextBlock VerticalAlignment="Center" Text="{Binding TransitionMilliseconds, StringFormat={}{0} ms}" />
   </StackPanel>
 
 </UserControl>

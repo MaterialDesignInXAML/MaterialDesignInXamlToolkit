@@ -11,6 +11,7 @@ public class ThemeSettingsViewModel : ViewModelBase
         Theme theme = paletteHelper.GetTheme();
 
         IsDarkTheme = theme.GetBaseTheme() == BaseTheme.Dark;
+        _transitionMilliseconds = theme.TransitionDuration.TotalMilliseconds;
 
         if (theme is Theme internalTheme)
         {
@@ -27,6 +28,7 @@ public class ThemeSettingsViewModel : ViewModelBase
             themeManager.ThemeChanged += (_, e) =>
             {
                 IsDarkTheme = e.NewTheme?.GetBaseTheme() == BaseTheme.Dark;
+                TransitionMilliseconds = e.NewTheme?.TransitionDuration.TotalMilliseconds ?? 0;
             };
         }
     }
@@ -121,6 +123,19 @@ public class ThemeSettingsViewModel : ViewModelBase
                     if (theme is Theme internalTheme && internalTheme.ColorAdjustment != null)
                         internalTheme.ColorAdjustment.Colors = value;
                 });
+            }
+        }
+    }
+
+    private double _transitionMilliseconds;
+    public double TransitionMilliseconds
+    {
+        get => _transitionMilliseconds;
+        set
+        {
+            if (SetProperty(ref _transitionMilliseconds, value))
+            {
+                ModifyTheme(theme => theme.TransitionDuration = TimeSpan.FromMilliseconds(value));
             }
         }
     }
