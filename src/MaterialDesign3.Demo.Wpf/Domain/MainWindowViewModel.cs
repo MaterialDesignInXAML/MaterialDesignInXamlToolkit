@@ -4,6 +4,7 @@ using System.Configuration;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.Input;
 using MaterialColorUtilities;
+using MaterialDesignDemo.Shared;
 using MaterialDesignDemo.Shared.Domain;
 using MaterialDesignThemes.Wpf;
 using MaterialDesignThemes.Wpf.Transitions;
@@ -157,6 +158,23 @@ public partial class MainWindowViewModel : ViewModelBase
             ],
             selectedIcon: PackIconKind.Eyedropper,
             unselectedIcon: PackIconKind.EyedropperVariant);
+
+        yield return new DemoItem(
+            "Theme Editor",
+            typeof(ThemeEditor),
+            [
+                DocumentationLink.WikiLink("Brush-Names", "Brushes"),
+                DocumentationLink.DemoPageLink<ThemeEditor>("Demo View"),
+                DocumentationLink.DemoPageLink<ThemeEditorViewModel>("Demo View Model", "Domain"),
+                DocumentationLink.ApiLink<PaletteHelper>()
+            ],
+            selectedIcon: PackIconKind.Brush,
+            unselectedIcon: PackIconKind.BrushOutline,
+            dataContext: new ThemeEditorViewModel(snackbarMessageQueue))
+        {
+            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibilityRequirement = ScrollBarVisibility.Disabled
+        };
 
         yield return new DemoItem(
             "Dynamic Color Tool",

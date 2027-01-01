@@ -68,11 +68,14 @@ public class DocumentationLink
         var ext = typeof(UserControl).IsAssignableFrom(typeof(TDemoPage))
             ? "xaml"
             : "cs";
+        var project = typeof(TDemoPage).Assembly == typeof(MaterialDesignDemo.Shared.IMaterialDesignDemoSharedAssemblyMarker).Assembly
+            ? "MaterialDesignDemo.Shared"
+            : "MainDemo.Wpf";
 
 
         return new DocumentationLink(
             DocumentationLinkType.DemoPageSource,
-            $"{ConfigurationManager.AppSettings["GitHub"]}/blob/master/src/MainDemo.Wpf/{(string.IsNullOrWhiteSpace(@namespace) ? "" : ("/" + @namespace + "/"))}{typeof(TDemoPage).Name}.{ext}",
+            $"{ConfigurationManager.AppSettings["GitHub"]}/blob/master/src/{project}/{(string.IsNullOrWhiteSpace(@namespace) ? "" : ("/" + @namespace + "/"))}{typeof(TDemoPage).Name}.{ext}",
             label ?? typeof(TDemoPage).Name);
     }
 
