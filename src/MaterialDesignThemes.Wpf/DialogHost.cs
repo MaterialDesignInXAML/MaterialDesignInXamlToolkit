@@ -648,6 +648,19 @@ public class DialogHost : ContentControl
         set => SetValue(DialogBackgroundProperty, value);
     }
 
+    public static readonly DependencyProperty DialogCardStyleProperty = DependencyProperty.Register(
+        nameof(DialogCardStyle), typeof(Style), typeof(DialogHost), new PropertyMetadata(null));
+
+    /// <summary>
+    /// The style applied to the <see cref="Card"/> that hosts the dialog content.
+    /// Base custom styles on MaterialDesignDialogHostCard to keep <see cref="DialogBackground"/> working.
+    /// </summary>
+    public Style? DialogCardStyle
+    {
+        get => (Style?)GetValue(DialogCardStyleProperty);
+        set => SetValue(DialogCardStyleProperty, value);
+    }
+
     public bool ApplyBlurBackground
     {
         get => (bool)GetValue(ApplyBlurBackgroundProperty);
