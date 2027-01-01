@@ -12,7 +12,7 @@ public class SelectAllOnFocusBehavior : Behavior<FrameworkElement>
     {
         base.OnAttached();
         AssociatedObject.GotFocus += AssociatedObjectOnGotFocus;
-        if (AssociatedObject.IsKeyboardFocusWithin && Keyboard.FocusedElement is TextBox textBox)
+        if (AssociatedObject.IsKeyboardFocusWithin && Keyboard.FocusedElement is TextBoxBase textBox)
         {
             SelectAllDeferred(textBox);
         }
@@ -30,7 +30,7 @@ public class SelectAllOnFocusBehavior : Behavior<FrameworkElement>
     private static void AssociatedObjectOnGotFocus(object sender, RoutedEventArgs e)
     {
         // GotFocus bubbles, so the original source is the TextBox even when it is nested in the associated object's template.
-        if (e.OriginalSource is TextBox textBox)
+        if (e.OriginalSource is TextBoxBase textBox)
         {
             SelectAllDeferred(textBox);
         }
@@ -38,7 +38,7 @@ public class SelectAllOnFocusBehavior : Behavior<FrameworkElement>
 
     // When focus comes from a mouse click, the TextBox places the caret after raising GotFocus, which would clear
     // the selection. Deferring lets it finish handling the click first.
-    private static void SelectAllDeferred(TextBox textBox)
+    private static void SelectAllDeferred(TextBoxBase textBox)
         => textBox.Dispatcher.BeginInvoke(new Action(() =>
         {
             if (textBox.IsFocused)
