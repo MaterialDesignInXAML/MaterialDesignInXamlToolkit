@@ -6,6 +6,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MaterialDesignColors;
+using MaterialDesignDemo.Shared;
 using MaterialDesignDemo.Shared.Domain;
 using MaterialDesignThemes.Wpf;
 using MaterialDesignThemes.Wpf.Transitions;
@@ -143,6 +144,21 @@ public partial class MainWindowViewModel : ObservableObject
                 DocumentationLink.DemoPageLink<ColorToolViewModel>("Demo View Model","Domain"),
                 DocumentationLink.ApiLink<PaletteHelper>()
             ]);
+
+        yield return new DemoItem(
+            "Theme Editor",
+            typeof(ThemeEditor),
+            [
+                DocumentationLink.WikiLink("Brush-Names", "Brushes"),
+                DocumentationLink.DemoPageLink<ThemeEditor>("Demo View"),
+                DocumentationLink.DemoPageLink<ThemeEditorViewModel>("Demo View Model", "Domain"),
+                DocumentationLink.ApiLink<PaletteHelper>()
+            ],
+            new ThemeEditorViewModel(snackbarMessageQueue))
+        {
+            HorizontalScrollBarVisibilityRequirement = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibilityRequirement = ScrollBarVisibility.Disabled
+        };
 
         yield return new DemoItem(
             "Button",

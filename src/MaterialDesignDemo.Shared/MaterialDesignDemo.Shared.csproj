@@ -10,12 +10,20 @@
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="ShowMeTheXAML" />
+    <PackageReference Include="ShowMeTheXAML.AvalonEdit" />
     <PackageReference Include="ShowMeTheXAML.MSBuild" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\MaterialDesignColors.Wpf\MaterialDesignColors.Wpf.csproj" />
     <ProjectReference Include="..\MaterialDesignThemes.Wpf\MaterialDesignThemes.Wpf.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only shown as text in the theme editor, so they are embedded as they are instead of being compiled -->
+    <Page Remove="Themes\Shadcn.*.xaml" />
+    <Resource Include="Themes\Shadcn.*.xaml" />
+    <Resource Include="Resources\*.png" />
   </ItemGroup>
 
 </Project>

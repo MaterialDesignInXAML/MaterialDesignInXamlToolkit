@@ -1,0 +1,78 @@
+﻿<UserControl x:Class="MaterialDesignDemo.Shared.ShadcnShowcase"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:domain="clr-namespace:MaterialDesignDemo.Shared.Domain"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:smtxAe="clr-namespace:ShowMeTheXAML.AvalonEdit;assembly=ShowMeTheXAML.AvalonEdit"
+             Width="1600"
+             d:DataContext="{d:DesignInstance domain:ThemeEditorViewModel}"
+             mc:Ignorable="d">
+  <UserControl.Resources>
+    <smtxAe:TextDocumentValueConverter x:Key="TextDocumentValueConverter" />
+  </UserControl.Resources>
+
+  <StackPanel Margin="24,16">
+    <TextBlock Margin="0,0,0,16"
+               Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+               Text="A shadcn/ui look with brushes only" />
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Margin="0,0,8,0">
+        <Image AutomationProperties.Name="Screenshot of the shadcn theme in light mode" Source="Resources/Shadcn.Light.png" />
+        <DockPanel Margin="0,8">
+          <Button AutomationProperties.Name="Copy Shadcn.Light.xaml"
+                  Command="Copy"
+                  CommandParameter="{Binding ShadcnLightXaml}"
+                  DockPanel.Dock="Right"
+                  Style="{StaticResource MaterialDesignIconButton}"
+                  ToolTip="Copy">
+            <materialDesign:PackIcon Kind="ContentCopy" />
+          </Button>
+          <TextBlock VerticalAlignment="Center"
+                     Style="{StaticResource MaterialDesignSubtitle2TextBlock}"
+                     Text="Shadcn.Light.xaml" />
+        </DockPanel>
+        <avalonEdit:TextEditor Height="200"
+                               AutomationProperties.Name="Shadcn.Light.xaml"
+                               Document="{Binding ShadcnLightXaml, Converter={StaticResource TextDocumentValueConverter}}"
+                               IsReadOnly="True"
+                               Style="{StaticResource AvalonTextEditorXamlDisplay}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Margin="8,0,0,0">
+        <Image AutomationProperties.Name="Screenshot of the shadcn theme in dark mode" Source="Resources/Shadcn.Dark.png" />
+        <DockPanel Margin="0,8">
+          <Button AutomationProperties.Name="Copy Shadcn.Dark.xaml"
+                  Command="Copy"
+                  CommandParameter="{Binding ShadcnDarkXaml}"
+                  DockPanel.Dock="Right"
+                  Style="{StaticResource MaterialDesignIconButton}"
+                  ToolTip="Copy">
+            <materialDesign:PackIcon Kind="ContentCopy" />
+          </Button>
+          <TextBlock VerticalAlignment="Center"
+                     Style="{StaticResource MaterialDesignSubtitle2TextBlock}"
+                     Text="Shadcn.Dark.xaml" />
+        </DockPanel>
+        <avalonEdit:TextEditor Height="200"
+                               AutomationProperties.Name="Shadcn.Dark.xaml"
+                               Document="{Binding ShadcnDarkXaml, Converter={StaticResource TextDocumentValueConverter}}"
+                               IsReadOnly="True"
+                               Style="{StaticResource AvalonTextEditorXamlDisplay}" />
+      </StackPanel>
+    </Grid>
+
+    <Button Margin="0,16,0,0"
+            HorizontalAlignment="Right"
+            Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}"
+            Content="Close"
+            IsCancel="True"
+            Style="{StaticResource MaterialDesignFlatButton}" />
+  </StackPanel>
+</UserControl>

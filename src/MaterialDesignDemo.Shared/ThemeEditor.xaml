@@ -1,0 +1,159 @@
+﻿<UserControl x:Class="MaterialDesignDemo.Shared.ThemeEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:domain="clr-namespace:MaterialDesignDemo.Shared.Domain"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             d:DataContext="{d:DesignInstance domain:ThemeEditorViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="800"
+             mc:Ignorable="d">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top"
+               Style="{StaticResource PageTitleTextBlock}"
+               Text="Theme Editor" />
+
+    <TextBlock Margin="0,0,0,16"
+               DockPanel.Dock="Top"
+               Text="A custom theme is a resource dictionary that overwrites the brushes of this library by their key. Change colors below to see them in the whole app, then save the result and use it in your own app."
+               TextWrapping="Wrap" />
+
+    <materialDesign:Card Margin="0,0,0,16"
+                         DockPanel.Dock="Top"
+                         Style="{StaticResource MaterialDesignOutlinedCard}">
+      <!-- Background="{DynamicResource MaterialDesign.Brush.Background}" -->
+      <Expander Background="Transparent">
+        <Expander.Header>
+          <StackPanel Orientation="Horizontal">
+            <materialDesign:PackIcon Kind="Info" />
+            <TextBlock Margin="4,0,0,0" Text="How to use a custom theme in your app" />
+          </StackPanel>
+        </Expander.Header>
+        <Grid Margin="24,0,8,16">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" Margin="0,0,16,0">
+            <DockPanel Margin="0,0,0,8">
+              <Button AutomationProperties.Name="Copy CustomTheme.xaml example"
+                      Command="Copy"
+                      CommandParameter="{Binding ElementName=CustomThemeXaml, Path=Text}"
+                      DockPanel.Dock="Right"
+                      Style="{StaticResource MaterialDesignIconButton}"
+                      ToolTip="Copy">
+                <materialDesign:PackIcon Kind="ContentCopy" />
+              </Button>
+              <TextBlock VerticalAlignment="Center"
+                         Style="{StaticResource MaterialDesignSubtitle2TextBlock}"
+                         Text="1. Add Themes/CustomTheme.xaml with your brushes" />
+            </DockPanel>
+            <avalonEdit:TextEditor x:Name="CustomThemeXaml"
+                                   xml:space="preserve"
+                                   AutomationProperties.Name="1. Add Themes/CustomTheme.xaml with your brushes"
+                                   IsReadOnly="True"
+                                   Style="{StaticResource AvalonTextEditorXamlDisplay}"><![CDATA[<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Brushes you leave out keep the color of the base theme -->
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Primary" Color="#0969DA" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Primary.Foreground" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Background" Color="#F6F8FA" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Foreground" Color="#1F2328" />
+</ResourceDictionary>]]></avalonEdit:TextEditor>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Margin="0,0,16,0">
+            <DockPanel Margin="0,0,0,8">
+              <Button AutomationProperties.Name="Copy App.xaml example"
+                      Command="Copy"
+                      CommandParameter="{Binding ElementName=AppXaml, Path=Text}"
+                      DockPanel.Dock="Right"
+                      Style="{StaticResource MaterialDesignIconButton}"
+                      ToolTip="Copy">
+                <materialDesign:PackIcon Kind="ContentCopy" />
+              </Button>
+              <TextBlock VerticalAlignment="Center"
+                         Style="{StaticResource MaterialDesignSubtitle2TextBlock}"
+                         Text="2. Merge it in App.xaml, after the library" />
+            </DockPanel>
+            <avalonEdit:TextEditor x:Name="AppXaml"
+                                   xml:space="preserve"
+                                   AutomationProperties.Name="2. Merge it in App.xaml, after the library"
+                                   IsReadOnly="True"
+                                   Style="{StaticResource AvalonTextEditorXamlDisplay}"><![CDATA[<Application.Resources>
+  <ResourceDictionary>
+    <ResourceDictionary.MergedDictionaries>
+      <!-- Your usual Material Design in XAML setup, see the README -->
+
+      <!-- Must be the last one, so that its brushes win -->
+      <ResourceDictionary Source="Themes/CustomTheme.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+</Application.Resources>]]></avalonEdit:TextEditor>
+          </StackPanel>
+        </Grid>
+      </Expander>
+    </materialDesign:Card>
+
+    <WrapPanel Margin="0,0,0,16" DockPanel.Dock="Top">
+      <Button Margin="0,0,8,8"
+              Command="{Binding LoadGitHubCommand}"
+              Content="GitHub example" />
+      <Button Margin="0,0,8,8"
+              Command="{Binding ShowShadcnCommand}"
+              Content="shadcn showcase"
+              Style="{StaticResource MaterialDesignOutlinedButton}" />
+      <Button Margin="0,0,8,8"
+              Command="{Binding OpenFileCommand}"
+              Content="Open..."
+              Style="{StaticResource MaterialDesignOutlinedButton}" />
+      <Button Margin="0,0,8,8"
+              Command="{Binding SaveFileCommand}"
+              Content="Save as..."
+              Style="{StaticResource MaterialDesignOutlinedButton}" />
+      <Button Margin="0,0,8,8"
+              Command="{Binding ResetCommand}"
+              Content="Reset"
+              Style="{StaticResource MaterialDesignOutlinedButton}" />
+    </WrapPanel>
+
+    <StackPanel Width="280"
+                Margin="24,0,0,0"
+                DataContext="{Binding SelectedBrush}"
+                DockPanel.Dock="Right">
+      <TextBlock Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                 Text="{Binding Name}"
+                 TextWrapping="Wrap" />
+      <materialDesign:ColorPicker Height="240"
+                                  Margin="0,16"
+                                  Color="{Binding OpaqueColor}" />
+      <TextBox materialDesign:HintAssist.Hint="Color (#AARRGGBB)"
+               Style="{StaticResource MaterialDesignOutlinedTextBox}"
+               Text="{Binding Color}" />
+    </StackPanel>
+
+    <ListBox ItemsSource="{Binding Brushes}"
+             SelectedItem="{Binding SelectedBrush}"
+             TextSearch.TextPath="Name">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Orientation="Horizontal">
+            <Border Width="24"
+                    Height="24"
+                    Margin="0,0,16,0"
+                    BorderBrush="{DynamicResource MaterialDesign.Brush.ForegroundLight}"
+                    BorderThickness="1">
+              <Border.Background>
+                <SolidColorBrush Color="{Binding Color}" />
+              </Border.Background>
+            </Border>
+            <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>
