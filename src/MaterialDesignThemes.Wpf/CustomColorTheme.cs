@@ -63,6 +63,21 @@ public class CustomColorTheme : ResourceDictionary, IMaterialDesignThemeDictiona
         }
     }
 
+    private TimeSpan _transitionDuration;
+    /// <inheritdoc cref="Theme.TransitionDuration"/>
+    public TimeSpan TransitionDuration
+    {
+        get => _transitionDuration;
+        set
+        {
+            if (_transitionDuration != value)
+            {
+                _transitionDuration = value;
+                SetTheme();
+            }
+        }
+    }
+
     private void SetTheme()
     {
         if (BaseTheme is BaseTheme baseTheme &&
@@ -71,6 +86,7 @@ public class CustomColorTheme : ResourceDictionary, IMaterialDesignThemeDictiona
         {
             var theme = Theme.Create(baseTheme, primaryColor, secondaryColor);
             theme.ColorAdjustment = ColorAdjustment;
+            theme.TransitionDuration = TransitionDuration;
             ApplyTheme(theme);
         }
     }

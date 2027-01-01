@@ -35,19 +35,19 @@ public static partial class ResourceDictionaryExtensions
             }
         }
 
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Light", primaryLight);
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Light.Foreground", theme.PrimaryLight.ForegroundColor ?? primaryLight.ContrastingForegroundColor());
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary", primaryMid);
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Foreground", theme.PrimaryMid.ForegroundColor ?? primaryMid.ContrastingForegroundColor());
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Dark", primaryDark);
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Dark.Foreground", theme.PrimaryDark.ForegroundColor ?? primaryDark.ContrastingForegroundColor());
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Light", primaryLight, theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Light.Foreground", theme.PrimaryLight.ForegroundColor ?? primaryLight.ContrastingForegroundColor(), theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary", primaryMid, theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Foreground", theme.PrimaryMid.ForegroundColor ?? primaryMid.ContrastingForegroundColor(), theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Dark", primaryDark, theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Primary.Dark.Foreground", theme.PrimaryDark.ForegroundColor ?? primaryDark.ContrastingForegroundColor(), theme.TransitionDuration);
 
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Light", secondaryLight);
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Light.Foreground", theme.SecondaryLight.ForegroundColor ?? secondaryLight.ContrastingForegroundColor());
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary", secondaryMid);
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Foreground", theme.SecondaryMid.ForegroundColor ?? secondaryMid.ContrastingForegroundColor());
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark", secondaryDark);
-        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark.Foreground", theme.SecondaryDark.ForegroundColor ?? secondaryDark.ContrastingForegroundColor());
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Light", secondaryLight, theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Light.Foreground", theme.SecondaryLight.ForegroundColor ?? secondaryLight.ContrastingForegroundColor(), theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary", secondaryMid, theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Foreground", theme.SecondaryMid.ForegroundColor ?? secondaryMid.ContrastingForegroundColor(), theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark", secondaryDark, theme.TransitionDuration);
+        SetSolidColorBrush(resourceDictionary, "MaterialDesign.Brush.Secondary.Dark.Foreground", theme.SecondaryDark.ForegroundColor ?? secondaryDark.ContrastingForegroundColor(), theme.TransitionDuration);
 
         ApplyThemeColors(resourceDictionary, theme);
 
@@ -136,24 +136,37 @@ public static partial class ResourceDictionaryExtensions
         return resourceDictionary[ThemeManagerKey] as IThemeManager;
     }
 
-    internal static void SetSolidColorBrush(this ResourceDictionary sourceDictionary, string name, Color value)
+    internal static void SetSolidColorBrush(this ResourceDictionary sourceDictionary, string name, Color value, TimeSpan transitionDuration)
     {
         if (sourceDictionary is null) throw new ArgumentNullException(nameof(sourceDictionary));
         if (name is null) throw new ArgumentNullException(nameof(name));
 
         if (sourceDictionary[name] is SolidColorBrush brush)
         {
-            if (brush.Color == value) return;
+            var currentTransition = (BrushTransition?)brush.GetValue(BrushTransitionProperty);
+            if ((currentTransition?.Target ?? brush.Color) == value) return;
 
-            if (!brush.IsFrozen)
+            // Brushes the application supplied unfrozen are always animated in place, and stay unfrozen
+            bool freezeWhenCompleted = brush.IsFrozen || currentTransition?.FreezeWhenCompleted == true;
+            if (!freezeWhenCompleted)
             {
-                var animation = new ColorAnimation
+                BeginTransition(brush, value, transitionDuration > TimeSpan.Zero ? transitionDuration : TimeSpan.FromMilliseconds(300), false);
+                return;
+            }
+
+            if (transitionDuration > TimeSpan.Zero)
+            {
+                if (brush.IsFrozen)
                 {
-                    From = brush.Color,
-                    To = value,
-                    Duration = new Duration(TimeSpan.FromMilliseconds(300))
-                };
-                brush.BeginAnimation(SolidColorBrush.ColorProperty, animation);
+                    var transitionBrush = new SolidColorBrush(brush.Color);
+                    // Must be animating before it is added, WPF freezes any brush it can in Application.Resources
+                    BeginTransition(transitionBrush, value, transitionDuration, true);
+                    sourceDictionary[name] = transitionBrush;
+                }
+                else
+                {
+                    BeginTransition(brush, value, transitionDuration, true);
+                }
                 return;
             }
         }
@@ -161,6 +174,37 @@ public static partial class ResourceDictionaryExtensions
         var newBrush = new SolidColorBrush(value);
         newBrush.Freeze();
         sourceDictionary[name] = newBrush;
+    }
+
+    private static void BeginTransition(SolidColorBrush brush, Color target, TimeSpan duration, bool freezeWhenCompleted)
+    {
+        var transition = new BrushTransition(target, freezeWhenCompleted);
+        brush.SetValue(BrushTransitionProperty, transition);
+
+        var animation = new ColorAnimation(target, duration);
+        animation.Completed += (_, _) =>
+        {
+            // A newer transition has taken over this brush
+            if (brush.GetValue(BrushTransitionProperty) != transition) return;
+
+            brush.ClearValue(BrushTransitionProperty);
+            if (freezeWhenCompleted)
+            {
+                brush.Color = target;
+                brush.BeginAnimation(SolidColorBrush.ColorProperty, null);
+                brush.Freeze();
+            }
+        };
+        brush.BeginAnimation(SolidColorBrush.ColorProperty, animation);
+    }
+
+    private static readonly DependencyProperty BrushTransitionProperty =
+        DependencyProperty.RegisterAttached("BrushTransition", typeof(BrushTransition), typeof(ResourceDictionaryExtensions));
+
+    private sealed class BrushTransition(Color target, bool freezeWhenCompleted)
+    {
+        public Color Target { get; } = target;
+        public bool FreezeWhenCompleted { get; } = freezeWhenCompleted;
     }
 
     private static void AdjustColors(Color background, ColorAdjustment colorAdjustment, ref Color light, ref Color mid, ref Color dark)

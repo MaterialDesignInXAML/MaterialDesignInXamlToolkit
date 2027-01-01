@@ -362,7 +362,7 @@ public static partial class Brushes
             {
                 foreach (var key in GetResourceKeys())
                 {
-                    writer.WriteLine($"{indent}SetSolidColorBrush(resourceDictionary, \"{key}\", {propertyPrefix}{brush.PropertyName});");
+                    writer.WriteLine($"{indent}SetSolidColorBrush(resourceDictionary, \"{key}\", {propertyPrefix}{brush.PropertyName}, theme.TransitionDuration);");
                 }
 
                 IEnumerable<string> GetResourceKeys()
