@@ -5,6 +5,37 @@ namespace MaterialDesignThemes.Wpf.Tests;
 public class CustomColorThemeTests
 {
     [Test, STAThreadExecutor]
+    public async Task SwitchingThemePublishesBothBrushesTogether()
+    {
+        var palette = new CustomColorTheme
+        {
+            BaseTheme = BaseTheme.Light, PrimaryColor = Colors.Indigo, SecondaryColor = Colors.Lime
+        };
+        var border = new Border();
+        border.Resources.MergedDictionaries.Add(palette);
+        border.SetResourceReference(Border.BackgroundProperty, "MaterialDesign.Brush.Primary");
+        var original = border.Background;
+        var observed = new List<Color>();
+        var descriptor = System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Border.BackgroundProperty, typeof(Border));
+        void OnBackgroundChanged(object? sender, EventArgs args)
+            => observed.Add(((SolidColorBrush)border.FindResource("MaterialDesign.Brush.Secondary")).Color);
+
+        descriptor.AddValueChanged(border, OnBackgroundChanged);
+        try
+        {
+            var theme = Theme.Create(BaseTheme.Dark, Colors.Teal, Colors.Orange);
+            palette.SetApplicationTheme(theme);
+
+            await Assert.That(border.Background).IsNotSameReferenceAs(original);
+            await Assert.That(observed.Single()).IsEqualTo(theme.SecondaryMid.Color);
+        }
+        finally
+        {
+            descriptor.RemoveValueChanged(border, OnBackgroundChanged);
+        }
+    }
+
+    [Test, STAThreadExecutor]
     [MethodDataSource(nameof(GetThemeValues))]
     public async Task WhenValueIsMissingThemeIsNotSet(BaseTheme? baseTheme, Color? primaryColor, Color? secondaryColor)
     {
