@@ -1,5 +1,7 @@
-﻿using System.Windows.Data;
+using System.Windows.Data;
 using MaterialDesignThemes.UITests.Samples.UpDownControls;
+using MaterialDesignThemes.Wpf.Behaviors;
+using Microsoft.Xaml.Behaviors;
 
 namespace MaterialDesignThemes.UITests.WPF.UpDownControls;
 
@@ -397,5 +399,75 @@ public class NumericUpDownTests : TestBase
         {
             await Assert.That(await numericUpDown.GetValue()).IsEqualTo(34);
         });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocusBehavior_WhenTabbingIn_SelectsAllText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <materialDesign:NumericUpDown Value="12345">
+            <i:Interaction.Behaviors>
+              <behaviors:SelectAllOnFocusBehavior />
+            </i:Interaction.Behaviors>
+          </materialDesign:NumericUpDown>
+        </StackPanel>
+        """, ("i", typeof(Interaction)), ("behaviors", typeof(SelectAllOnFocusBehavior)));
+        var textBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var partTextBox = await stackPanel.GetElement<TextBox>("PART_TextBox");
+
+        await textBox.MoveKeyboardFocus();
+        await textBox.SendInput(new KeyboardInput(Key.Tab));
+
+        await Wait.For(async () => { await Assert.That(await partTextBox.GetSelectedText()).IsEqualTo("12345"); });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocusBehavior_WhenClickingIn_SelectsAllText()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <materialDesign:NumericUpDown Value="12345">
+            <i:Interaction.Behaviors>
+              <behaviors:SelectAllOnFocusBehavior />
+            </i:Interaction.Behaviors>
+          </materialDesign:NumericUpDown>
+        </StackPanel>
+        """, ("i", typeof(Interaction)), ("behaviors", typeof(SelectAllOnFocusBehavior)));
+        var textBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var partTextBox = await stackPanel.GetElement<TextBox>("PART_TextBox");
+
+        await textBox.MoveKeyboardFocus();
+        await partTextBox.LeftClick(Position.LeftCenter, xOffset: 10);
+
+        await Wait.For(async () => { await Assert.That(await partTextBox.GetSelectedText()).IsEqualTo("12345"); });
+    }
+
+    [Test]
+    [Description("Issue 4108")]
+    public async Task SelectAllOnFocusBehavior_ClickingIncreaseButtonWhileUnfocused_IncreasesValue()
+    {
+        var stackPanel = await LoadXaml<StackPanel>("""
+        <StackPanel>
+          <TextBox />
+          <materialDesign:NumericUpDown Value="1">
+            <i:Interaction.Behaviors>
+              <behaviors:SelectAllOnFocusBehavior />
+            </i:Interaction.Behaviors>
+          </materialDesign:NumericUpDown>
+        </StackPanel>
+        """, ("i", typeof(Interaction)), ("behaviors", typeof(SelectAllOnFocusBehavior)));
+        var textBox = await stackPanel.GetElement<TextBox>("/TextBox");
+        var numericUpDown = await stackPanel.GetElement<NumericUpDown>("/NumericUpDown");
+        var increaseButton = await numericUpDown.GetElement<RepeatButton>("PART_IncreaseButton");
+
+        await textBox.MoveKeyboardFocus();
+        await increaseButton.LeftClick();
+
+        await Wait.For(async () => { await Assert.That(await numericUpDown.GetValue()).IsEqualTo(2); });
     }
 }
