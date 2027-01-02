@@ -1083,18 +1083,51 @@ public class DialogHost : ContentControl
         LoadedInstances.Add(new WeakReference<DialogHost>(this));
     }
 
-    private void OnLoaded(object sender, RoutedEventArgs routedEventArgs)
+    private async void OnLoaded(object sender, RoutedEventArgs routedEventArgs)
     {
         Register();
 
-        if (IsOpen && _popup is { } popup)
+        if (!IsOpen || _popup is not { IsOpen: false } popup)
         {
-            if (!popup.IsOpen)
-            {
-                popup.IsOpen = true;
-                (popup as PopupEx)?.RefreshPosition();
-            }
+            return;
         }
+
+        if (PresentationSource.FromVisual(this)?.RootVisual is { } containingRoot &&
+            LogicalTreeHelper.GetParent(containingRoot) is Popup { TemplatedParent: DialogHost parent })
+        {
+            // WPF captures the ancestor transform when creating the popup window. Wait until
+            // the parent has finished scaling so the reopened popup does not get a zero-sized window.
+            using var cancellation = new CancellationTokenSource();
+            Unloaded += Cancel;
+            try
+            {
+                if (parent._visualStateMonitor is { } monitor &&
+                    parent._popupContentControl?.RenderTransform.Value.IsIdentity == false)
+                {
+                    await monitor.WaitForState(OpenStateName, cancellation.Token);
+                }
+
+                await Dispatcher.Yield(DispatcherPriority.Loaded);
+            }
+            catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+            {
+                return;
+            }
+            finally
+            {
+                Unloaded -= Cancel;
+            }
+
+            if (cancellation.IsCancellationRequested || !IsOpen || !parent.IsOpen || !ReferenceEquals(_popup, popup) || popup.IsOpen)
+            {
+                return;
+            }
+
+            void Cancel(object sender, RoutedEventArgs args) => cancellation.Cancel();
+        }
+
+        popup.IsOpen = true;
+        (popup as PopupEx)?.RefreshPosition();
     }
 
     protected override void OnInitialized(EventArgs e)

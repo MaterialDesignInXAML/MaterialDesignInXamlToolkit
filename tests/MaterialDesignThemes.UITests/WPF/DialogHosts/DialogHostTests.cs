@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Threading;
 using System.Windows.Media;
+using System.Windows.Threading;
 using MaterialDesignThemes.UITests.Samples.DialogHost;
 
 using static MaterialDesignThemes.UITests.MaterialDesignSpec;
@@ -384,6 +385,94 @@ public class DialogHostTests : TestBase
         await dialogHost.WaitForClosed();
 
         await Assert.That(await dialogHost.GetIsOpen()).IsFalse();
+    }
+
+    [Test]
+    [Description("Issue 3735")]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task ReopeningParentDialog_RestoresOpenNestedDialog(bool disableTransitions)
+    {
+        var parent = await LoadXaml<DialogHost>("<materialDesign:DialogHost Identifier=\"Parent\" />");
+        string? failure = await parent.RemoteExecute(ReopenParent, disableTransitions);
+        await Assert.That(failure).IsNull();
+
+        var nested = await parent.GetElement<DialogHost>("NestedDialog");
+        var closeButton = await nested.GetElement<Button>("CloseNestedDialog");
+        await closeButton.LeftClick();
+        await nested.WaitForClosed();
+        await Assert.That(await nested.GetIsOpen()).IsFalse();
+        await Wait.For(async () => await closeButton.RemoteExecute(IsDisconnected));
+
+        var background = await nested.GetElement<Button>("ParentContent");
+        await background.LeftClick();
+        await Wait.For(async () => await background.GetContent() is "Clicked");
+
+        static bool IsDisconnected(Button button) => PresentationSource.FromVisual(button) is null;
+
+        static async Task<string?> ReopenParent(DialogHost parent, bool disableTransitions)
+        {
+            using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(15));
+            CancellationToken token = timeout.Token;
+            var background = new Button { Name = "ParentContent", Content = "Parent content" };
+            background.Click += (_, _) => background.Content = "Clicked";
+            var closeButton = new Button { Name = "CloseNestedDialog", Content = "Close nested dialog" };
+            var nested = new DialogHost
+            {
+                Name = "NestedDialog",
+                Width = 300,
+                Height = 200,
+                Content = background,
+                DialogContent = closeButton
+            };
+            closeButton.Command = DialogHost.CloseDialogCommand;
+            closeButton.CommandTarget = nested;
+            TransitionAssist.SetDisableTransitions(parent, disableTransitions);
+            TransitionAssist.SetDisableTransitions(nested, disableTransitions);
+
+            Task<object?> parentDialog = DialogHost.Show(nested, "Parent");
+            await parent.WaitForOpened(token);
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            nested.IsOpen = true;
+            DialogSession nestedSession = nested.CurrentSession!;
+            await nested.WaitForOpened(token);
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+
+            var popupContent = (FrameworkElement)nested.Template.FindName(DialogHost.PopupContentPartName, nested);
+            var cover = (Grid)nested.Template.FindName(DialogHost.ContentCoverGridName, nested);
+            var backgroundPoint = new Point(nested.ActualWidth / 2, nested.ActualHeight / 2);
+
+            for (int cycle = 0; cycle <= 2; cycle++)
+            {
+                if (!nested.IsOpen || !ReferenceEquals(nested.CurrentSession, nestedSession) ||
+                    !closeButton.IsVisible || !closeButton.IsHitTestVisible || popupContent.Opacity != 1 ||
+                    PresentationSource.FromVisual(closeButton) is null ||
+                    !cover.IsVisible || !ReferenceEquals(nested.InputHitTest(backgroundPoint), cover))
+                {
+                    return $"Cycle {cycle}: IsOpen={nested.IsOpen}, same session={ReferenceEquals(nested.CurrentSession, nestedSession)}, " +
+                        $"dialog visible={closeButton.IsVisible}, dialog hit-testable={closeButton.IsHitTestVisible}, " +
+                        $"opacity={popupContent.Opacity}, has presentation source={PresentationSource.FromVisual(closeButton) is not null}, " +
+                        $"cover visible={cover.IsVisible}, background hit target={nested.InputHitTest(backgroundPoint)}";
+                }
+
+                if (cycle == 2)
+                    break;
+
+                Task closed = parent.WaitForClosed(token);
+                parent.CurrentSession!.Close();
+                await parentDialog.WaitAsync(token);
+                await closed;
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                if (closeButton.IsVisible || !nested.IsOpen || !ReferenceEquals(nested.CurrentSession, nestedSession))
+                    return $"Cycle {cycle}: closing the parent did not hide the nested dialog and preserve its session";
+
+                parentDialog = DialogHost.Show(nested, "Parent");
+                await parent.WaitForOpened(token);
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            }
+
+            return null;
+        }
     }
 
     [Test]
