@@ -511,16 +511,18 @@ public class DialogHostTests : TestBase
 
         var comboBox = await dialogHost.GetElement<ComboBox>("TargetedPlatformComboBox");
         // The dialog's open animation and its initial focus are scheduled separately.
-        await Wait.For(async () => await Assert.That(await comboBox.GetIsKeyboardFocusWithin()).IsTrue());
+        // Return a bool instead of asserting, so a debugger does not break on a failed attempt and take the focus away.
+        await Wait.For(async () => await comboBox.GetIsKeyboardFocusWithin());
 
         await comboBox.LeftClick();
-        await Wait.For(async () => await Assert.That(await comboBox.GetIsDropDownOpen()).IsTrue());
+        await Wait.For(async () => await comboBox.GetIsDropDownOpen());
 
         var item = await Wait.For(() => comboBox.GetElement<ComboBoxItem>("TargetItem"));
         await Wait.For(async () =>
         {
-            await Assert.That(await item.GetIsVisible()).IsTrue();
-            await Assert.That(await item.GetActualHeight()).IsGreaterThan(0);
+            // The dropdown fades in and misses clicks until it reacts to the mouse.
+            await item.MoveCursorTo();
+            return await item.GetIsMouseOver();
         });
         await item.LeftClick();
 
