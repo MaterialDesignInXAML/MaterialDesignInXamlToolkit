@@ -60,6 +60,11 @@ internal class PasswordBoxRevealTextBoxBehavior : Behavior<TextBox>
 
     private void AssociatedObjectOnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
+        // Template teardown also changes visibility. Moving focus then can start a
+        // visual state storyboard after its template namescope has been removed.
+        if (PasswordBox is not { IsVisible: true } passwordBox || AssociatedObject.TemplatedParent != passwordBox)
+            return;
+
         if (AssociatedObject.IsVisible)
         {
             AssociatedObject.SelectionLength = 0;
@@ -68,10 +73,10 @@ internal class PasswordBoxRevealTextBoxBehavior : Behavior<TextBox>
             AssociatedObject.SelectionLength = selection.SelectionEnd;
             Keyboard.Focus(AssociatedObject);
         }
-        else if (PasswordBox != null)
+        else
         {
             SetPasswordBoxSelection(AssociatedObject.SelectionStart, AssociatedObject.SelectionLength);
-            Keyboard.Focus(PasswordBox);
+            Keyboard.Focus(passwordBox);
         }
     }
 
