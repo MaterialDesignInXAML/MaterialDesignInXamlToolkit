@@ -476,6 +476,62 @@ public class DialogHostTests : TestBase
     }
 
     [Test]
+    [DoesNotRequireInteraction]
+    public async Task ReopeningParentDialog_WithoutStateMonitorNotifications_RestoresNestedDialog()
+    {
+        var parent = await LoadXaml<DialogHost>("<materialDesign:DialogHost Identifier=\"Parent\" />");
+        await Assert.That(await parent.RemoteExecute(Reopens)).IsTrue();
+
+        static async Task<bool> Reopens(DialogHost parent)
+        {
+            using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(15));
+            CancellationToken token = timeout.Token;
+            var button = new Button { Content = "Nested dialog" };
+            var nested = new DialogHost { Width = 300, Height = 200, DialogContent = button };
+
+            Task<object?> parentDialog = DialogHost.Show(nested, "Parent");
+            await parent.WaitForOpened(token);
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            nested.IsOpen = true;
+            DialogSession? session = nested.CurrentSession;
+            await nested.WaitForOpened(token);
+
+            Task closed = parent.WaitForClosed(token);
+            parent.CurrentSession!.Close();
+            await parentDialog.WaitAsync(token);
+            await closed;
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+
+            var root = (FrameworkElement)parent.Template.FindName(DialogHost.RootContentPartName, parent);
+            var states = VisualStateManager.GetVisualStateGroups(root).OfType<VisualStateGroup>()
+                .Single(group => group.Name == DialogHost.VisualStateGroupName);
+            // Keep the WPF transition but omit the toolkit notification, as a custom template can.
+            MaterialDesignThemes.Wpf.Internal.VisualStateMonitor.SetMonitor(root, null);
+
+            TaskCompletionSource opened = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            states.CurrentStateChanged += OnStateChanged;
+            try
+            {
+                _ = DialogHost.Show(nested, "Parent");
+                await opened.Task.WaitAsync(token);
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                return nested.IsOpen && ReferenceEquals(nested.CurrentSession, session) &&
+                    button.IsVisible && PresentationSource.FromVisual(button) is not null;
+            }
+            finally
+            {
+                states.CurrentStateChanged -= OnStateChanged;
+            }
+
+            void OnStateChanged(object? sender, VisualStateChangedEventArgs args)
+            {
+                if (args.NewState.Name == DialogHost.OpenStateName)
+                    opened.TrySetResult();
+            }
+        }
+    }
+
+    [Test]
     [Description("Issue 3094")]
     public async Task DialogHost_ChangesSelectedTabItem_DoesNotPerformTabChangeWhenRestoringFocus()
     {

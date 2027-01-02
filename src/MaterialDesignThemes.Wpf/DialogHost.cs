@@ -66,7 +66,8 @@ public class DialogHost : ContentControl
     private TaskCompletionSource<object?>? _dialogTaskCompletionSource;
 
     private VisualStateMonitor? _visualStateMonitor;
-
+    private VisualStateGroup? _popupStates;
+    private TaskCompletionSource<bool>? _popupOpening;
 
     private Popup? _popup;
     private ContentControl? _popupContentControl;
@@ -671,6 +672,13 @@ public class DialogHost : ContentControl
         if (_contentCoverGrid != null)
             _contentCoverGrid.MouseLeftButtonUp -= ContentCoverGridOnMouseLeftButtonUp;
 
+        if (_popupStates is { } previousStates)
+        {
+            previousStates.CurrentStateChanging -= OnPopupStateChanging;
+            previousStates.CurrentStateChanged -= OnPopupStateChanged;
+        }
+        EndPopupOpeningTransition();
+
         _popup = GetTemplateChild(PopupPartName) as Popup;
         _popupContentControl = GetTemplateChild(PopupContentPartName) as ContentControl;
         _contentCoverGrid = GetTemplateChild(ContentCoverGridName) as Grid;
@@ -678,13 +686,47 @@ public class DialogHost : ContentControl
         if (_contentCoverGrid != null)
             _contentCoverGrid.MouseLeftButtonUp += ContentCoverGridOnMouseLeftButtonUp;
 
+        var root = GetTemplateChild(RootContentPartName) as FrameworkElement;
+        _popupStates = _popup is not null && root is not null
+            ? VisualStateManager.GetVisualStateGroups(root).OfType<VisualStateGroup>()
+                .FirstOrDefault(group => group.Name == VisualStateGroupName)
+            : null;
+        if (_popupStates is { } states)
+        {
+            states.CurrentStateChanging += OnPopupStateChanging;
+            states.CurrentStateChanged += OnPopupStateChanged;
+        }
+
         VisualStateManager.GoToState(this, GetStateName(), false);
 
-        if (GetTemplateChild(RootContentPartName) is FrameworkElement root)
+        if (root is not null)
         {
             _visualStateMonitor = new(root);
         }
         base.OnApplyTemplate();
+    }
+
+    private void OnPopupStateChanging(object? sender, VisualStateChangedEventArgs e)
+    {
+        EndPopupOpeningTransition();
+        if (e.NewState.Name == OpenStateName)
+        {
+            _popupOpening = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        }
+    }
+
+    private void OnPopupStateChanged(object? sender, VisualStateChangedEventArgs e)
+    {
+        if (e.NewState.Name == OpenStateName)
+        {
+            EndPopupOpeningTransition();
+        }
+    }
+
+    private void EndPopupOpeningTransition()
+    {
+        _popupOpening?.TrySetResult(true);
+        _popupOpening = null;
     }
 
     /// <summary>
@@ -1095,35 +1137,33 @@ public class DialogHost : ContentControl
         if (PresentationSource.FromVisual(this)?.RootVisual is { } containingRoot &&
             LogicalTreeHelper.GetParent(containingRoot) is Popup { TemplatedParent: DialogHost parent })
         {
-            // WPF captures the ancestor transform when creating the popup window. Wait until
-            // the parent has finished scaling so the reopened popup does not get a zero-sized window.
-            using var cancellation = new CancellationTokenSource();
-            Unloaded += Cancel;
+            // WPF captures the ancestor transform when creating the popup window. Let the
+            // containing popup load and finish any opening transition before restoring this one.
+            var unloaded = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            DialogSession? session = CurrentSession;
+            Unloaded += StopRestoring;
             try
             {
-                if (parent._visualStateMonitor is { } monitor &&
+                await Dispatcher.Yield(DispatcherPriority.Loaded);
+                while (!unloaded.Task.IsCompleted && parent._popupOpening is { } opening &&
                     parent._popupContentControl?.RenderTransform.Value.IsIdentity == false)
                 {
-                    await monitor.WaitForState(OpenStateName, cancellation.Token);
+                    await Task.WhenAny(opening.Task, unloaded.Task);
+                    await Dispatcher.Yield(DispatcherPriority.Loaded);
                 }
-
-                await Dispatcher.Yield(DispatcherPriority.Loaded);
-            }
-            catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
-            {
-                return;
             }
             finally
             {
-                Unloaded -= Cancel;
+                Unloaded -= StopRestoring;
             }
 
-            if (cancellation.IsCancellationRequested || !IsOpen || !parent.IsOpen || !ReferenceEquals(_popup, popup) || popup.IsOpen)
+            if (unloaded.Task.IsCompleted || !IsOpen || !ReferenceEquals(CurrentSession, session) ||
+                !parent.IsOpen || !ReferenceEquals(_popup, popup) || popup.IsOpen)
             {
                 return;
             }
 
-            void Cancel(object sender, RoutedEventArgs args) => cancellation.Cancel();
+            void StopRestoring(object sender, RoutedEventArgs args) => unloaded.TrySetResult(true);
         }
 
         popup.IsOpen = true;
