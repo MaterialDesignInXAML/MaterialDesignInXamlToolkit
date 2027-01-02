@@ -119,6 +119,7 @@ This repository also contains 3 different demo applications:
 <details>
   <summary>Material Design 3 demo app screenshots</summary>
 
+  ![Alerts](src/web/images/screen-md3/alerts.png)
   ![Buttons](src/web/images/screen-md3/buttons.png)
   ![Cards](src/web/images/screen-md3/cards.png)
   ![Chips](src/web/images/screen-md3/chips.png)
@@ -162,6 +163,7 @@ This repository also contains 3 different demo applications:
   > Material Design 3 is the latest version, so the UI shown here may differ from the latest design.
 
   ![Screenshot of WPF Material Design 2 demo application home page](src/web/images/screen-md2/home.png)
+  ![Alerts](src/web/images/screen-md2/alerts.png)
   ![Buttons](src/web/images/screen-md2/buttons.png)
   ![Toggles](src/web/images/screen-md2/toggles.png)
   ![Fields](src/web/images/screen-md2/fields.png)
