@@ -1,0 +1,15 @@
+# Plumber configuration: only the changes to its default rules.
+extends: plumber:default
+
+github:
+  controls:
+    # Actions this repository runs on purpose, trusted on top of Plumber's defaults
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - Keboo/GitHubHelper
+        - fastify/github-action-merge-dependabot
+    # No ruleset protects the release tags yet, a repository setting no pull request can change.
+    # Delete these two lines once one exists.
+    tagMustBeProtected:
+      enabled: false

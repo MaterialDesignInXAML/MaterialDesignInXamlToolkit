@@ -19,6 +19,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/nightly_release.yml':
         - 'actions/download-artifact@v8.0.2'
+    '.github/workflows/plumber.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'getplumber/plumber@v0.7.38'
     '.github/workflows/pr_verification.yml':
         - 'fastify/github-action-merge-dependabot@v3.15.0'
     '.github/workflows/release.yml':
@@ -54,6 +57,11 @@ dependencies:
         commit: 'sha1-4391f3da665fdf50b6810c1a66712fb9ba21aa93'
         owner_id: 44036562
         repo_id: 200437066
+    'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9':
+        ref: 'v7.0.2'
+        commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+        owner_id: 44036562
+        repo_id: 192625955
     'actions/upload-artifact@v7.0.2':
         ref: 'v7.0.2'
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
@@ -72,6 +80,19 @@ dependencies:
         uses:
             - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
             - 'dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98'
+    'getplumber/plumber@v0.7.38':
+        ref: 'v0.7.38'
+        commit: 'sha1-5af465042dd0f62daaecc670b7cae4c32100179e'
+        owner_id: 255179076
+        repo_id: 1137327132
+        uses:
+            - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+            - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+        owner_id: 9919
+        repo_id: 259445878
     'keboo/githubhelper@master':
         ref: 'master'
         commit: 'sha1-567c332dce5543f67539ba2acc3761c9b209c0dd'
